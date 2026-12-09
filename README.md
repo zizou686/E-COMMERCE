@@ -7,7 +7,7 @@ Tecnologías, campus Ixtaczoquitlán, grupo 502).
 **Integrantes:** Samuel Maciel Villa, Julián Kristof Márquez Morales,
 Arturo Carrera Huerta, Ángel Jesús Moreno Corona.
 
-## Estado: fase 3 (base de datos alineada con la API)
+## Estado: fase 4 (integración API + web y seguridad)
 
 Contenido actual del repositorio:
 
@@ -16,7 +16,8 @@ Contenido actual del repositorio:
 | `docs/` | Especificación del sistema (`especificacion_YaVamosaChambear.pdf`) |
 | `design/` | Bocetos en Figma (administrador y comprador), diagrama (`diagrama.drawio`) y prototipo navegable del panel de administración (`prototipo_admin_interactivo.html`, se abre directo en el navegador) |
 | `database/` | Esquema relacional de PostgreSQL alineado con la API, datos de ejemplo y scripts de migración (`migraciones/`) para actualizar una base creada con el esquema original |
-| `api/` | API RESTful con FastAPI organizada por recursos (sesiones, usuarios, vendedores, productos, categorías, carrito, compras, pedidos, envíos, incidencias, reportes); autenticación JWT, permisos por rol y 47 pruebas con pytest. Guía de rutas: [`api/docs/MIGRACION_REST.md`](api/docs/MIGRACION_REST.md) |
+| `web/` | Interfaz React (Vite) para administrador, vendedor y comprador; consume la API por el proxy `/api`. Detalles en [`web/README.md`](web/README.md) |
+| `api/` | API RESTful con FastAPI organizada por recursos (sesiones, usuarios, vendedores, productos, categorías, carrito, compras, pedidos, envíos, incidencias, reportes); sesión por cookie HttpOnly + token CSRF, permisos por rol, límite de intentos de inicio de sesión y pruebas con pytest. Guía de rutas: [`api/docs/MIGRACION_REST.md`](api/docs/MIGRACION_REST.md) |
 
 Para cargar la base de datos:
 
@@ -40,10 +41,22 @@ psql ecomerce -v ON_ERROR_STOP=1 -f database/migraciones/002_normalizar_estados.
 cd api
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # ajustar DATABASE_URL y SECRET_KEY
+cp .env.example .env   # llenar DATABASE_URL, SECRET_KEY, ADMIN_CORREO, ADMIN_CONTRASENA
 uvicorn app.main:app --reload   # documentación en http://localhost:8000/docs
 pytest                          # pruebas
 ```
+
+## Ejecutar la interfaz web
+
+Con la API corriendo, en otra terminal:
+
+```bash
+cd web
+npm install
+npm run dev    # http://localhost:5173
+```
+
+Cuentas de prueba: [`CUENTAS_DEMO.txt`](CUENTAS_DEMO.txt).
 
 ## Fases
 
@@ -51,8 +64,8 @@ pytest                          # pruebas
 - [x] API inicial (FastAPI)
 - [x] Migración de la API a REST
 - [x] Migración y normalización de la base de datos
-- [ ] Interfaz web (React)
-- [ ] Integración API + web y seguridad de sesión
+- [x] Interfaz web (React)
+- [x] Integración API + web y seguridad de sesión
 - [ ] Evaluación y mejoras de accesibilidad
 - [ ] Adaptación de la interfaz según la edad del usuario
 - [ ] Entregables por experiencia educativa (`docs/<materia>/`)

@@ -1,0 +1,10 @@
+Cuentas de demostración (solo para desarrollo local, ejercicio escolar)
+
+Administrador: admin@ejemplo.com           contraseña: la de ADMIN_CONTRASENA en api/.env
+                                           (la API lo crea al arrancar si no existe)
+Vendedor:      vendedor.demo@ejemplo.com   contraseña: Vend-0zODBUdh4fr1
+Comprador:     comprador.demo@ejemplo.com  contraseña: Comp-x6nS33_b4w_M
+
+El vendedor y el comprador existen en la base de datos local del equipo. En una
+base nueva se crean desde la interfaz: el comprador con «Crear cuenta» y el
+vendedor desde el panel del administrador (Vendedores → alta).
