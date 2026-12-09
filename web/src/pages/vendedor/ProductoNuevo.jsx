@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { categorias as apiCategorias, productos } from '../../api/endpoints'
 import { useApi } from '../../hooks/useApi'
-import { Boton, Campo, Carga, Check, Encabezado, useAccion } from '../../components/ui'
+import { atributosError, Boton, Campo, Carga, Check, Encabezado, useAccion } from '../../components/ui'
 import { imagenSegura } from '../../utils/formato'
 
 export default function ProductoNuevo() {
@@ -11,6 +11,7 @@ export default function ProductoNuevo() {
   const accion = useAccion()
   const [f, setF] = useState({ nombre: '', descripcion: '', precio: '', stock: '', stock_minimo: '5', edad_minima: '0', edad_maxima: '', etiquetas: '', imagenes: '' })
   const [sel, setSel] = useState([])
+  const [errores, setErrores] = useState({}) // { idCampo: mensaje }
   const campo = (k) => ({ value: f[k], onChange: (e) => setF({ ...f, [k]: e.target.value }) })
   const alternar = (idc) => setSel(sel.includes(idc) ? sel.filter((x) => x !== idc) : [...sel, idc])
 
@@ -18,12 +19,27 @@ export default function ProductoNuevo() {
     const precio = Number(f.precio)
     const stock = parseInt(f.stock, 10)
     const urls = f.imagenes.split('\n').map((x) => x.trim()).filter(Boolean)
-    if (!f.nombre.trim() || !(precio > 0) || !(stock >= 0)) return accion.setError('Escribe al menos nombre, precio (mayor a 0) y stock.')
-    if (enviarRevision && (!f.descripcion.trim() || !sel.length)) return accion.setError('Para enviar a revisión completa la descripción y elige al menos una categoría.')
-    if (urls.some((u) => !imagenSegura(u))) return accion.setError('Las imágenes deben ser direcciones que empiecen con https://')
     const emin = f.edad_minima === '' ? null : parseInt(f.edad_minima, 10)
     const emax = f.edad_maxima === '' ? null : parseInt(f.edad_maxima, 10)
-    if (emin != null && emax != null && emin > emax) return accion.setError('La edad mínima no puede ser mayor que la máxima.')
+    // Validación por campo: cada error se muestra junto a su campo (antes había un solo mensaje al final).
+    const e = {}
+    if (!f.nombre.trim()) e.fn = 'Escribe el nombre del producto.'
+    if (enviarRevision && !f.descripcion.trim()) e.fd = 'Escribe una descripción para enviarlo a revisión.'
+    if (enviarRevision && !sel.length) e.fc = 'Elige al menos una categoría para enviarlo a revisión.'
+    if (urls.some((u) => !imagenSegura(u))) e.fi = 'Cada imagen debe ser una dirección que empiece con https://'
+    if (!(precio > 0)) e.fp = 'Escribe un precio mayor a 0.'
+    if (f.stock === '' || !(stock >= 0)) e.fs = 'Escribe el stock (0 o más).'
+    if (emin != null && emax != null && emin > emax) e.fb = 'Debe ser mayor o igual que la edad mínima.'
+    setErrores(e)
+    const ids = Object.keys(e)
+    if (ids.length) {
+      accion.setError(`Revisa ${ids.length === 1 ? 'el campo marcado' : `los ${ids.length} campos marcados`} antes de continuar.`)
+      // Lleva el foco al primer campo con error, en el orden del formulario.
+      const primero = ['fn', 'fd', 'fc', 'fi', 'fp', 'fs', 'fb'].find((k) => e[k])
+      setTimeout(() => (primero === 'fc' ? document.querySelector('#fc .chp') : document.getElementById(primero))?.focus(), 0)
+      return
+    }
+    accion.setError('')
 
     const datos = {
       nombre: f.nombre.trim(),
@@ -50,12 +66,14 @@ export default function ProductoNuevo() {
         <Boton onClick={() => navigate('/vendedor/productos')}>Volver a la lista</Boton>
       </Encabezado>
       <div className="pn">
-        <h3 style={{ marginTop: 0 }}>Información general</h3>
-        <Campo etiqueta="Nombre" id="fn" maxLength={150} {...campo('nombre')} />
-        <Campo etiqueta="Descripción" id="fd">
-          <textarea className="ta" id="fd" rows={3} maxLength={2000} style={{ margin: 0 }} {...campo('descripcion')} />
+        <p className="sub" style={{ margin: '0 0 12px' }}>Los campos con <span aria-hidden="true">*</span> son obligatorios para guardar; descripción y categoría se piden al enviar a revisión.</p>
+        <h2 className="sec" style={{ marginTop: 0 }}>Información general</h2>
+        <Campo etiqueta="Nombre" id="fn" maxLength={150} obligatorio error={errores.fn} {...campo('nombre')} />
+        <Campo etiqueta="Descripción" id="fd" error={errores.fd}>
+          <textarea className="ta" id="fd" rows={3} maxLength={2000} style={{ margin: 0 }} {...atributosError('fd', errores.fd)} {...campo('descripcion')} />
         </Campo>
-        <p className="lbl" style={{ marginTop: 0 }}>Categorías</p>
+        <fieldset className="fs" id="fc" {...atributosError('fc', errores.fc)}>
+          <legend className="lbl" style={{ marginTop: 0 }}>Categorías</legend>
         <Carga estado={cats}>
           {(lista) => (
             <div className="seg">
@@ -68,22 +86,24 @@ export default function ProductoNuevo() {
             </div>
           )}
         </Carga>
+          {errores.fc && <p className="fe ce" id="fc-e">{errores.fc}</p>}
+        </fieldset>
         <Campo etiqueta="Etiquetas (separadas por comas)" id="ft" maxLength={300} {...campo('etiquetas')} />
-        <Campo etiqueta="Imágenes (una URL https:// por línea)" id="fi">
-          <textarea className="ta" id="fi" rows={2} maxLength={3000} style={{ margin: 0 }} {...campo('imagenes')} />
+        <Campo etiqueta="Imágenes (una URL https:// por línea)" id="fi" error={errores.fi}>
+          <textarea className="ta" id="fi" rows={2} maxLength={3000} style={{ margin: 0 }} {...atributosError('fi', errores.fi)} {...campo('imagenes')} />
         </Campo>
-        <h3>Precio e inventario</h3>
+        <h2 className="sec">Precio e inventario</h2>
         <div className="fr">
-          <Campo etiqueta="Precio" id="fp" type="number" min="0.01" step="0.01" {...campo('precio')} />
-          <Campo etiqueta="Stock" id="fs" type="number" min="0" step="1" {...campo('stock')} />
+          <Campo etiqueta="Precio" id="fp" type="number" min="0.01" step="0.01" obligatorio error={errores.fp} {...campo('precio')} />
+          <Campo etiqueta="Stock" id="fs" type="number" min="0" step="1" obligatorio error={errores.fs} {...campo('stock')} />
           <Campo etiqueta="Stock mínimo (alerta)" id="fm" type="number" min="0" step="1" {...campo('stock_minimo')} />
         </div>
-        <h3>Público objetivo</h3>
+        <h2 className="sec">Público objetivo</h2>
         <div className="fr">
           <Campo etiqueta="Edad mínima" id="fa" type="number" min="0" max="120" {...campo('edad_minima')} />
-          <Campo etiqueta="Edad máxima (vacío = sin límite)" id="fb" type="number" min="0" max="120" {...campo('edad_maxima')} />
+          <Campo etiqueta="Edad máxima (vacío = sin límite)" id="fb" type="number" min="0" max="120" error={errores.fb} {...campo('edad_maxima')} />
         </div>
-        <h3>Estado</h3>
+        <h2 className="sec">Estado</h2>
         <span className="ch ia">Borrador</span> <small className="mu">Pasará a «Pendiente de revisión» cuando lo envíes al administrador.</small>
         <p className="fe" role="alert">{accion.error}</p>
       </div>

@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { carrito as apiCarrito } from '../api/endpoints'
-import { useToast } from '../components/ui'
+import { useCambioDePantalla, useToast } from '../components/ui'
 import { iniciales, nombreCompleto } from '../utils/formato'
 
 /** Carrito compartido por las pantallas del cliente (el contador del encabezado se actualiza solo). */
@@ -24,6 +24,16 @@ export default function ClienteLayout() {
   const [params] = useSearchParams()
   const [menu, setMenu] = useState(false)
   const [carrito, setCarrito] = useState({ items: [], total: 0, advertencias: [] })
+  const principal = useRef(null)
+  useCambioDePantalla(principal)
+  // El texto del buscador se sincroniza con ?q= sin volver a montar el campo (antes se perdía el foco al buscar).
+  const qUrl = params.get('q') ?? ''
+  const [texto, setTexto] = useState(qUrl)
+  const [qPrevio, setQPrevio] = useState(qUrl)
+  if (qUrl !== qPrevio) {
+    setQPrevio(qUrl)
+    setTexto(qUrl)
+  }
 
   const recargarCarrito = useCallback(async () => {
     try {
@@ -76,7 +86,7 @@ export default function ClienteLayout() {
           </Link>
           <form role="search" onSubmit={buscar} style={{ flex: 1, maxWidth: 520, minWidth: 160 }}>
             <input
-              className="fi" name="q" type="search" key={params.get('q') ?? ''} defaultValue={params.get('q') ?? ''}
+              className="fi" name="q" type="search" value={texto} onChange={(e) => setTexto(e.target.value)}
               placeholder="Buscar productos por nombre o categoría" aria-label="Buscar productos" maxLength={100}
               style={{ margin: 0, borderRadius: 999 }}
             />
@@ -104,7 +114,7 @@ export default function ClienteLayout() {
             </div>
           )}
         </header>
-        <main className="main" onClick={() => setMenu(false)}>
+        <main className="main" ref={principal} onClick={() => setMenu(false)}>
           <Outlet />
         </main>
       </div>

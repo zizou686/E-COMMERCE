@@ -7,7 +7,7 @@ Tecnologías, campus Ixtaczoquitlán, grupo 502).
 **Integrantes:** Samuel Maciel Villa, Julián Kristof Márquez Morales,
 Arturo Carrera Huerta, Ángel Jesús Moreno Corona.
 
-## Estado: fase 4 (integración API + web y seguridad)
+## Estado: fase 5 (mejoras de accesibilidad)
 
 Contenido actual del repositorio:
 
@@ -66,7 +66,7 @@ Cuentas de prueba: [`CUENTAS_DEMO.txt`](CUENTAS_DEMO.txt).
 - [x] Migración y normalización de la base de datos
 - [x] Interfaz web (React)
 - [x] Integración API + web y seguridad de sesión
-- [ ] Evaluación y mejoras de accesibilidad
+- [x] Evaluación y mejoras de accesibilidad
 - [ ] Adaptación de la interfaz según la edad del usuario
 - [ ] Entregables por experiencia educativa (`docs/<materia>/`)
 

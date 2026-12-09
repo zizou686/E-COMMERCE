@@ -21,7 +21,8 @@ export function Tarjeta({ p, intereses }) {
   }
   return (
     <div className="pc">
-      <Link className="ph" to={ruta} aria-label={`Ver ${p.nombre}`} style={{ textDecoration: 'none' }}>
+      {/* Enlace duplicado del nombre: se oculta al teclado y al lector para no repetir la misma parada. */}
+      <Link className="ph" to={ruta} aria-hidden="true" tabIndex={-1} style={{ textDecoration: 'none' }}>
         {img ? <img src={img} alt="" referrerPolicy="no-referrer" loading="lazy" /> : 'Imagen producto'}
       </Link>
       <span className="cat">
@@ -79,7 +80,11 @@ export default function Catalogo() {
           <Boton key={v} variante={tab === v ? 'g' : 't'} aria-pressed={tab === v} onClick={() => setTab(v)}>{t}</Boton>
         ))}
       </div>
-      {q && <p className="sub" style={{ margin: '0 0 12px' }}>Resultados para «{q}» · <Link className="lnk" to="/tienda">Quitar búsqueda</Link></p>}
+      {/* Región viva: anuncia cuántos productos hay tras buscar o filtrar. */}
+      <p className="sub" role="status" style={{ margin: '0 0 12px' }}>
+        {!lista.cargando && lista.datos && `${lista.datos.length} producto${lista.datos.length === 1 ? '' : 's'}${q ? ` para «${q}»` : ''}`}
+        {q && <> · <Link className="lnk" to="/tienda">Quitar búsqueda</Link></>}
+      </p>
       <div className="bnr">
         <h2 style={{ margin: '0 0 4px', fontSize: 20 }}>¡Catálogo adaptativo!</h2>
         Ordenamos los productos según tu edad e intereses.

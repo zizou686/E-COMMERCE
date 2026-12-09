@@ -1,12 +1,15 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
-import { useToast } from '../components/ui'
+import { useRef } from 'react'
+import { useCambioDePantalla, useToast } from '../components/ui'
 
 /** Layout con barra lateral para Administrador y Vendedor. grupos: [[titulo, [[texto, ruta], ...]], ...] */
 export default function PanelLayout({ titulo, grupos }) {
   const { usuario, cerrarSesion } = useAuth()
   const navigate = useNavigate()
   const toast = useToast()
+  const principal = useRef(null)
+  useCambioDePantalla(principal)
 
   const salir = async () => {
     await cerrarSesion()
@@ -16,12 +19,12 @@ export default function PanelLayout({ titulo, grupos }) {
 
   return (
     <>
-      <div className="top">
+      <header className="top">
         <span>{titulo}</span>
         <span className="ch in" style={{ marginLeft: 'auto' }}>
           {usuario?.vendedor?.nombre_tienda ?? usuario?.nombre}
         </span>
-      </div>
+      </header>
       <div className="row">
         <nav className="side" aria-label="Principal">
           {grupos.map(([g, enlaces], i) => (
@@ -38,7 +41,7 @@ export default function PanelLayout({ titulo, grupos }) {
             Cerrar sesión
           </button>
         </nav>
-        <main className="main" id="m">
+        <main className="main" id="m" ref={principal}>
           <Outlet />
         </main>
       </div>

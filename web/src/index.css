@@ -148,3 +148,9 @@ a.nv{text-decoration:none;box-sizing:border-box}
 .tl .act::before{background:var(--am)}
 a.b{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .ch.cnt{padding:2px 8px}.ch.cnt::before{content:none}
+/* ---- Mejoras de accesibilidad (evaluación 2026-11-30) ---- */
+.pn h2.sec{font-size:14px;margin:20px 0 8px}
+.ob{color:var(--rt)}
+.fe.ce{margin:6px 0 0;font-size:12px}
+.fi[aria-invalid=true],.ta[aria-invalid=true]{border-color:var(--rt);border-width:2px}
+fieldset[aria-invalid=true] .chp{border-color:var(--rt)}

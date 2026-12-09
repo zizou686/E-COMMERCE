@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { compras, usuarios } from '../../api/endpoints'
 import { useApi } from '../../hooks/useApi'
-import { Boton, Carga, Check, Chip, useAccion } from '../../components/ui'
+import { Boton, Carga, Check, Chip, Encabezado, useAccion } from '../../components/ui'
 import { useCarrito } from '../../layouts/ClienteLayout'
 import { FormDireccion, textoDireccion } from './Direcciones'
 import { dinero, fechaHora } from '../../utils/formato'
@@ -89,7 +89,9 @@ export default function Pago() {
   const unidades = carrito.items.reduce((a, x) => a + x.cantidad, 0)
   return (
     <>
-      <div style={{ marginBottom: 12 }}><Boton onClick={() => navigate('/tienda/carrito')}>Volver al carrito</Boton></div>
+      <Encabezado titulo="Confirmar envío y pago">
+        <Boton onClick={() => navigate('/tienda/carrito')}>Volver al carrito</Boton>
+      </Encabezado>
       <div className="pn" style={{ minHeight: 0 }}>
         <div className="dg" style={{ alignItems: 'stretch' }}>
           <div style={{ flex: 1.3, minWidth: 280 }}>

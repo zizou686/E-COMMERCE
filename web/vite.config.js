@@ -6,8 +6,8 @@ import react from '@vitejs/plugin-react'
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: https:",
   "connect-src 'self'",
   "frame-ancestors 'none'",
@@ -34,6 +34,7 @@ export default defineConfig(({ mode }) => {
     // `npm run build && npm run preview` sirve la versión de producción CON la CSP estricta.
     preview: { port: 4173, strictPort: true, host: 'localhost', proxy: { '/api': { target: api } },
                headers: { ...SEGURIDAD, 'Content-Security-Policy': CSP } },
-    build: { sourcemap: false },
+    // Las fuentes se sirven como archivo (no como data:) para cumplir la CSP font-src 'self'.
+    build: { sourcemap: false, assetsInlineLimit: (archivo) => (/\.(woff2?|ttf|otf)$/.test(archivo) ? false : undefined) },
   }
 })

@@ -65,7 +65,7 @@ export default function Carrito() {
           },
           { titulo: 'Precio unitario', celda: (i) => dinero(i.precio_unitario) },
           { titulo: 'Subtotal', celda: (i) => <b>{dinero(i.subtotal)}</b> },
-          { titulo: '', celda: (i) => <Boton variante="r" disabled={accion.ocupado} onClick={() => quitar(i)}>Quitar</Boton> },
+          { titulo: 'Acciones', oculto: true, celda: (i) => <Boton variante="r" aria-label={`Quitar ${i.nombre}`} disabled={accion.ocupado} onClick={() => quitar(i)}>Quitar</Boton> },
         ]}
       />
       <div style={{ maxWidth: 340, marginLeft: 'auto', marginTop: 16 }}>

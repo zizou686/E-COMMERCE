@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { usuarios } from '../api/endpoints'
@@ -7,13 +7,13 @@ import { useToast } from '../components/ui'
 
 const CORREO_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function CampoContrasena({ id, autoComplete, value, onChange }) {
+function CampoContrasena({ id, autoComplete, value, onChange, ...extra }) {
   const [ver, setVer] = useState(false)
   return (
     <div className="pw">
-      <input className="fi" id={id} type={ver ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={onChange} maxLength={128} required />
-      <button type="button" className="b t" aria-pressed={ver} onClick={() => setVer(!ver)}>
-        {ver ? 'Ocultar' : 'Mostrar'}
+      <input className="fi" id={id} type={ver ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={onChange} maxLength={128} required {...extra} />
+      <button type="button" className="b t" aria-controls={id} onClick={() => setVer(!ver)}>
+        {ver ? 'Ocultar' : 'Mostrar'}<span className="sr"> contraseña</span>
       </button>
     </div>
   )
@@ -27,6 +27,8 @@ export function Login() {
   const [contrasena, setContrasena] = useState('')
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
+  useEffect(() => { document.title = 'Iniciar sesión · E-COMERCE' }, [])
+  const invalido = error ? { 'aria-invalid': true, 'aria-describedby': 'le-login' } : {}
 
   const enviar = async (e) => {
     e.preventDefault()
@@ -47,16 +49,16 @@ export function Login() {
   }
 
   return (
-    <div className="lg">
+    <main className="lg">
       <form className="lc" onSubmit={enviar} noValidate onInput={() => setError('')}>
-        <div className="lm">E</div>
+        <div className="lm" aria-hidden="true">E</div>
         <h1>Iniciar sesión</h1>
         <p>Accede a E-COMERCE.</p>
         <label htmlFor="u">Correo</label>
-        <input className="fi" id="u" type="email" autoComplete="username" autoFocus value={correo} onChange={(e) => setCorreo(e.target.value)} maxLength={150} required />
+        <input className="fi" id="u" type="email" autoComplete="username" autoFocus value={correo} onChange={(e) => setCorreo(e.target.value)} maxLength={150} required {...invalido} />
         <label htmlFor="p">Contraseña</label>
-        <CampoContrasena id="p" autoComplete="current-password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} />
-        <p className="le" role="alert">{error}</p>
+        <CampoContrasena id="p" autoComplete="current-password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} {...invalido} />
+        <p className="le" id="le-login" role="alert">{error}</p>
         <button className="b g w" type="submit" disabled={enviando}>
           {enviando ? 'Entrando…' : 'Iniciar sesión'}
         </button>
@@ -64,7 +66,7 @@ export function Login() {
           Crear cuenta de cliente
         </Link>
       </form>
-    </div>
+    </main>
   )
 }
 
@@ -75,6 +77,7 @@ export function Registro() {
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
   const cambiar = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  useEffect(() => { document.title = 'Crear cuenta · E-COMERCE' }, [])
 
   const enviar = async (e) => {
     e.preventDefault()
@@ -103,9 +106,9 @@ export function Registro() {
   }
 
   return (
-    <div className="lg">
+    <main className="lg">
       <form className="lc" onSubmit={enviar} noValidate onInput={() => setError('')}>
-        <div className="lm">E</div>
+        <div className="lm" aria-hidden="true">E</div>
         <h1>Crear cuenta</h1>
         <p>Regístrate para comprar en E-COMERCE.</p>
         <label htmlFor="rn">Nombre *</label>
@@ -128,6 +131,6 @@ export function Registro() {
           Ya tengo cuenta
         </Link>
       </form>
-    </div>
+    </main>
   )
 }

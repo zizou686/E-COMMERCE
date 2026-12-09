@@ -4,6 +4,7 @@
  * así que un nombre de producto como "<script>…" se muestra como texto y no se ejecuta (protección XSS).
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { colorEstado, textoEstado } from '../utils/formato'
 import { mensajeDeError } from '../api/cliente'
 
@@ -33,7 +34,7 @@ export function Tabla({ columnas, filas, clave, alClic, vacio = 'Sin registros.'
     <>
       <table>
         <thead>
-          <tr>{columnas.map((c) => <th key={c.titulo} scope="col">{c.titulo}</th>)}</tr>
+          <tr>{columnas.map((c) => <th key={c.titulo} scope="col">{c.oculto ? <span className="sr">{c.titulo}</span> : c.titulo}</th>)}</tr>
         </thead>
         <tbody>
           {filas.map((f) => (
@@ -103,13 +104,42 @@ export const Check = (props) => (
   </svg>
 )
 
-export function Campo({ etiqueta, id, children, ...props }) {
+/** Campo de formulario. `obligatorio` añade el asterisco y `required`; `error` muestra el mensaje junto al campo
+ *  y lo asocia con aria-invalid + aria-describedby (el lector de pantalla lo lee al enfocar el campo). */
+export const atributosError = (id, error) => (error ? { 'aria-invalid': true, 'aria-describedby': `${id}-e` } : {})
+export function Campo({ etiqueta, id, children, obligatorio, error, ...props }) {
   return (
     <div className="fg">
-      <label htmlFor={id}>{etiqueta}</label>
-      {children ?? <input className="fi" id={id} {...props} />}
+      <label htmlFor={id}>
+        {etiqueta}
+        {obligatorio && <span aria-hidden="true" className="ob"> *</span>}
+      </label>
+      {children ?? <input className="fi" id={id} required={obligatorio} {...atributosError(id, error)} {...props} />}
+      {error && <p className="fe ce" id={`${id}-e`}>{error}</p>}
     </div>
   )
+}
+
+/**
+ * Al cambiar de pantalla dentro de la SPA: pone el título de la pestaña con el <h1> de la pantalla
+ * y mueve el foco a ese <h1>, para que teclado y lector de pantalla sepan que la página cambió.
+ * Solo reacciona al cambio de ruta (no a ?q=), así buscar no saca el foco del buscador.
+ */
+export function useCambioDePantalla(contenedor) {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    let intentos = 0
+    const t = setInterval(() => {
+      const h1 = contenedor.current?.querySelector('h1')
+      if (h1 && h1.textContent.trim()) {
+        document.title = `${h1.textContent.trim()} · E-COMERCE`
+        if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1')
+        if (!contenedor.current.contains(document.activeElement) || document.activeElement === document.body) h1.focus()
+        clearInterval(t)
+      } else if (++intentos > 30) clearInterval(t)
+    }, 100)
+    return () => clearInterval(t)
+  }, [pathname, contenedor])
 }
 
 /* ---------- Avisos flotantes (toast) ---------- */
