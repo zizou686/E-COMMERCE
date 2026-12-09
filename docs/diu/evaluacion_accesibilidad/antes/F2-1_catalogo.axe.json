@@ -1,0 +1,23 @@
+{
+  "url": "/tienda",
+  "violaciones": [
+    {
+      "id": "label-content-name-mismatch",
+      "impacto": "serious",
+      "ayuda": "Elements must have their visible text as part of their accessible name",
+      "tags": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodos": [
+        {
+          "sel": ".ph",
+          "html": "<a class=\"ph\" aria-label=\"Ver Café de olla 500g\" href=\"/tienda/producto/6\" data-discover=\"true\" style=\"text-decoration: none;\">Imagen producto</a>",
+          "resumen": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    }
+  ],
+  "aprobadas": 36,
+  "incompletas": []
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "pantalla": "F1-1_login",
+    "url": "/login",
+    "axe": [],
+    "aprobadas": 36,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 96
+    },
+    "lhFallos": [
+      "errors-in-console"
+    ]
+  },
+  {
+    "pantalla": "F1-2_login_error",
+    "url": "/login",
+    "axe": [],
+    "aprobadas": 36
+  },
+  {
+    "pantalla": "F1-3_login_vacio",
+    "url": "/login",
+    "axe": [],
+    "aprobadas": 36
+  },
+  {
+    "pantalla": "F2-1_catalogo",
+    "url": "/tienda",
+    "axe": [],
+    "aprobadas": 38,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "lhFallos": []
+  },
+  {
+    "pantalla": "F2-2_busqueda",
+    "url": "/tienda",
+    "axe": [],
+    "aprobadas": 39
+  },
+  {
+    "pantalla": "F2-3_producto",
+    "url": "/tienda/producto/6",
+    "axe": [],
+    "aprobadas": 36,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "lhFallos": []
+  },
+  {
+    "pantalla": "F2-4_carrito",
+    "url": "/tienda/carrito",
+    "axe": [],
+    "aprobadas": 42,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "lhFallos": []
+  },
+  {
+    "pantalla": "F2-5_pago",
+    "url": "/tienda/pago",
+    "axe": [],
+    "aprobadas": 36,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "lhFallos": []
+  },
+  {
+    "pantalla": "F3-1_mis_productos",
+    "url": "/vendedor/productos",
+    "axe": [],
+    "aprobadas": 38,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "lhFallos": []
+  },
+  {
+    "pantalla": "F3-2_producto_nuevo",
+    "url": "/vendedor/productos/nuevo",
+    "axe": [],
+    "aprobadas": 38,
+    "lh": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "lhFallos": []
+  },
+  {
+    "pantalla": "F3-3_producto_nuevo_errores",
+    "url": "/vendedor/productos/nuevo",
+    "axe": [],
+    "aprobadas": 38
+  }
+]

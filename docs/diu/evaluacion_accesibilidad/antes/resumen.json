@@ -1,0 +1,93 @@
+[
+  {
+    "pantalla": "F1-1_login",
+    "url": "/login",
+    "axe": [
+      "landmark-one-main(moderate,1)",
+      "region(moderate,8)"
+    ],
+    "aprobadas": 31
+  },
+  {
+    "pantalla": "F1-2_login_error",
+    "url": "/login",
+    "axe": [
+      "landmark-one-main(moderate,1)",
+      "region(moderate,8)"
+    ],
+    "aprobadas": 31
+  },
+  {
+    "pantalla": "F1-3_login_vacio",
+    "url": "/login",
+    "axe": [
+      "landmark-one-main(moderate,1)",
+      "region(moderate,8)"
+    ],
+    "aprobadas": 31
+  },
+  {
+    "pantalla": "F2-1_catalogo",
+    "url": "/tienda",
+    "axe": [
+      "label-content-name-mismatch(serious,1)"
+    ],
+    "aprobadas": 36
+  },
+  {
+    "pantalla": "F2-2_busqueda",
+    "url": "/tienda",
+    "axe": [
+      "label-content-name-mismatch(serious,1)"
+    ],
+    "aprobadas": 37
+  },
+  {
+    "pantalla": "F2-3_producto",
+    "url": "/tienda/producto/6",
+    "axe": [],
+    "aprobadas": 35
+  },
+  {
+    "pantalla": "F2-4_carrito",
+    "url": "/tienda/carrito",
+    "axe": [
+      "empty-table-header(minor,1)"
+    ],
+    "aprobadas": 40
+  },
+  {
+    "pantalla": "F2-5_pago",
+    "url": "/tienda/pago",
+    "axe": [
+      "page-has-heading-one(moderate,1)"
+    ],
+    "aprobadas": 34
+  },
+  {
+    "pantalla": "F3-1_mis_productos",
+    "url": "/vendedor/productos",
+    "axe": [
+      "region(moderate,1)"
+    ],
+    "aprobadas": 36
+  },
+  {
+    "pantalla": "F3-2_producto_nuevo",
+    "url": "/vendedor/productos/nuevo",
+    "axe": [
+      "heading-order(moderate,1)",
+      "region(moderate,1)"
+    ],
+    "aprobadas": 35
+  },
+  {
+    "pantalla": "F3-3_producto_nuevo_errores",
+    "url": "/vendedor/productos/nuevo",
+    "axe": [
+      "heading-order(moderate,1)",
+      "region(moderate,1)"
+    ],
+    "aprobadas": 35
+  }
+]

@@ -1,0 +1,50 @@
+{
+ "url": "http://localhost:4174/tienda/carrito",
+ "timestamp": "2026-12-03T03:58:23.127Z",
+ "violations": [
+  {
+   "id": "empty-table-header",
+   "impact": "minor",
+   "tags": [
+    "cat.name-role-value",
+    "best-practice"
+   ],
+   "description": "Ensure table headers have discernible text",
+   "help": "Table header text should not be empty",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/empty-table-header?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "has-visible-text",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "minor",
+       "message": "Element does not have text that is visible to screen readers"
+      },
+      {
+       "id": "presentational-role",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "minor",
+       "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "minor",
+     "html": "<th scope=\"col\"></th>",
+     "target": [
+      "th:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+    }
+   ]
+  }
+ ],
+ "passes": 40,
+ "incomplete": [
+  "color-contrast",
+  "label-content-name-mismatch"
+ ]
+}

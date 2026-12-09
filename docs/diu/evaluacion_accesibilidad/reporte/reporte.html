@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evaluación de accesibilidad y usabilidad — E-COMERCE</title>
+<style>
+  @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+  :root { --tx:#1F2340; --mu:#5b5f73; --bd:#d9dbe8; --pri:#4F46E5; --alta:#B4233F; --media:#9A5B00; --baja:#1F7A3E; }
+  body { font: 10.5pt/1.45 "Plus Jakarta Sans", "DejaVu Sans", system-ui, sans-serif; color: var(--tx); margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 6pt; }
+  h2 { font-size: 14pt; color: var(--pri); border-bottom: 1.5pt solid var(--pri); padding-bottom: 3pt; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 5pt; break-after: avoid; }
+  p, li { margin: 0 0 5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; break-inside: auto; }
+  th, td { border: 0.75pt solid var(--bd); padding: 4pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #EEF0FA; font-weight: 700; }
+  tr { break-inside: avoid; }
+  table:not(.grande) { break-inside: avoid; }
+  thead { display: table-header-group; }
+  code { font: 8.5pt "DejaVu Sans Mono", monospace; background: #F1F2F8; padding: 0 2pt; border-radius: 2pt; }
+  .portada { height: 225mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+  .portada .t { font-size: 24pt; font-weight: 700; margin: 0 0 10pt; }
+  .portada .s { font-size: 13pt; color: var(--mu); margin-bottom: 40pt; }
+  .portada table { width: 75%; margin: 0 auto; font-size: 11pt; }
+  .portada td:first-child { font-weight: 700; width: 38%; background: #F6F7FB; }
+  .pend { color: var(--alta); font-weight: 700; }
+  .p-Alta { color: var(--alta); font-weight: 700; } .p-Media { color: var(--media); font-weight: 700; } .p-Baja { color: var(--baja); font-weight: 700; }
+  .nota { border-left: 3pt solid var(--media); background: #FDF6E8; padding: 6pt 9pt; margin: 8pt 0; font-size: 9.5pt; }
+  .ok { border-left: 3pt solid var(--baja); background: #EDF8F1; padding: 6pt 9pt; margin: 8pt 0; font-size: 9.5pt; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .par figure, figure { margin: 0; break-inside: avoid; }
+  figure img { width: 100%; border: 0.75pt solid var(--bd); display: block; }
+  figcaption { font-size: 8.5pt; color: var(--mu); margin-top: 3pt; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1pt 6pt; border-radius: 8pt; color: #fff; }
+  .tag.a { background: #8a8da3; } .tag.d { background: var(--baja); }
+  .mejora { break-before: auto; }
+  .salto { break-before: page; }
+  .c { text-align: center; }
+  .num td:not(:first-child), .num th:not(:first-child) { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<section class="portada">
+  <div class="t">Evaluación de accesibilidad y usabilidad</div>
+  <div class="s">Diagnóstico, prueba con usuarios y mejoras implementadas</div>
+  <table>
+    <tr><td>Experiencia educativa</td><td class="pend">[completar]</td></tr>
+    <tr><td>Proyecto</td><td>E-COMERCE — tienda en línea adaptativa (web)</td></tr>
+    <tr><td>Integrantes</td><td class="pend">[completar]</td></tr>
+    <tr><td>Docente</td><td class="pend">[completar]</td></tr>
+    <tr><td>Fecha</td><td>30 de noviembre de 2026</td></tr>
+  </table>
+</section>
+
+<!-- ================= 1. DESCRIPCIÓN ================= -->
+<h2>1. Descripción del proyecto</h2>
+<p><b>Propósito.</b> E-COMERCE es una tienda en línea con tres perfiles: <b>compradores</b> que buscan productos y compran, <b>vendedores</b> que publican productos y atienden pedidos, y un <b>administrador</b> que revisa productos, pedidos e incidencias. El catálogo se adapta a la edad e intereses del comprador. Además, el comprador puede ajustar el tamaño de letra, el tamaño de los botones y el contraste.</p>
+<p><b>Usuarios previstos.</b> Personas de cualquier edad que compran desde una computadora o un celular, y pequeños vendedores que administran su tienda.</p>
+<p><b>Tecnología.</b> Interfaz en React 19 con Vite 8 (aplicación de una sola página con React Router). La API REST está hecha en FastAPI (Python) sobre PostgreSQL 18. La sesión usa una cookie HttpOnly con protección CSRF.</p>
+<p><b>Entorno de prueba.</b></p>
+<table>
+  <tr><th>Elemento</th><th>Detalle</th></tr>
+  <tr><td>Sistema operativo</td><td>Linux (EndeavourOS, kernel 6.18 LTS)</td></tr>
+  <tr><td>Navegador</td><td>Chromium 158.0.8127.88 (motor de Google Chrome)</td></tr>
+  <tr><td>Versión evaluada</td><td>Compilación de producción (<code>npm run build</code> + <code>vite preview</code>) en <code>http://localhost:4173</code>, con la política de seguridad de contenido (CSP) activa. La API corre en <code>http://127.0.0.1:8000</code>.</td></tr>
+  <tr><td>Pantalla</td><td>Escritorio, 1366 × 860 px</td></tr>
+  <tr><td>Cuentas</td><td>Cuentas de demostración de comprador y vendedor, con la misma base de datos en las dos evaluaciones</td></tr>
+</table>
+
+<!-- ================= 2. PANTALLAS Y TAREAS ================= -->
+<h2>2. Pantallas y tareas seleccionadas</h2>
+<p>Elegimos tres flujos que cubren los dos perfiles principales y tres tipos de interacción: autenticación, búsqueda con compra, y registro de datos. En la versión inicial y en la corregida se usaron las mismas tareas, cuentas, datos y tamaño de pantalla.</p>
+<table>
+  <tr><th style="width:14%">Flujo</th><th style="width:30%">Tarea del usuario</th><th style="width:26%">Resultado esperado</th><th>Pantallas involucradas</th></tr>
+  <tr><td><b>F1. Inicio de sesión</b></td><td>Entrar como comprador. Antes se equivoca una vez de contraseña.</td><td>Ve un mensaje de error claro, lo corrige y llega al catálogo.</td><td><code>/login</code> (estado inicial, con campos vacíos y con contraseña incorrecta) → <code>/tienda</code></td></tr>
+  <tr><td><b>F2. Buscar y comprar</b></td><td>Buscar “café”, abrir el producto, agregarlo al carrito y llegar a la confirmación del pago.</td><td>Encuentra el producto, lo agrega y ve el total a pagar con el botón “Confirmar y pagar”.</td><td><code>/tienda</code> (catálogo y resultados) → <code>/tienda/producto/6</code> → <code>/tienda/carrito</code> → <code>/tienda/pago</code></td></tr>
+  <tr><td><b>F3. Registrar un producto</b></td><td>Como vendedor, crear un producto nuevo y enviarlo a revisión. Primero lo intenta con datos incompletos.</td><td>Sabe qué campos faltan, los completa y el producto queda “Pendiente de revisión”.</td><td><code>/vendedor/productos</code> → <code>/vendedor/productos/nuevo</code> (vacío y con errores)</td></tr>
+</table>
+
+<!-- ================= 3. HERRAMIENTAS ================= -->
+<h2>3. Herramientas utilizadas</h2>
+<table>
+  <tr><th style="width:20%">Herramienta</th><th style="width:40%">Configuración</th><th>Alcance</th></tr>
+  <tr><td><b>Lighthouse 13.6</b></td><td>Es el mismo motor que el panel <i>Lighthouse</i> de las DevTools de Chrome; lo ejecutamos desde la línea de comandos sobre Chromium con la sesión ya iniciada (<code>--disable-storage-reset</code>). Perfil de escritorio y categorías Accesibilidad, Rendimiento y Buenas prácticas.</td><td>7 pantallas: login, catálogo, producto, carrito, pago, mis productos y nuevo producto. Se generaron informes HTML y JSON.</td></tr>
+  <tr><td><b>axe-core 4.14</b></td><td>Es el motor de la extensión axe DevTools. Lo inyectamos en la página ya cargada y con sesión iniciada, con las reglas WCAG 2.0/2.1/2.2 A y AA más las buenas prácticas.</td><td>11 estados, incluidos los de error: login vacío, contraseña incorrecta, resultados de búsqueda, carrito con producto y formulario de producto con errores.</td></tr>
+  <tr><td><b>Recorrido con teclado</b> (prueba manual automatizada)</td><td>Con el teclado simulado (Tab, Enter) registramos dónde queda el foco, el orden de tabulación, el título de cada pantalla y si los campos con error se marcan como inválidos.</td><td>Los tres flujos.</td></tr>
+  <tr><td><b>Revisión del código</b></td><td>Revisamos los componentes de las pantallas seleccionadas: etiquetas, regiones, encabezados y mensajes de error.</td><td><code>Acceso.jsx</code>, <code>Catalogo.jsx</code>, <code>Carrito.jsx</code>, <code>Pago.jsx</code>, <code>ProductoNuevo.jsx</code> y los dos layouts.</td></tr>
+</table>
+<div class="nota"><b>Nota sobre WAVE.</b> No usamos WAVE porque la actividad pide WAVE <i>o</i> axe, y elegimos axe. Los resultados de axe se pueden reproducir con la extensión axe DevTools en Chrome abriendo las mismas pantallas.</div>
+
+<h3>Evidencia de ejecución</h3>
+<div class="par">
+  <figure><img src="lh_antes_F3-2_producto_nuevo.png"><figcaption>Lighthouse, versión inicial, “Agregar producto”: Rendimiento 63, Accesibilidad 98.</figcaption></figure>
+  <figure><img src="lh_antes_F2-4_carrito.png"><figcaption>Lighthouse, versión inicial, “Carrito”: Rendimiento 66, con un primer dibujado de 3.1 s.</figcaption></figure>
+</div>
+<p>Ejemplo de resultado de axe (versión inicial, catálogo), extraído de <code>antes/F2-1_catalogo.axe.json</code>:</p>
+<table><tr><td><code>label-content-name-mismatch</code> (impacto: <b>serious</b>) — <i>Elements must have their visible text as part of their accessible name</i><br><code>&lt;a class="ph" aria-label="Ver Café de olla 500g" href="/tienda/producto/6"&gt;Imagen producto&lt;/a&gt;</code></td></tr></table>
+
+<h3>Resultados generales de la versión inicial</h3>
+<table class="num">
+  <tr><th>Pantalla</th><th>Rendimiento</th><th>Accesibilidad</th><th>Buenas prácticas</th><th>Reglas de axe incumplidas</th></tr>
+  <tr><td>F1 Login</td><td>99</td><td>98</td><td>96</td><td>2 (landmark-one-main, region ×8)</td></tr>
+  <tr><td>F1 Login con error / vacío</td><td>—</td><td>—</td><td>—</td><td>2 (mismas)</td></tr>
+  <tr><td>F2 Catálogo / resultados</td><td>100</td><td>100</td><td>100</td><td>1 (label-content-name-mismatch)</td></tr>
+  <tr><td>F2 Producto</td><td>98</td><td>100</td><td>100</td><td>0</td></tr>
+  <tr><td>F2 Carrito</td><td>66</td><td>100</td><td>100</td><td>1 (empty-table-header)</td></tr>
+  <tr><td>F2 Pago</td><td>100</td><td>100</td><td>100</td><td>1 (page-has-heading-one)</td></tr>
+  <tr><td>F3 Mis productos</td><td>94</td><td>100</td><td>100</td><td>1 (region)</td></tr>
+  <tr><td>F3 Nuevo producto / con errores</td><td>63</td><td>98</td><td>100</td><td>2 (heading-order, region)</td></tr>
+</table>
+<p>Las herramientas automáticas dieron puntuaciones altas. Una puntuación de 100 solo indica que no se detectó ningún fallo <i>automatizable</i>. Por eso completamos la evaluación con el recorrido de teclado, que encontró los problemas de mayor efecto para el usuario: la pérdida del foco, los errores de validación sin señalar y los títulos de página repetidos.</p>
+
+<!-- ================= 4. TABLA DE PROBLEMAS ================= -->
+<h2>4. Problemas detectados y prioridades</h2>
+<p>Criterio: <span class="p-Alta">Alta</span> impide completar una tarea; <span class="p-Media">Media</span> dificulta la tarea, provoca errores o exige esfuerzo adicional; <span class="p-Baja">Baja</span> es una mejora menor de claridad, presentación o consistencia. <b>Ninguno de los problemas encontrados impide completar las tareas</b>, por lo que no hay problemas de prioridad alta.</p>
+<table class="grande">
+  <thead><tr><th style="width:4%">#</th><th style="width:10%">Pantalla o flujo</th><th style="width:19%">Problema detectado</th><th style="width:12%">Herramienta o método</th><th style="width:27%">Efecto en el usuario</th><th style="width:7%">Prioridad</th><th>Mejora propuesta</th></tr></thead>
+  <tr><td>P1</td><td>F3 Nuevo producto</td><td>Al enviar datos incompletos aparece un solo mensaje genérico al final del formulario. No dice qué campo falla, no lo marca y no lleva el foco a él. Tampoco se indica de antemano qué campos son obligatorios.</td><td>Recorrido con teclado; revisión de código</td><td>El vendedor tiene que adivinar qué falta y revisar todo el formulario (prueba y error). Para quien usa lector de pantalla, el mensaje no queda ligado a ningún campo. Es el problema que más esfuerzo extra provoca.</td><td class="p-Media">Media</td><td>Mostrar un mensaje junto a cada campo con error, marcarlo como inválido (<code>aria-invalid</code>, <code>aria-describedby</code>), llevar el foco al primero y señalar los obligatorios con *.</td></tr>
+  <tr><td>P2</td><td>F2 Búsqueda</td><td>Al buscar, el foco se pierde (se va al <code>body</code>) porque el campo de búsqueda se vuelve a crear. Tampoco se anuncia cuántos resultados hay.</td><td>Recorrido con teclado</td><td>Quien navega con teclado pierde su posición y tiene que volver a tabular desde el inicio. El usuario de lector de pantalla no sabe si la búsqueda encontró algo.</td><td class="p-Media">Media</td><td>Conservar el foco en el buscador y mostrar “N productos para «…»” en una región que se anuncia sola (<code>role="status"</code>).</td></tr>
+  <tr><td>P3</td><td>F1, F2, F3 (todas)</td><td>Al cambiar de pantalla, el foco queda en el <code>body</code> y el lector no anuncia el cambio. Además, todas las pantallas tienen el mismo título: “E-COMERCE”.</td><td>Recorrido con teclado</td><td>Tras abrir un producto, el usuario de lector no sabe que cambió la página. Con varias pestañas abiertas no puede distinguirlas.</td><td class="p-Media">Media</td><td>Al cambiar de ruta, poner como título de la pestaña el encabezado principal de la pantalla y mover el foco a ese encabezado.</td></tr>
+  <tr><td>P4</td><td>F2 Catálogo</td><td>La imagen de cada producto es un enlace cuyo nombre accesible (“Ver Café de olla 500g”) no contiene su texto visible (“Imagen producto”). Además, duplica el enlace del nombre.</td><td>axe (serious) y Lighthouse</td><td>Con control por voz, decir “clic en Imagen producto” no funciona. Con teclado hay dos paradas por tarjeta que llevan al mismo destino, lo que hace más largo el recorrido.</td><td class="p-Media">Media</td><td>Sacar el enlace de la imagen del orden de tabulación y del árbol de accesibilidad, porque el enlace del nombre ya cumple esa función.</td></tr>
+  <tr><td>P5</td><td>F2 Pago</td><td>La pantalla de pago no tiene encabezado principal (<code>h1</code>).</td><td>axe (page-has-heading-one)</td><td>Al navegar por encabezados, el lector empieza en “1. Dirección de entrega” sin saber que está en el pago. Es el paso final de la compra.</td><td class="p-Media">Media</td><td>Añadir el encabezado “Confirmar envío y pago” junto al botón “Volver al carrito”.</td></tr>
+  <tr><td>P6</td><td>F2 (todas las pantallas)</td><td>La fuente tipográfica se carga desde Google Fonts y bloquea el dibujado: en algunas cargas, el primer contenido tardó entre 3.1 y 3.5 s.</td><td>Lighthouse (Rendimiento 63–66)</td><td>La pantalla queda en blanco unos 3 s con una conexión lenta, y el usuario puede pensar que la página no responde. También depende de un servicio externo.</td><td class="p-Media">Media</td><td>Servir la fuente desde el propio sitio (paquete <code>@fontsource</code>) y quitar el dominio externo de la CSP.</td></tr>
+  <tr><td>P7</td><td>F1 Login</td><td>Tras un error de inicio de sesión, los campos no se marcan como inválidos ni se ligan al mensaje.</td><td>Recorrido con teclado</td><td>El mensaje se anuncia una vez, pero al volver al campo el lector solo dice “Correo”, sin mencionar el error.</td><td class="p-Baja">Baja</td><td>Añadir <code>aria-invalid</code> y <code>aria-describedby</code> mientras haya error.</td></tr>
+  <tr><td>P8</td><td>F1 Login</td><td>El botón “Mostrar” no dice qué muestra.</td><td>Revisión de código</td><td>Fuera de contexto (en la lista de botones del lector) no se entiende su función.</td><td class="p-Baja">Baja</td><td>Hacer que el lector lea “Mostrar contraseña” sin cambiar el texto visible.</td></tr>
+  <tr><td>P9</td><td>F1 Login, F3 Panel</td><td>El contenido está fuera de las regiones (no hay <code>&lt;main&gt;</code> en el login y la barra superior del panel es un <code>div</code>).</td><td>axe (landmark-one-main, region)</td><td>Quien usa lector de pantalla no puede saltar directamente al contenido con los atajos de regiones.</td><td class="p-Baja">Baja</td><td>Usar <code>&lt;main&gt;</code> y <code>&lt;header&gt;</code>.</td></tr>
+  <tr><td>P10</td><td>F3 Nuevo producto</td><td>Los encabezados saltan de <code>h1</code> a <code>h3</code>, y los botones de categoría no están agrupados bajo una etiqueta.</td><td>axe (heading-order); revisión de código</td><td>La estructura de la página se percibe incompleta. El lector anuncia “Deportes, botón” sin aclarar que es una categoría.</td><td class="p-Baja">Baja</td><td>Usar <code>h2</code> para las secciones y agrupar las categorías en <code>fieldset</code>/<code>legend</code>.</td></tr>
+  <tr><td>P11</td><td>F2 Carrito</td><td>La columna de acciones tiene el encabezado vacío, y el botón “Quitar” no dice qué producto quita.</td><td>axe (empty-table-header); revisión de código</td><td>Con varios productos en el carrito, el lector lista varios botones “Quitar” idénticos.</td><td class="p-Baja">Baja</td><td>Poner el encabezado “Acciones” (solo para lector) y nombrar el botón “Quitar &lt;producto&gt;”.</td></tr>
+  <tr><td>P12</td><td>F1 Login</td><td>Al abrir el login aparece un error 401 en la consola.</td><td>Lighthouse (Buenas prácticas 96)</td><td>No hay efecto visible: es la comprobación de si ya existe una sesión, que el API rechaza cuando no la hay.</td><td class="p-Baja">Baja</td><td>Pendiente. Requiere que el API responda 204/200 sin usuario en lugar de 401; queda fuera del alcance de la interfaz.</td></tr>
+  <tr><td>P13</td><td>F2 Catálogo</td><td>El producto “Café de olla 500g” aparece en la categoría DEPORTES.</td><td>Revisión visual</td><td>Puede confundir al filtrar por categoría.</td><td class="p-Baja">Baja</td><td>Pendiente. Es un dato de prueba de la base de datos, no un defecto de la interfaz.</td></tr>
+</table>
+
+<!-- ================= 5. PRUEBA CON USUARIOS ================= -->
+<h2 class="salto">5. Prueba breve con usuarios</h2>
+<div class="nota"><b>Sección pendiente de completar por el equipo.</b> La prueba debe hacerse con dos compañeros ajenos al equipo. Los datos de abajo se dejan en blanco a propósito: no deben llenarse con datos supuestos.</div>
+<p><b>Protocolo.</b> Cada participante recibe por escrito las tres tareas de la sección 2 y usa la versión <b>corregida</b> en la misma computadora y navegador, con las cuentas demo. En el primer intento no se le indica dónde pulsar. Se toma el tiempo desde que lee la tarea hasta que llega al resultado esperado. Al final de cada tarea se le pregunta: <i>¿Qué cambiarías para que esta tarea fuera más sencilla?</i></p>
+<table>
+  <tr><th style="width:12%">Participante</th><th style="width:14%">Tarea</th><th style="width:14%">Resultado<br>(sin ayuda / con ayuda / no completó)</th><th style="width:9%">Tiempo</th><th style="width:25%">Errores, dudas o dificultades</th><th>¿Qué cambiarías?</th></tr>
+  <tr><td rowspan="3">Participante 1<br><span style="font-size:8pt">(edad, experiencia)</span></td><td>F1 Inicio de sesión</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>F2 Buscar y comprar</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>F3 Registrar producto</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td rowspan="3">Participante 2<br><span style="font-size:8pt">(edad, experiencia)</span></td><td>F1 Inicio de sesión</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>F2 Buscar y comprar</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>F3 Registrar producto</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p><b>Observaciones generales:</b> ____________________________________________________________________________</p>
+<p>Si la prueba se hace primero con la versión inicial y luego se repite con la corregida <b>con las mismas personas</b>, hay que indicarlo: en el segundo intento ya conocen la aplicación, lo que reduce el tiempo y los errores por aprendizaje y no solo por las mejoras. La versión inicial se conserva en <code>respaldo_ecommerce_web_antes_accesibilidad_2026-11-30.tar.gz</code>.</p>
+
+<!-- ================= 6. MEJORAS ================= -->
+<h2 class="salto">6. Mejoras implementadas</h2>
+<p>Implementamos seis mejoras que resuelven los problemas P1–P11. Para cada una, repetimos la evaluación con la misma herramienta, en el mismo estado de pantalla y con los mismos datos. Las capturas “antes” se tomaron de la compilación original, que se sirvió desde el respaldo y tiene el mismo archivo <code>index-D3qnbQl_.js</code> que se evaluó al inicio.</p>
+
+<h3>Mejora 1 — Errores por campo en “Agregar producto” (P1, P10)</h3>
+<p><b>Cambio.</b> Cada campo inválido muestra su propio mensaje debajo, se marca con un borde rojo más grueso y con <code>aria-invalid</code>/<code>aria-describedby</code>, y el foco se mueve al primer campo con error. Los campos obligatorios llevan * y hay una nota que explica cuándo se piden la descripción y la categoría. Las categorías se agruparon en <code>fieldset</code> con <code>legend</code> y las secciones pasaron de <code>h3</code> a <code>h2</code> (con el mismo aspecto visual). Archivos: <code>ProductoNuevo.jsx</code> y <code>components/ui.jsx</code> (componente <code>Campo</code>).</p>
+<div class="par">
+  <figure><img src="../antes/E4_producto_nuevo_errores_arriba.png"><figcaption><span class="tag a">ANTES</span> Tras pulsar “Enviar a revisión” con el formulario vacío no se ve ningún cambio en la parte visible. El único mensaje está al final del formulario.</figcaption></figure>
+  <figure><img src="../despues/E4_producto_nuevo_errores_arriba.png"><figcaption><span class="tag d">DESPUÉS</span> Cada campo con error está marcado y explica qué falta. El foco queda en “Nombre”.</figcaption></figure>
+</div>
+<table>
+  <tr><th>Verificación (mismo estado: formulario vacío → “Enviar a revisión”)</th><th>Antes</th><th>Después</th></tr>
+  <tr><td>Mensajes</td><td>1 genérico: “Escribe al menos nombre, precio (mayor a 0) y stock.”</td><td>5 por campo + resumen: “Revisa los 5 campos marcados antes de continuar.”</td></tr>
+  <tr><td>Campos marcados como inválidos (<code>aria-invalid</code>)</td><td>0</td><td>5 (nombre, descripción, categorías, precio, stock)</td></tr>
+  <tr><td>Foco después de enviar</td><td><code>body</code> (sin foco)</td><td>Campo “Nombre”</td></tr>
+  <tr><td>Campos obligatorios indicados de antemano</td><td>Ninguno</td><td>Nombre *, Precio *, Stock *</td></tr>
+  <tr><td>axe en estado de error</td><td>2 reglas (heading-order, region)</td><td>0</td></tr>
+  <tr><td>Lighthouse Accesibilidad</td><td>98</td><td>100</td></tr>
+</table>
+
+<h3>Mejora 2 — Búsqueda que conserva el foco y anuncia resultados (P2, P4)</h3>
+<p><b>Cambio.</b> El buscador ya no se vuelve a crear en cada búsqueda: su texto se sincroniza con la dirección <code>?q=</code>, así que el foco permanece en él. Encima de los productos aparece “N productos para «…»” en una región <code>role="status"</code>, que el lector anuncia sin mover el foco. El enlace de la imagen de cada tarjeta se ocultó al teclado y al lector (<code>aria-hidden</code>, <code>tabIndex=-1</code>) porque repetía el enlace del nombre. Archivos: <code>ClienteLayout.jsx</code> y <code>Catalogo.jsx</code>.</p>
+<div class="par">
+  <figure><img src="../antes/E2_busqueda.png"><figcaption><span class="tag a">ANTES</span> Tras buscar “café” con Enter, el buscador pierde el foco y no se informa cuántos resultados hay.</figcaption></figure>
+  <figure><img src="../despues/E2_busqueda.png"><figcaption><span class="tag d">DESPUÉS</span> El buscador conserva el foco (contorno visible) y se muestra y anuncia “1 producto para «café»”.</figcaption></figure>
+</div>
+<table>
+  <tr><th>Verificación</th><th>Antes</th><th>Después</th></tr>
+  <tr><td>Foco después de buscar con Enter</td><td><code>body</code> (perdido)</td><td>Campo de búsqueda</td></tr>
+  <tr><td>Anuncio del número de resultados</td><td>Ninguno</td><td>“1 producto para «café»”</td></tr>
+  <tr><td>Paradas de tabulación por tarjeta de producto</td><td>3 (imagen, nombre, botón)</td><td>2 (nombre, botón)</td></tr>
+  <tr><td>axe en catálogo y resultados</td><td>1 regla seria (label-content-name-mismatch)</td><td>0</td></tr>
+</table>
+
+<h3>Mejora 3 — Título de pestaña y foco al cambiar de pantalla; encabezado en el pago (P3, P5)</h3>
+<p><b>Cambio.</b> Un nuevo hook, <code>useCambioDePantalla</code> (en <code>components/ui.jsx</code>), se usa en los dos layouts. Cada vez que cambia la ruta, pone como título de la pestaña el <code>h1</code> de la pantalla (por ejemplo, “Café de olla 500g · E-COMERCE”) y mueve el foco a ese encabezado, que es la práctica recomendada para aplicaciones de una sola página. No reacciona a <code>?q=</code>, para no quitar el foco del buscador. La pantalla de pago recibió el encabezado “Confirmar envío y pago”, y el login y el registro tienen su propio título.</p>
+<div class="par">
+  <figure><img src="../antes/E3_pago.png"><figcaption><span class="tag a">ANTES</span> El pago empieza con un botón y un <code>h2</code>; no hay título de pantalla.</figcaption></figure>
+  <figure><img src="../despues/E3_pago.png"><figcaption><span class="tag d">DESPUÉS</span> Encabezado “Confirmar envío y pago” con el botón para volver a su lado.</figcaption></figure>
+</div>
+<table>
+  <tr><th>Verificación</th><th>Antes</th><th>Después</th></tr>
+  <tr><td>Título de la pestaña: login / catálogo / producto / pago / nuevo producto</td><td>“E-COMERCE” en todas</td><td>“Iniciar sesión”, “Catálogo”, “Café de olla 500g”, “Confirmar envío y pago”, “Agregar producto” (+ “· E-COMERCE”)</td></tr>
+  <tr><td>Foco tras abrir un producto con Enter</td><td><code>body</code></td><td><code>h1</code> “Café de olla 500g”</td></tr>
+  <tr><td><code>h1</code> en pago (axe page-has-heading-one)</td><td>No existe</td><td>“Confirmar envío y pago” · 0 violaciones</td></tr>
+</table>
+
+<h3>Mejora 4 — Fuente tipográfica servida por el propio sitio (P6)</h3>
+<p><b>Cambio.</b> Se instaló <code>@fontsource/plus-jakarta-sans</code> (pesos 400–700) y se importa desde <code>main.jsx</code>. Se quitaron de <code>index.html</code> las ligas a Google Fonts y de la CSP los dominios <code>fonts.googleapis.com</code> y <code>fonts.gstatic.com</code>. Vite se configuró para no incrustar las fuentes como <code>data:</code>, ya que la CSP <code>font-src 'self'</code> las bloqueaba; esto se detectó en la reevaluación como un error de consola y se corrigió antes de tomar las mediciones finales.</p>
+<div class="par">
+  <figure><img src="lh_antes_F2-4_carrito.png"><figcaption><span class="tag a">ANTES</span> Carrito: Rendimiento 66, primer dibujado 3.1 s (la hoja de Google Fonts bloqueó el dibujado unos 2.97 s).</figcaption></figure>
+  <figure><img src="lh_despues_F2-4_carrito.png"><figcaption><span class="tag d">DESPUÉS</span> Carrito: Rendimiento 100, sin recursos externos que bloqueen el dibujado.</figcaption></figure>
+</div>
+
+<h3>Mejora 5 — Regiones, nombres de controles y estado de error en login y carrito (P7, P8, P9, P11)</h3>
+<p><b>Cambio.</b> El login y el registro usan <code>&lt;main&gt;</code>, y la barra superior del panel usa <code>&lt;header&gt;</code>. Los campos del login se marcan como inválidos y se ligan al mensaje mientras hay error. El botón de la contraseña se lee como “Mostrar contraseña” u “Ocultar contraseña”, aunque visualmente sigue diciendo “Mostrar” u “Ocultar”. En el carrito, la columna de acciones tiene el encabezado “Acciones” (solo para lector) y cada botón se llama “Quitar &lt;producto&gt;”.</p>
+<table>
+  <tr><th>Verificación</th><th>Antes</th><th>Después</th></tr>
+  <tr><td>axe en login (inicial, con error, vacío)</td><td>2 reglas en cada estado (landmark-one-main, region ×8)</td><td>0</td></tr>
+  <tr><td>Campos inválidos tras una contraseña incorrecta</td><td>0</td><td>2 (correo y contraseña ligados al mensaje)</td></tr>
+  <tr><td>Nombre accesible del botón de la contraseña</td><td>“Mostrar”</td><td>“Mostrar contraseña”</td></tr>
+  <tr><td>Botón para quitar del carrito</td><td>“Quitar”</td><td>“Quitar Café de olla 500g”</td></tr>
+  <tr><td>axe en carrito y mis productos</td><td>1 regla cada uno</td><td>0</td></tr>
+</table>
+
+<h3>Resultados finales comparados</h3>
+<table class="num">
+  <tr><th>Pantalla</th><th>Rendimiento<br>antes → después</th><th>Accesibilidad<br>antes → después</th><th>Buenas prácticas<br>antes → después</th><th>Reglas de axe<br>antes → después</th></tr>
+  <tr><td>F1 Login</td><td>99 → 100</td><td>98 → <b>100</b></td><td>96 → 96 *</td><td>2 → <b>0</b></td></tr>
+  <tr><td>F2 Catálogo</td><td>100 → 100</td><td>100 → 100</td><td>100 → 100</td><td>1 → <b>0</b></td></tr>
+  <tr><td>F2 Producto</td><td>98 → 100</td><td>100 → 100</td><td>100 → 100</td><td>0 → 0</td></tr>
+  <tr><td>F2 Carrito</td><td>66 → <b>100</b></td><td>100 → 100</td><td>100 → 100</td><td>1 → <b>0</b></td></tr>
+  <tr><td>F2 Pago</td><td>100 → 100</td><td>100 → 100</td><td>100 → 100</td><td>1 → <b>0</b></td></tr>
+  <tr><td>F3 Mis productos</td><td>94 → 100</td><td>100 → 100</td><td>100 → 100</td><td>1 → <b>0</b></td></tr>
+  <tr><td>F3 Nuevo producto (y con errores)</td><td>63 → <b>100</b></td><td>98 → <b>100</b></td><td>100 → 100</td><td>2 → <b>0</b></td></tr>
+</table>
+<p style="font-size:9pt">* El 96 en buenas prácticas del login se debe al error 401 de la comprobación de sesión (P12), que queda pendiente. Los valores de rendimiento varían entre ejecuciones; antes de la mejora 4, la misma pantalla obtuvo entre 63 y 100 según cuánto tardara Google Fonts. Después, las 7 pantallas obtuvieron 100.</p>
+<div class="ok">Después de los cambios, la compilación de producción se genera sin errores. El linter (oxlint) solo añade dos avisos de tipo “fast refresh”, por exportar funciones auxiliares desde <code>ui.jsx</code>, que afectan únicamente la recarga en desarrollo. Los recorridos repetidos llegaron hasta la pantalla de pago con el botón “Confirmar y pagar” y hasta la validación del formulario de producto. No se confirmaron pagos ni se crearon productos, para no alterar los datos de demostración.</div>
+
+<!-- ================= 7. CONCLUSIONES ================= -->
+<h2>7. Conclusiones</h2>
+<p><b>Mejoras logradas.</b> Las 11 pantallas y estados evaluados pasaron de tener entre 0 y 2 reglas de axe incumplidas a ninguna, y Lighthouse marca 100 en accesibilidad en las siete pantallas. El cambio más importante para el uso real no aparece en esas cifras: el recorrido con teclado mostró que el foco se perdía al buscar y al cambiar de pantalla, y que el formulario de producto no indicaba qué estaba mal. Esos tres problemas se corrigieron. Además, al servir la fuente localmente, la página ya no se queda en blanco unos 3 s cuando Google Fonts tarda.</p>
+<p><b>Problemas pendientes.</b> (1) El error 401 en la consola del login requiere un cambio en el API. (2) El producto de prueba está mal categorizado en la base de datos. (3) Al entrar al catálogo, el foco va al título “Catálogo”, así que para llegar al buscador hay que regresar con Mayús+Tab. Es el comportamiento recomendado para aplicaciones de una sola página, pero conviene confirmarlo en la prueba con usuarios.</p>
+<p><b>Limitaciones de la evaluación.</b> Las herramientas automáticas solo detectan una parte de los problemas de accesibilidad (los que se pueden comprobar en el código), así que una puntuación de 100 no garantiza una aplicación accesible. La evaluación se hizo solo en escritorio (1366 px) y en Chromium. No se probó con un lector de pantalla real (NVDA u Orca), ni en pantallas de celular, ni con los modos de alto contraste de la aplicación. El recorrido con teclado se hizo de forma automatizada, por lo que conviene repetirlo a mano. Por último, la prueba con usuarios (sección 5) está pendiente; sus resultados podrían justificar otras mejoras.</p>
+
+<h3>Archivos de evidencia</h3>
+<p style="font-size:9pt">En <code>evaluacion_accesibilidad/antes/</code> y <code>evaluacion_accesibilidad/despues/</code>: informes de Lighthouse (<code>*.report.html</code>, <code>*.report.json</code>), resultados de axe (<code>*.axe.json</code>), capturas de cada pantalla, el recorrido con teclado (<code>teclado.json</code>) y la evidencia de estados (<code>evidencia.json</code>).</p>
+</body>
+</html>

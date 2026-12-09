@@ -1,0 +1,33 @@
+{
+  "url": "/vendedor/productos/nuevo",
+  "violaciones": [
+    {
+      "id": "heading-order",
+      "impacto": "moderate",
+      "ayuda": "Heading levels should only increase by one",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": "h3:nth-child(1)",
+          "html": "<h3 style=\"margin-top: 0px;\">Información general</h3>",
+          "resumen": "Fix any of the following:\n  Heading order invalid"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impacto": "moderate",
+      "ayuda": "All page content should be contained by landmarks",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": ".top",
+          "html": "<div class=\"top\"><span>Panel del vendedor</span><span class=\"ch in\" style=\"margin-left: auto;\">Tienda Demo</span></div>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ],
+  "aprobadas": 35,
+  "incompletas": []
+}

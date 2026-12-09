@@ -1,0 +1,10 @@
+{
+ "url": "http://localhost:4173/tienda/producto/6",
+ "timestamp": "2026-12-03T04:15:55.941Z",
+ "violations": [],
+ "passes": 36,
+ "incomplete": [
+  "color-contrast",
+  "label-content-name-mismatch"
+ ]
+}

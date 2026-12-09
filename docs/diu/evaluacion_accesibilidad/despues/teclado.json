@@ -1,0 +1,62 @@
+{
+  "F1_titulo": "Iniciar sesión · E-COMERCE",
+  "F1_error": {
+    "mensaje": "Correo o contraseña incorrectos.",
+    "foco": "input «u»",
+    "campos_aria_invalid": 2,
+    "boton_mostrar_nombre": "Mostrar contraseña"
+  },
+  "F2_titulo_catalogo": "Catálogo · E-COMERCE",
+  "F2_orden_tab_catalogo": [
+    "button «Todo (para ti)»",
+    "button «Categorías»",
+    "select «Para mi edad (28 años)Todas»",
+    "select «TodosHasta $500$500 a $1,000Más de $1,000»",
+    "select «DisponibleTodos»",
+    "a «Café de olla 500g»",
+    "button «Agregar al carrito»",
+    "(body: sin foco)",
+    "a «EEcommerce»",
+    "input «Buscar productos»",
+    "a «Carrito 4»",
+    "button «CDPerfil»"
+  ],
+  "F2_busqueda": {
+    "url": "/tienda?q=caf%C3%A9",
+    "anuncio_resultados": [
+      "1 producto para «café» · Quitar búsqueda"
+    ],
+    "foco": "input «Buscar productos»"
+  },
+  "F2_tras_abrir_producto": {
+    "url": "/tienda/producto/6",
+    "titulo": "Café de olla 500g · E-COMERCE",
+    "foco": "h1 «Café de olla 500g»",
+    "h1": "Café de olla 500g"
+  },
+  "F2_pago": {
+    "titulo": "Confirmar envío y pago · E-COMERCE",
+    "h1": "Confirmar envío y pago"
+  },
+  "F2_carrito_botones_quitar": [
+    "Quitar Café de olla 500g"
+  ],
+  "F3_titulo": "Agregar producto · E-COMERCE",
+  "F3_obligatorios_marcados": [
+    "Nombre *",
+    "Precio *",
+    "Stock *"
+  ],
+  "F3_grupo_categorias": true,
+  "F3_error_vacio": {
+    "mensaje": "Escribe el nombre del producto.",
+    "foco": "input «fn»",
+    "campos_aria_invalid": [
+      "fn",
+      "fd",
+      "fc",
+      "fp",
+      "fs"
+    ]
+  }
+}

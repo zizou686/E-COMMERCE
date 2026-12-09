@@ -1,0 +1,29 @@
+{
+  "url": "/tienda/carrito",
+  "violaciones": [
+    {
+      "id": "empty-table-header",
+      "impacto": "minor",
+      "ayuda": "Table header text should not be empty",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": "th:nth-child(5)",
+          "html": "<th scope=\"col\"></th>",
+          "resumen": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+        }
+      ]
+    }
+  ],
+  "aprobadas": 40,
+  "incompletas": [
+    {
+      "id": "color-contrast",
+      "n": 1
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "n": 2
+    }
+  ]
+}

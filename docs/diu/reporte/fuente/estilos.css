@@ -1,0 +1,97 @@
+@font-face { font-family: "Jakarta"; src: url(fuentes_tipograficas/plus-jakarta-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url(fuentes_tipograficas/plus-jakarta-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url(fuentes_tipograficas/plus-jakarta-sans-latin-700-normal.woff2); font-weight: 700; }
+
+:root { --tx: #1F2340; --mu: #4C5070; --pri: #3F37C9; --bd: #C9CCDD; --fondo: #F3F4FA; }
+* { box-sizing: border-box; }
+html { font-size: 11pt; }
+body { margin: 0; font-family: "Noto Serif", "Liberation Serif", serif; color: var(--tx); line-height: 1.38; text-align: justify; hyphens: auto; }
+h1, h2, h3, h4, .portada, figcaption, table, .nota, .indice { font-family: "Jakarta", "Noto Sans", sans-serif; text-align: left; hyphens: manual; }
+h1 { font-size: 19pt; margin: 0 0 14pt; color: var(--pri); break-before: page; line-height: 1.2; }
+h2 { font-size: 13.5pt; margin: 18pt 0 6pt; break-after: avoid; line-height: 1.25; }
+h3 { font-size: 11.5pt; margin: 13pt 0 4pt; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 10pt 0 3pt; break-after: avoid; color: var(--mu); }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 7pt; padding-left: 18pt; }
+li { margin: 0 0 2.5pt; }
+code { font-family: "Liberation Mono", monospace; font-size: 9pt; background: var(--fondo); padding: 0 2px; border-radius: 2px; }
+a { color: var(--pri); text-decoration: none; }
+.pendiente { background: #FFE98A; padding: 0 3px; border-radius: 2px; font-weight: 600; }
+
+/* Portada */
+.portada { height: 22.4cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+.portada .uni { font-size: 16pt; font-weight: 700; margin: 0; }
+.portada .campus, .portada .facultad { font-size: 12.5pt; margin: 3pt 0 0; }
+.portada .ee { font-size: 12pt; margin-top: 26pt; color: var(--mu); }
+.portada .titulo { font-size: 24pt; font-weight: 700; color: var(--pri); margin: 8pt 0 4pt; line-height: 1.15; }
+.portada .subtitulo { font-size: 13pt; margin: 0; }
+.portada .datos { font-size: 11.5pt; line-height: 1.5; }
+.portada .datos b { display: block; font-size: 10pt; color: var(--mu); font-weight: 600; margin-top: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Índices */
+.indice { font-size: 10.5pt; }
+.indice ol { list-style: none; padding: 0; margin: 0; }
+.indice li { display: flex; align-items: baseline; margin: 2.5pt 0; }
+.indice li.n2 { padding-left: 16pt; font-size: 10pt; }
+.indice li.n1 { font-weight: 600; margin-top: 6pt; }
+.indice .t { flex: 0 1 auto; }
+.indice .relleno { flex: 1 1 auto; border-bottom: 1px dotted #9aa0b8; margin: 0 4pt; transform: translateY(-3pt); min-width: 10pt; }
+.indice .pg { flex: none; min-width: 16pt; text-align: right; }
+.indice.figuras li { font-size: 9.8pt; }
+
+/* Figuras */
+figure { margin: 10pt 0 12pt; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 18.6cm; display: block; margin: 0 auto; border: 0; }
+figcaption { font-size: 9.3pt; line-height: 1.32; margin-top: 5pt; text-align: left; color: var(--tx); }
+figcaption .num { font-weight: 700; }
+figcaption .tit { font-weight: 600; }
+.ref { white-space: nowrap; }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; line-height: 1.3; margin: 6pt 0 10pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: 1px solid var(--bd); padding: 3pt 4.5pt; vertical-align: top; text-align: left; }
+th { background: #E6E8F5; font-weight: 700; }
+td.c, th.c { text-align: center; }
+.tcap { font-family: "Jakarta", sans-serif; font-size: 9.3pt; font-weight: 700; margin: 10pt 0 0; break-after: avoid; }
+.ok { color: #14532D; font-weight: 600; } .no { color: #8B1A2E; font-weight: 600; } .parcial { color: #7A4B00; font-weight: 600; }
+
+/* Plantilla de mejoras */
+.mejora { border-left: 3pt solid var(--pri); padding: 1pt 0 1pt 9pt; margin: 6pt 0 10pt; }
+.mejora dt { font-family: "Jakarta", sans-serif; font-weight: 700; font-size: 10pt; margin-top: 5pt; break-after: avoid; }
+.mejora dd { margin: 1pt 0 0; }
+.nota { font-size: 9.5pt; background: var(--fondo); border: 1px solid #DDE0EE; border-radius: 4pt; padding: 6pt 8pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.nota b:first-child { color: var(--pri); }
+
+/* Mapa de navegación (figura en HTML) */
+.mapa { font-family: "Jakarta", sans-serif; font-size: 8.6pt; text-align: left; }
+.mapa .inicio { display: flex; gap: 6pt; justify-content: center; align-items: center; margin-bottom: 6pt; }
+.mapa .caja { border: 1.2px solid var(--pri); border-radius: 5pt; padding: 2.5pt 6pt; background: #fff; display: inline-block; }
+.mapa .caja.fuerte { background: var(--pri); color: #fff; font-weight: 700; }
+.mapa .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8pt; }
+.mapa .col { border: 1.4px solid; border-radius: 7pt; padding: 6pt; }
+.mapa .col h5 { margin: 0 0 5pt; font-size: 9.5pt; text-align: center; }
+.mapa .col.c { border-color: #1F7A3E; } .mapa .col.c h5 { color: #1F7A3E; }
+.mapa .col.v { border-color: #9A5B00; } .mapa .col.v h5 { color: #9A5B00; }
+.mapa .col.a { border-color: #B4233F; } .mapa .col.a h5 { color: #B4233F; }
+.mapa ol { list-style: none; margin: 0; padding: 0; }
+.mapa li { margin: 0 0 3pt; }
+.mapa li .caja { width: 100%; }
+.mapa li.flecha { text-align: center; color: var(--mu); margin: -1pt 0 2pt; font-size: 8pt; }
+.mapa li.sub { padding-left: 12pt; }
+.mapa small { color: var(--mu); display: block; font-size: 7.6pt; }
+
+/* Marcadores invisibles para calcular las páginas del índice */
+.mk { font-size: 1px; color: #fff; letter-spacing: 0; }
+
+/* Modos de impresión */
+body.solo-portada .cuerpo { display: none; }
+body.sin-portada .portada { display: none; }
+body.sin-portada .cuerpo > h1:first-child, body.sin-portada .cuerpo > section:first-child > h1:first-child { break-before: auto; }
+
+/* The accent of «Í» spilled onto the previous page: room above the h1 */
+h1 { padding-top: 6pt; line-height: 1.3; }
+
+/* APA 7 references: hanging indent of 1.27 cm, left-aligned so the URLs don't stretch */
+.refs p { padding-left: 1.27cm; text-indent: -1.27cm; text-align: left; hyphens: manual; margin-bottom: 8pt; overflow-wrap: anywhere; }

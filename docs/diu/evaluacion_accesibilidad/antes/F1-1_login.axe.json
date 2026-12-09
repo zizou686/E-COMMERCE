@@ -1,0 +1,68 @@
+{
+  "url": "/login",
+  "violaciones": [
+    {
+      "id": "landmark-one-main",
+      "impacto": "moderate",
+      "ayuda": "Document should have one main landmark",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": "html",
+          "html": "<html lang=\"es\">",
+          "resumen": "Fix all of the following:\n  Document does not have a main landmark"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impacto": "moderate",
+      "ayuda": "All page content should be contained by landmarks",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": ".lm",
+          "html": "<div class=\"lm\">E</div>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "h1",
+          "html": "<h1>Iniciar sesión</h1>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "p:nth-child(3)",
+          "html": "<p>Accede a E-COMERCE.</p>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "label[for=\"u\"]",
+          "html": "<label for=\"u\">Correo</label>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "#u",
+          "html": "<input class=\"fi\" id=\"u\" autocomplete=\"username\" maxlength=\"150\" required=\"\" type=\"email\" value=\"\">",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "label[for=\"p\"]",
+          "html": "<label for=\"p\">Contraseña</label>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "#p",
+          "html": "<input class=\"fi\" id=\"p\" autocomplete=\"current-password\" maxlength=\"128\" required=\"\" type=\"password\" value=\"\">",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "sel": "a",
+          "html": "<a class=\"b t w\" href=\"/registro\" data-discover=\"true\" style=\"margin-top: 10px; display: block; text-align: center; text-decoration: none; box-sizing: border-box;\">Crear cuenta de cliente</a>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ],
+  "aprobadas": 31,
+  "incompletas": []
+}

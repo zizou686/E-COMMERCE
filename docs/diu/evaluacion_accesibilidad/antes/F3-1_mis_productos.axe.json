@@ -1,0 +1,20 @@
+{
+  "url": "/vendedor/productos",
+  "violaciones": [
+    {
+      "id": "region",
+      "impacto": "moderate",
+      "ayuda": "All page content should be contained by landmarks",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": ".top",
+          "html": "<div class=\"top\"><span>Panel del vendedor</span><span class=\"ch in\" style=\"margin-left: auto;\">Tienda Demo</span></div>",
+          "resumen": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ],
+  "aprobadas": 36,
+  "incompletas": []
+}

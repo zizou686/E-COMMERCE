@@ -1,0 +1,14 @@
+Verificación de contraste WCAG 2.2 · 1.4.3 (AA texto normal >= 4.5:1). Calculado con la fórmula de luminancia relativa de WCAG sobre los colores de ecommerce_web/src/index.css. Fecha: 2026-12-02
+Par                                         Estándar Alto contr.   Cálido
+Texto principal / tarjeta                     15.30    19.80    13.34
+Texto principal / fondo                       14.29    21.00    12.79
+Texto secundario / tarjeta                     5.74    15.86     6.87
+Texto secundario / fondo                       5.36    16.83     6.59
+Texto de botón primario / botón                6.29    16.57     5.93
+Enlace o texto primario / tarjeta              6.29    15.62     7.78
+Estado OK (verde)                              4.80    11.20     4.80
+Aviso (ámbar)                                  4.86    10.27     4.86
+Error (rojo) / fondo de error                  5.51     8.11     5.51
+Mensaje de error / tarjeta                     6.46     8.72     6.22
+Insignia informativa                           6.58    17.40     6.58
+* = por debajo de 4.5:1

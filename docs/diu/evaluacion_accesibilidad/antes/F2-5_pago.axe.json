@@ -1,0 +1,20 @@
+{
+  "url": "/tienda/pago",
+  "violaciones": [
+    {
+      "id": "page-has-heading-one",
+      "impacto": "moderate",
+      "ayuda": "Page should contain a level-one heading",
+      "tags": [],
+      "nodos": [
+        {
+          "sel": "html",
+          "html": "<html lang=\"es\" data-fs=\"m\" data-bs=\"n\" data-ct=\"st\">",
+          "resumen": "Fix all of the following:\n  Page must have a level-one heading"
+        }
+      ]
+    }
+  ],
+  "aprobadas": 34,
+  "incompletas": []
+}

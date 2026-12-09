@@ -1,0 +1,15 @@
+{
+  "url": "/tienda/carrito",
+  "violaciones": [],
+  "aprobadas": 42,
+  "incompletas": [
+    {
+      "id": "color-contrast",
+      "n": 1
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "n": 2
+    }
+  ]
+}

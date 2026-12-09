@@ -1,0 +1,71 @@
+{
+ "fecha": "2026-12-03T04:15:47.396Z",
+ "axe": "4.14.1",
+ "etiquetas": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+  "best-practice"
+ ],
+ "viewport": "1280x800",
+ "versiones": {
+  "inicial": {
+   "F1_login": [
+    "landmark-one-main (moderate, 1)",
+    "region (moderate, 8)"
+   ],
+   "F1_login_error": [
+    "landmark-one-main (moderate, 1)",
+    "region (moderate, 8)"
+   ],
+   "F2_catalogo": [
+    "label-content-name-mismatch (serious, 1)"
+   ],
+   "F2_busqueda": [
+    "label-content-name-mismatch (serious, 1)"
+   ],
+   "F2_producto": [],
+   "F2_carrito": [
+    "empty-table-header (minor, 1)"
+   ],
+   "F2_pago": [
+    "page-has-heading-one (moderate, 1)"
+   ],
+   "carrito_final": {
+    "items": [],
+    "total": 0,
+    "advertencias": []
+   },
+   "F3_mis_productos": [
+    "region (moderate, 1)"
+   ],
+   "F3_producto_nuevo": [
+    "heading-order (moderate, 1)",
+    "region (moderate, 1)"
+   ],
+   "F3_producto_nuevo_errores": [
+    "heading-order (moderate, 1)",
+    "region (moderate, 1)"
+   ]
+  },
+  "actual": {
+   "F1_login": [],
+   "F1_login_error": [],
+   "F2_catalogo": [],
+   "F2_busqueda": [],
+   "F2_producto": [],
+   "F2_carrito": [],
+   "F2_pago": [],
+   "carrito_final": {
+    "items": [],
+    "total": 0,
+    "advertencias": []
+   },
+   "F3_mis_productos": [],
+   "F3_producto_nuevo": [],
+   "F3_producto_nuevo_errores": []
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "inicial": {
+    "titulo_login": "E-COMERCE",
+    "aria_login_error": "- text: E\n- heading \"Iniciar sesión\" [level=1]\n- paragraph: Accede a E-COMERCE.\n- text: Correo\n- textbox \"Correo\": comprador.demo@ejemplo.com\n- text: Contraseña\n- textbox \"Contraseña\"\n- button \"Mostrar\"\n- alert: Correo o contraseña incorrectos.\n- button \"Iniciar sesión\"\n- link \"Crear cuenta de cliente\":\n  - /url: /registro\n- status",
+    "carrito_inicial": {
+      "items": [],
+      "total": 0,
+      "advertencias": []
+    },
+    "titulo_catalogo": "E-COMERCE",
+    "foco_catalogo": "body",
+    "foco_tras_buscar": "body",
+    "aria_busqueda": "- main:\n  - heading \"Catálogo\" [level=1]\n  - button \"Todo (para ti)\" [pressed]\n  - button \"Categorías\"\n  - paragraph:\n    - text: Resultados para «café» ·\n    - link \"Quitar búsqueda\":\n      - /url: /tienda\n  - heading \"¡Catálogo adaptativo!\" [level=2]\n  - text: \"Ordenamos los productos según tu edad e intereses. Filtros: Edad\"\n  - combobox \"Edad\":\n    - option \"Para mi edad (28 años)\" [selected]\n    - option \"Todas\"\n  - text: Precio\n  - combobox \"Precio\":\n    - option \"Todos\" [selected]\n    - option \"Hasta $500\"\n    - option \"$500 a $1,000\"\n    - option \"Más de $1,000\"\n  - text: Stock\n  - combobox \"Stock\":\n    - option \"Disponible\" [selected]\n    - option \"Todos\"\n  - link \"Ver Café de olla 500g\":\n    - /url: /tienda/producto/6\n    - text: Imagen producto\n  - text: DEPORTES\n  - link \"Café de olla 500g\":\n    - /url: /tienda/producto/6\n  - text: Tienda Demo Para todas las edades $129.00\n  - button \"Agregar al carrito\"",
+    "titulo_producto": "E-COMERCE",
+    "aria_carrito": "- main:\n  - heading \"Tu carrito de compras (1 producto)\" [level=1]\n  - status: \"Validación de stock: todos los productos cuentan con inventario disponible para compra.\"\n  - table:\n    - rowgroup:\n      - row \"Producto Cantidad Precio unitario Subtotal\":\n        - columnheader \"Producto\"\n        - columnheader \"Cantidad\"\n        - columnheader \"Precio unitario\"\n        - columnheader \"Subtotal\"\n        - columnheader\n    - rowgroup:\n      - 'row \"Café de olla 500g Stock disponible: 8 unidades Menos Café de olla 500g 1 Más Café de olla 500g $129.00 $129.00 Quitar\"':\n        - 'cell \"Café de olla 500g Stock disponible: 8 unidades\"'\n        - cell \"Menos Café de olla 500g 1 Más Café de olla 500g\":\n          - button \"Menos Café de olla 500g\": −\n          - text: \"1\"\n          - button \"Más Café de olla 500g\": +\n        - cell \"$129.00\"\n        - cell \"$129.00\"\n        - cell \"Quitar\":\n          - button \"Quitar\"\n  - text: \"Subtotal: $129.00 Envío estimado: Gratis\"\n  - paragraph: \"Total: $129.00\"\n  - button \"Proceder a confirmar envío y pago →\"",
+    "titulo_pago": "E-COMERCE",
+    "carrito_final": {
+      "items": [],
+      "total": 0,
+      "advertencias": []
+    },
+    "titulo_producto_nuevo": "E-COMERCE",
+    "foco_tras_enviar": "button \"Enviar a revisión\"",
+    "aria_invalid": 0
+  },
+  "actual": {
+    "titulo_login": "Iniciar sesión · E-COMERCE",
+    "aria_login_error": "- main:\n  - heading \"Iniciar sesión\" [level=1]\n  - paragraph: Accede a E-COMERCE.\n  - text: Correo\n  - textbox \"Correo\" [invalid]: comprador.demo@ejemplo.com\n  - text: Contraseña\n  - textbox \"Contraseña\" [invalid]\n  - button \"Mostrar contraseña\"\n  - alert: Correo o contraseña incorrectos.\n  - button \"Iniciar sesión\"\n  - link \"Crear cuenta de cliente\":\n    - /url: /registro\n- status",
+    "carrito_inicial": {
+      "items": [],
+      "total": 0,
+      "advertencias": []
+    },
+    "titulo_catalogo": "Catálogo · E-COMERCE",
+    "foco_catalogo": "h1 \"Catálogo\"",
+    "foco_tras_buscar": "input \"Buscar productos\"",
+    "aria_busqueda": "- main:\n  - heading \"Catálogo\" [level=1]\n  - button \"Todo (para ti)\" [pressed]\n  - button \"Categorías\"\n  - status:\n    - text: 1 producto para «café» ·\n    - link \"Quitar búsqueda\":\n      - /url: /tienda\n  - heading \"¡Catálogo adaptativo!\" [level=2]\n  - text: \"Ordenamos los productos según tu edad e intereses. Filtros: Edad\"\n  - combobox \"Edad\":\n    - option \"Para mi edad (28 años)\" [selected]\n    - option \"Todas\"\n  - text: Precio\n  - combobox \"Precio\":\n    - option \"Todos\" [selected]\n    - option \"Hasta $500\"\n    - option \"$500 a $1,000\"\n    - option \"Más de $1,000\"\n  - text: Stock\n  - combobox \"Stock\":\n    - option \"Disponible\" [selected]\n    - option \"Todos\"\n  - text: DEPORTES\n  - link \"Café de olla 500g\":\n    - /url: /tienda/producto/6\n  - text: Tienda Demo Para todas las edades $129.00\n  - button \"Agregar al carrito\"",
+    "titulo_producto": "Café de olla 500g · E-COMERCE",
+    "aria_carrito": "- main:\n  - heading \"Tu carrito de compras (1 producto)\" [level=1]\n  - status: \"Validación de stock: todos los productos cuentan con inventario disponible para compra.\"\n  - table:\n    - rowgroup:\n      - row \"Producto Cantidad Precio unitario Subtotal Acciones\":\n        - columnheader \"Producto\"\n        - columnheader \"Cantidad\"\n        - columnheader \"Precio unitario\"\n        - columnheader \"Subtotal\"\n        - columnheader \"Acciones\"\n    - rowgroup:\n      - 'row \"Café de olla 500g Stock disponible: 8 unidades Menos Café de olla 500g 1 Más Café de olla 500g $129.00 $129.00 Quitar Café de olla 500g\"':\n        - 'cell \"Café de olla 500g Stock disponible: 8 unidades\"'\n        - cell \"Menos Café de olla 500g 1 Más Café de olla 500g\":\n          - button \"Menos Café de olla 500g\": −\n          - text: \"1\"\n          - button \"Más Café de olla 500g\": +\n        - cell \"$129.00\"\n        - cell \"$129.00\"\n        - cell \"Quitar Café de olla 500g\":\n          - button \"Quitar Café de olla 500g\": Quitar\n  - text: \"Subtotal: $129.00 Envío estimado: Gratis\"\n  - paragraph: \"Total: $129.00\"\n  - button \"Proceder a confirmar envío y pago →\"",
+    "titulo_pago": "Confirmar envío y pago · E-COMERCE",
+    "carrito_final": {
+      "items": [],
+      "total": 0,
+      "advertencias": []
+    },
+    "titulo_producto_nuevo": "Agregar producto · E-COMERCE",
+    "foco_tras_enviar": "input#fn \"\"",
+    "aria_invalid": 5
+  }
+}

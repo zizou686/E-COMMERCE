@@ -1,0 +1,10 @@
+{
+ "url": "http://localhost:4173/tienda/carrito",
+ "timestamp": "2026-12-03T04:15:58.345Z",
+ "violations": [],
+ "passes": 42,
+ "incomplete": [
+  "color-contrast",
+  "label-content-name-mismatch"
+ ]
+}

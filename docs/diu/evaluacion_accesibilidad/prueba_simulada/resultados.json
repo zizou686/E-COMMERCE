@@ -1,0 +1,160 @@
+{
+  "fecha": "2026-12-04T03:22:11.462Z",
+  "perfiles": {
+    "P1": {
+      "nombre": "Inexperto",
+      "K": 0.5,
+      "P": 1.5,
+      "M": 2,
+      "H": 0.4,
+      "B": 0.2
+    },
+    "P2": {
+      "nombre": "Con experiencia",
+      "K": 0.2,
+      "P": 1.1,
+      "M": 1.35,
+      "H": 0.4,
+      "B": 0.2
+    }
+  },
+  "resultados": [
+    {
+      "participante": "P1",
+      "perfil": "Inexperto",
+      "tarea": "F1",
+      "resultado": "Completó sin ayuda",
+      "ops": {
+        "K": 60,
+        "P": 7,
+        "M": 7,
+        "H": 4,
+        "B": 7
+      },
+      "tiempo_klm_s": 58,
+      "ejecucion_ms": 7727,
+      "observaciones": [
+        "Al pulsar sin datos: «Escribe tu correo y contraseña.»",
+        "Contraseña con minúsculas: «Correo o contraseña incorrectos.»",
+        "El campo de contraseña se vació tras el error: «Mostrar contraseña» no sirve para revisar qué se escribió mal",
+        "Llegó a /tienda — título: «Catálogo · E-COMERCE»"
+      ]
+    },
+    {
+      "participante": "P1",
+      "perfil": "Inexperto",
+      "tarea": "F2",
+      "resultado": "Completó sin ayuda",
+      "ops": {
+        "K": 4,
+        "P": 5,
+        "M": 13,
+        "H": 0,
+        "B": 5
+      },
+      "tiempo_klm_s": 37,
+      "ejecucion_ms": 8114,
+      "observaciones": [
+        "Buscar «cafe» sin acento: 1 producto; el foco quedó en Buscar productos <input>",
+        "El café aparece con la etiqueta «DEPORTES»: duda si es el producto correcto (P-datos ya conocido)",
+        "Al agregar: aviso flotante «Agregado al carrito»; contador del carrito: «Carrito 1»",
+        "Botones del carrito: «−», «+», «Quitar», «Proceder a confirmar envío y pago →»",
+        "Pantalla final: «Confirmar envío y pago» con botón «Confirmar y pagar $129.00»",
+        "Leyó el aviso «Pago simulado…»: no se le piden datos de tarjeta"
+      ]
+    },
+    {
+      "participante": "P1",
+      "perfil": "Inexperto",
+      "tarea": "F3",
+      "resultado": "Completó sin ayuda",
+      "ops": {
+        "K": 74,
+        "P": 9,
+        "M": 14,
+        "H": 2,
+        "B": 9
+      },
+      "tiempo_klm_s": 81,
+      "ejecucion_ms": 10100,
+      "observaciones": [
+        "Escribió «$85» en Precio: el campo quedó con «85» (el campo numérico no acepta el signo $ y no avisa)",
+        "Primer envío: «Revisa los 2 campos marcados antes de continuar.»; foco en Descripción <textarea>",
+        "Campos marcados en rojo: 2",
+        "No hay categoría de alimentos; eligió «Hogar». Estado del botón: aria-pressed=true",
+        "Dejó vacío «Imágenes (una URL https://…)»: no sabe qué es una URL y no hay botón para subir una foto",
+        "Tras el segundo envío: /vendedor/productos · aviso «Producto enviado a revisión»",
+        "Fila en la lista: «Mermelada de fresa 250gHogar$85.0010Pendiente de revisión»"
+      ]
+    },
+    {
+      "participante": "P2",
+      "perfil": "Con experiencia",
+      "tarea": "F1",
+      "resultado": "Completó sin ayuda",
+      "ops": {
+        "K": 64,
+        "P": 1,
+        "M": 2,
+        "H": 0,
+        "B": 1
+      },
+      "tiempo_klm_s": 17,
+      "ejecucion_ms": 4330,
+      "observaciones": [
+        "Foco inicial: Correo <input>",
+        "Tras 1 Tab: Contraseña <input>",
+        "Error anunciado en role=alert: «Correo o contraseña incorrectos.»; foco en Contraseña <input>",
+        "Llegó a /tienda; foco en Catálogo <h1>"
+      ]
+    },
+    {
+      "participante": "P2",
+      "perfil": "Con experiencia",
+      "tarea": "F2",
+      "resultado": "Completó sin ayuda",
+      "ops": {
+        "K": 33,
+        "P": 1,
+        "M": 4,
+        "H": 0,
+        "B": 1
+      },
+      "tiempo_klm_s": 13,
+      "ejecucion_ms": 11101,
+      "observaciones": [
+        "Foco al entrar al catálogo: Catálogo <h1>",
+        "Llegó al buscador con 10 Tab",
+        "Resultado anunciado: «1 producto»; foco sigue en Buscar productos <input>",
+        "Del buscador al enlace del producto: 8 Tab (pasa por carrito, perfil, filtros y selects)",
+        "En el producto, foco en Café de olla 500g <h1>",
+        "«Agregar al carrito» a 3 Tab; aviso: «Agregado al carrito»; foco tras agregar: (ninguno: body) <body>",
+        "Botón para seguir: «Proceder a confirmar envío y pago →»",
+        "En el pago, «Confirmar y pagar» a 5 Tab desde el título; los radios de pago se cambian con flechas"
+      ]
+    },
+    {
+      "participante": "P2",
+      "perfil": "Con experiencia",
+      "tarea": "F3",
+      "resultado": "Completó sin ayuda",
+      "ops": {
+        "K": 92,
+        "P": 11,
+        "M": 5,
+        "H": 0,
+        "B": 11
+      },
+      "tiempo_klm_s": 39,
+      "ejecucion_ms": 9641,
+      "observaciones": [
+        "Enter en Descripción: agrega un salto de línea (es textarea), no envía",
+        "Primer envío: «Revisa los 3 campos marcados antes de continuar.»; foco en Deportes <button>",
+        "Categoría «Tecnologia» (sin acento); aria-pressed=true",
+        "Con imagen http://: «Revisa el campo marcado antes de continuar.» / «Cada imagen debe ser una dirección que empiece con https://»",
+        "Tras corregir: /vendedor/productos · aviso «Producto enviado a revisión»",
+        "Fila en la lista: «Audífonos inalámbricos X2Tecnologia$899.9015Pendiente de revisión»"
+      ]
+    }
+  ]
+}

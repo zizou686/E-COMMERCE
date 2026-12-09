@@ -7,14 +7,14 @@ Tecnologías, campus Ixtaczoquitlán, grupo 502).
 **Integrantes:** Samuel Maciel Villa, Julián Kristof Márquez Morales,
 Arturo Carrera Huerta, Ángel Jesús Moreno Corona.
 
-## Estado: fase 6 (adaptación de la interfaz por edad)
+## Estado: fase 7 (entrega de DIU)
 
 Contenido actual del repositorio:
 
 | Carpeta | Contenido |
 |---|---|
-| `docs/` | Especificación del sistema (`especificacion_YaVamosaChambear.pdf`) |
-| `design/` | Bocetos en Figma (administrador y comprador), diagrama (`diagrama.drawio`) y prototipo navegable del panel de administración (`prototipo_admin_interactivo.html`, se abre directo en el navegador) |
+| `docs/` | Especificación del sistema (`especificacion_YaVamosaChambear.pdf`) y entregables por experiencia educativa |
+| `design/` | Bocetos en Figma (administrador y comprador), diagrama (`diagrama.drawio`) prototipo navegable del panel de administración (`prototipo_admin_interactivo.html`, se abre directo en el navegador) y capturas de la interfaz (`capturas_interfaz/`) |
 | `database/` | Esquema relacional de PostgreSQL alineado con la API, datos de ejemplo y scripts de migración (`migraciones/`) para actualizar una base creada con el esquema original |
 | `web/` | Interfaz React (Vite) para administrador, vendedor y comprador; consume la API por el proxy `/api`. Detalles en [`web/README.md`](web/README.md) |
 | `api/` | API RESTful con FastAPI organizada por recursos (sesiones, usuarios, vendedores, productos, categorías, carrito, compras, pedidos, envíos, incidencias, reportes); sesión por cookie HttpOnly + token CSRF, permisos por rol, límite de intentos de inicio de sesión y pruebas con pytest. Guía de rutas: [`api/docs/MIGRACION_REST.md`](api/docs/MIGRACION_REST.md) |
@@ -69,6 +69,7 @@ Cuentas de prueba: [`CUENTAS_DEMO.txt`](CUENTAS_DEMO.txt).
 - [x] Evaluación y mejoras de accesibilidad
 - [x] Adaptación de la interfaz según la edad del usuario
 - [ ] Entregables por experiencia educativa (`docs/<materia>/`)
+  - [x] Diseño de Interfaces de Usuario → [`docs/diu/`](docs/diu/), etiqueta `diu-v1.0`
 
 El historial de commits se registra en [`BITACORA.md`](BITACORA.md).
 Cada entrega a una experiencia educativa se marcará con una etiqueta

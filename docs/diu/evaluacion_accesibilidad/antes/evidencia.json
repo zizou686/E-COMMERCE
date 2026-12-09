@@ -1,0 +1,12 @@
+{
+  "busqueda_foco": "body",
+  "pago_h1": null,
+  "form_foco": "body",
+  "form_mensaje": [
+    "Escribe al menos nombre, precio (mayor a 0) y stock."
+  ],
+  "form_axe": [
+    "heading-order",
+    "region"
+  ]
+}

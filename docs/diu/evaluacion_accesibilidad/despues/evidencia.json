@@ -1,0 +1,14 @@
+{
+  "busqueda_foco": "input# ",
+  "pago_h1": "Confirmar envío y pago",
+  "form_foco": "input#fn ",
+  "form_mensaje": [
+    "Escribe el nombre del producto.",
+    "Escribe una descripción para enviarlo a revisión.",
+    "Elige al menos una categoría para enviarlo a revisión.",
+    "Escribe un precio mayor a 0.",
+    "Escribe el stock (0 o más).",
+    "Revisa los 5 campos marcados antes de continuar."
+  ],
+  "form_axe": []
+}

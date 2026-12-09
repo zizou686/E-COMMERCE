@@ -1,0 +1,44 @@
+{
+  "F1_titulo": "E-COMERCE",
+  "F2_titulo_catalogo": "E-COMERCE",
+  "F2_orden_tab_catalogo": [
+    "a «EEcommerce»",
+    "input «Buscar productos»",
+    "a «Carrito 1»",
+    "button «CDPerfil»",
+    "button «Todo (para ti)»",
+    "button «Categorías»",
+    "select «Para mi edad (28 años)Todas»",
+    "select «TodosHasta $500$500 a $1,000Más de $1,000»",
+    "select «DisponibleTodos»",
+    "a «Ver Café de olla 500g»",
+    "a «Café de olla 500g»",
+    "button «Agregar al carrito»"
+  ],
+  "F2_busqueda": {
+    "url": "/tienda?q=caf%C3%A9",
+    "anuncio_resultados": [],
+    "foco": "(body: sin foco)"
+  },
+  "F2_tras_abrir_producto": {
+    "url": "/tienda/producto/6",
+    "titulo": "E-COMERCE",
+    "foco": "(body: sin foco)",
+    "h1": "Café de olla 500g"
+  },
+  "F2_pago": {
+    "titulo": "E-COMERCE",
+    "h1": "(no hay h1)"
+  },
+  "F2_carrito_botones_quitar": [
+    "Quitar"
+  ],
+  "F3_titulo": "E-COMERCE",
+  "F3_obligatorios_marcados": [],
+  "F3_grupo_categorias": false,
+  "F3_error_vacio": {
+    "mensaje": "Escribe al menos nombre, precio (mayor a 0) y stock.",
+    "foco": "input «fn»",
+    "campos_aria_invalid": []
+  }
+}

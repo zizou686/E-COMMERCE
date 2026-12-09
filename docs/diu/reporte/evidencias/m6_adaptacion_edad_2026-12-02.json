@@ -1,0 +1,83 @@
+{
+ "fecha": "2026-12-03T04:12:28.259Z",
+ "cuenta_prueba": "prueba.adulto.mayor@ejemplo.com",
+ "edad": 68,
+ "registro_url": "/tienda",
+ "registro_error": null,
+ "inicial": {
+  "bienvenida_modo": {
+   "fs": "m",
+   "bs": "n",
+   "ct": "st"
+  },
+  "bienvenida_texto_perfil": "Perfil asignado: Lectura fácil",
+  "catalogo_modo": {
+   "fs": "m",
+   "bs": "n",
+   "ct": "st"
+  },
+  "axe_catalogo": [],
+  "demo_28_modo": {
+   "fs": "m",
+   "bs": "n",
+   "ct": "st"
+  }
+ },
+ "actual": {
+  "bienvenida_modo": {
+   "fs": "l",
+   "bs": "g",
+   "ct": "hc"
+  },
+  "bienvenida_texto_perfil": "Perfil asignado: Accesible (60 años o más). Ajustamos letra, botones y contraste según tu edad; puedes cambiarlos abajo.",
+  "catalogo_modo": {
+   "fs": "l",
+   "bs": "g",
+   "ct": "hc"
+  },
+  "axe_catalogo": [],
+  "axe_accesibilidad": [],
+  "vista_previa": [
+   {
+    "edad": "8",
+    "fs": "l",
+    "bs": "g",
+    "ct": "hc",
+    "perfil": "Perfil asignado: Infantil (menos de 12 años). Ajustamos letra, botones y contraste según tu edad; puedes cambiarlos abajo."
+   },
+   {
+    "edad": "15",
+    "fs": "m",
+    "bs": "n",
+    "ct": "st",
+    "perfil": "Perfil asignado: Juvenil (12 a 17 años). Ajustamos letra, botones y contraste según tu edad; puedes cambiarlos abajo."
+   },
+   {
+    "edad": "35",
+    "fs": "m",
+    "bs": "n",
+    "ct": "st",
+    "perfil": "Perfil asignado: Estándar (18 a 59 años). Ajustamos letra, botones y contraste según tu edad; puedes cambiarlos abajo."
+   },
+   {
+    "edad": "68",
+    "fs": "l",
+    "bs": "g",
+    "ct": "hc",
+    "perfil": "Perfil asignado: Accesible (60 años o más). Ajustamos letra, botones y contraste según tu edad; puedes cambiarlos abajo."
+   }
+  ],
+  "manual_respetado": {
+   "edad": "70",
+   "fs": "m",
+   "bs": "g",
+   "ct": "hc",
+   "perfil": "Perfil asignado: Accesible (60 años o más). Ajustamos letra, botones y contraste según tu edad; puedes cambiarlos abajo."
+  },
+  "demo_28_modo": {
+   "fs": "m",
+   "bs": "n",
+   "ct": "st"
+  }
+ }
+}

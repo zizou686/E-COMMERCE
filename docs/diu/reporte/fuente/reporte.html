@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ProyectoFinal_DIU_ECOMERCE</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- ===================================================== PORTADA ===================================================== -->
+<section class="portada">
+  <div>
+    <p class="uni">Universidad Veracruzana</p>
+    <p class="campus">Campus Ixtaczoquitlán</p>
+    <p class="facultad">Facultad de Negocios y Tecnologías</p>
+    <p class="ee">Experiencia educativa: Diseño de Interfaces de Usuario</p>
+  </div>
+  <div>
+    <p class="titulo">E-COMERCE: tienda en línea adaptativa</p>
+    <p class="subtitulo">Reporte técnico final del proyecto</p>
+  </div>
+  <div class="datos">
+    <b>Integrantes</b>
+    Samuel Maciel Villa<br>
+    Julián Kristof Márquez Morales<br>
+    Arturo Carrera Huerta<br>
+    Ángel Jesús Moreno Corona
+    <b>Grupo</b>
+    502
+    <b>Docente</b>
+    Jorge Ernesto González Díaz
+    <b>Fecha de entrega</b>
+    3 de diciembre de 2026
+  </div>
+</section>
+
+<div class="cuerpo">
+
+<!-- ===================================================== ÍNDICES ===================================================== -->
+<section>
+  <h1 class="sin-num">Índice general</h1>
+  <nav id="toc" class="indice"></nav>
+</section>
+<section>
+  <h1 class="sin-num">Índice de figuras</h1>
+  <nav id="lof" class="indice figuras"></nav>
+  <h2 class="sin-num" style="margin-top:22pt">Índice de tablas</h2>
+  <nav id="lot" class="indice figuras"></nav>
+</section>
+
+<!-- ===================================================== 1 ===================================================== -->
+<section>
+<h1 id="s1" class="sin-num">Introducción</h1>
+<p>Este reporte documenta el diseño de la interfaz de <b>E-COMERCE</b>, una tienda en línea que adapta su presentación a la edad de la persona compradora, y explica cómo evolucionó a lo largo de la experiencia educativa. La portada corresponde al apartado 1 de la estructura solicitada, y los demás conservan su numeración: problemática y contexto de uso (2), propuesta de solución (3), estándares, técnicas y heurísticas (4), herramientas (5), evidencias de la evolución (6), resultados y conclusiones (7) y referencias (8).</p>
+<p>Todas las capturas se tomaron de la propia aplicación o de sus versiones anteriores, con el mismo tamaño de ventana (1280 × 800 px), los mismos datos y las mismas cuentas de demostración; se generaron al doble de resolución, por lo que pueden ampliarse en el PDF para leer los detalles. Los resultados numéricos provienen de herramientas de evaluación automatizada y de mediciones del navegador. <b>No se realizaron pruebas con usuarios ni una evaluación heurística formal</b>; por eso, a lo largo del documento se distingue entre lo que una captura permite verificar (cambio visible), lo que una herramienta midió (resultado de evaluación automatizada) y el efecto que se espera en las personas usuarias, que todavía no se ha comprobado.</p>
+</section>
+
+<!-- ===================================================== 2 ===================================================== -->
+<section>
+<h1 id="s2">2. Problemática y contexto de uso</h1>
+
+<h2 id="s2-1">2.1 ¿Cuál es el problema y en qué contexto se presenta?</h2>
+<p>Las tiendas en línea suelen ofrecer una sola interfaz para todas las personas: el mismo tamaño de letra, la misma densidad de información, los mismos controles y el mismo contraste, sin importar si quien compra es un niño, una persona joven, un adulto o un adulto mayor. La especificación funcional del proyecto (Equipo del proyecto, 2026) parte de esta observación y plantea una plataforma de comercio electrónico <i>adaptativa</i>: durante el registro se obtiene la edad del comprador, el sistema determina un <b>perfil de adaptación</b> y, con base en él, modifica el tamaño de la tipografía y de los botones, el contraste y la complejidad con la que se presenta el catálogo. La misma especificación establece dos límites: la adaptación no debe restringir los productos que la persona puede consultar o comprar, y la persona puede corregir la adaptación automática cuando no le resulte adecuada.</p>
+<p>El contexto de uso es la compra en línea desde una computadora o un teléfono, con distintos niveles de experiencia digital y de conectividad, según el análisis de contexto que el equipo hizo con la norma ISO 9241-11 (International Organization for Standardization [ISO], 2018). La plataforma tiene además dos contextos de trabajo: el de pequeños vendedores que administran su catálogo, inventario y envíos, y el de un administrador que modera productos y supervisa pedidos e incidencias.</p>
+<div class="nota"><b>Origen de la información.</b> La problemática se definió a partir del análisis del equipo y quedó documentada en la especificación funcional (28 de septiembre de 2026). No se realizaron entrevistas, encuestas ni observaciones de campo; el propio diagnóstico del equipo con la norma ISO 9241-210 (ISO, 2019) lo reconoce al señalar que las necesidades se infirieron de otras plataformas. Para no presentar supuestos como datos, en este apartado se apoyan las necesidades de cada grupo de edad en fuentes publicadas y se señalan como tales.</div>
+
+<h2 id="s2-2">2.2 ¿Quiénes son las personas usuarias y qué necesitan?</h2>
+<p>El sistema tiene tres roles con responsabilidades separadas (Equipo del proyecto, 2026). No se elaboraron personas (<i>personas</i> de diseño) a partir de investigación con usuarios; los perfiles siguientes resumen lo que establece la especificación y lo que reportan las fuentes consultadas.</p>
+<p class="tcap" data-tab id="tab-usuarios">Perfiles de personas usuarias y necesidades</p>
+<table>
+<thead><tr><th style="width:17%">Perfil</th><th style="width:43%">Necesidades</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td><b>Comprador</b> (cualquier edad; el sistema distingue menos de 12, 12 a 17, 18 a 59 y 60 o más años)</td><td>Encontrar productos con poco esfuerzo, comprarlos con seguridad y saber en qué estado está su pedido. Que la interfaz se ajuste a su edad sin perder la libertad de buscar cualquier producto, y poder cambiar esa adaptación.</td><td>Especificación, secciones 2.2, 3.1 a 3.16.</td></tr>
+<tr><td>— Adultos mayores</td><td>Con la edad disminuyen la visión (por ejemplo, la sensibilidad al contraste), la destreza manual (dificultad para usar el ratón y pulsar objetivos pequeños) y funciones como la memoria a corto plazo (Henry, 2025). El texto pequeño, los objetivos de clic o toque pequeños y el texto con poco contraste son problemas de usabilidad para este grupo (Kane, 2019). De ahí el equipo derivó la necesidad de letra más grande, buen contraste y controles más amplios.</td><td>Henry (2025); Kane (2019); inferencia del equipo.</td></tr>
+<tr><td>— Niñas y niños</td><td>Los más pequeños aún no leen o leen con dificultad, escriben despacio y manejan con dificultad el ratón. Se recomienda diseñar para rangos de edad estrechos, con acciones grandes y sencillas para los más pequeños (Sherwin y Nielsen, 2019). El equipo derivó de ahí la necesidad de controles grandes y de más guía.</td><td>Sherwin y Nielsen (2019); inferencia del equipo.</td></tr>
+<tr><td><b>Vendedor</b></td><td>Registrar productos con información completa y coherente (edad recomendada, categorías, etiquetas), controlar el inventario y atender pedidos dentro del plazo.</td><td>Especificación, secciones 4.1 a 4.25.</td></tr>
+<tr><td><b>Administrador</b></td><td>Revisar y aprobar o rechazar productos, supervisar pedidos, vendedores e incidencias, y tener a la vista las alertas que requieren intervención.</td><td>Especificación, secciones 5.1 a 5.13.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s2-3">2.3 ¿Qué tareas necesitan realizar?</h2>
+<ul>
+<li><b>Comprador:</b> registrarse e indicar su edad; ajustar la presentación (letra, botones, contraste); elegir intereses; buscar y filtrar productos; consultar un producto; gestionar el carrito; confirmar envío y pago; consultar sus pedidos y el seguimiento del envío.</li>
+<li><b>Vendedor:</b> agregar productos y enviarlos a revisión; consultar y desactivar productos; actualizar el inventario; avanzar los pedidos (en preparación, listo para envío, enviado); consultar ventas y estadísticas.</li>
+<li><b>Administrador:</b> revisar productos pendientes; supervisar pedidos; atender incidencias e incumplimientos; administrar clientes y vendedores.</li>
+</ul>
+<p>Para el diseño y la evaluación se eligieron tres tareas que cubren los dos perfiles con más interacción y tres tipos de interacción distintos: <b>F1. Iniciar sesión</b> (autenticación con un error de contraseña), <b>F2. Buscar y comprar</b> (búsqueda, detalle, carrito y pago) y <b>F3. Registrar un producto</b> (formulario largo con validación).</p>
+
+<h2 id="s2-4">2.4 ¿Qué dificultades encuentran al realizarlas?</h2>
+<p>Las dificultades se identificaron de dos formas: a partir de la especificación y de las fuentes (dificultades previstas) y mediante la evaluación de la propia interfaz (dificultades observadas con herramientas, sin participación de usuarios).</p>
+<p class="tcap" data-tab id="tab-dificultades">Dificultades identificadas y cómo se identificaron</p>
+<table>
+<thead><tr><th style="width:42%">Dificultad</th><th style="width:20%">Tarea</th><th>Cómo se identificó</th></tr></thead>
+<tbody>
+<tr><td>Una interfaz única (letra pequeña, botones pequeños, contraste estándar) dificulta la lectura y la interacción a adultos mayores y niños.</td><td>Todas las del comprador</td><td>Prevista: especificación; Henry (2025); Kane (2019); Sherwin y Nielsen (2019).</td></tr>
+<tr><td>En la versión evaluada, el perfil por edad solo se mostraba como un nombre: la interfaz no cambiaba aunque el comprador tuviera 68 años.</td><td>Registro y configuración inicial</td><td>Observada: revisión de conformidad con la especificación (2 de diciembre).</td></tr>
+<tr><td>Al registrarse, el comprador no llegaba a la configuración inicial (accesibilidad e intereses): la aplicación lo enviaba directo al catálogo.</td><td>Registro</td><td>Observada: prueba automatizada del registro (2 de diciembre).</td></tr>
+<tr><td>Al enviar el formulario de producto incompleto aparecía un solo mensaje genérico al final; ningún campo se marcaba y no se indicaban los obligatorios.</td><td>F3</td><td>Observada: recorrido con teclado y revisión de código.</td></tr>
+<tr><td>Al buscar, el foco se perdía y no se anunciaba cuántos resultados había; al cambiar de pantalla el foco quedaba en el documento y todas las pestañas se llamaban «E-COMERCE».</td><td>F2</td><td>Observada: recorrido con teclado.</td></tr>
+<tr><td>La pantalla de pago no tenía encabezado principal; el login no tenía región principal; los botones «Quitar» y «Mostrar» no decían qué hacían.</td><td>F1, F2</td><td>Observada: axe-core y árbol de accesibilidad.</td></tr>
+<tr><td>La página quedaba en blanco unos 3 s mientras cargaba la tipografía desde un servicio externo.</td><td>F2, F3</td><td>Observada: Lighthouse (rendimiento 63 a 66).</td></tr>
+</tbody>
+</table>
+
+<h2 id="s2-5">2.5 ¿Qué aspectos del problema atiende el proyecto?</h2>
+<ul>
+<li><b>Adaptación por edad con control del usuario:</b> el perfil se calcula a partir de la edad y se aplica a la letra, los botones y el contraste desde el primer ingreso; la persona puede cambiar cada ajuste y su elección se respeta.</li>
+<li><b>Libertad para explorar:</b> el catálogo ordena por compatibilidad («Para ti»), pero la búsqueda y el filtro «Todas» las edades permiten llegar a cualquier producto.</li>
+<li><b>Compra con menos errores:</b> validación de inventario en el carrito, direcciones guardadas y un pago simulado que no solicita datos de tarjeta.</li>
+<li><b>Accesibilidad de los flujos principales:</b> mensajes de error por campo, foco y títulos al cambiar de pantalla, anuncio de resultados y nombres de controles comprensibles para tecnologías de apoyo.</li>
+<li><b>Trabajo del vendedor y del administrador:</b> estados de producto y de pedido visibles, acciones disponibles solo cuando proceden y alertas de revisión e incumplimiento.</li>
+</ul>
+<p>Quedan fuera de la versión entregada la adaptación de la densidad del catálogo y del nivel de guía por perfil, la edición completa de productos por el vendedor y las notificaciones al comprador (apartado <a href="#s3-4">3.4</a>).</p>
+</section>
+
+<!-- ===================================================== 3 ===================================================== -->
+<section>
+<h1 id="s3">3. Propuesta de solución</h1>
+
+<h2 id="s3-1">3.1 Objetivo y funciones principales</h2>
+<p><b>Objetivo.</b> Ofrecer una tienda en línea funcional en la que la presentación de la interfaz se adapte automáticamente a la edad del comprador, que este pueda ajustar, y en la que vendedores y administrador realicen sus tareas con flujos claros y verificables.</p>
+<p class="tcap" data-tab id="tab-funciones">Funciones principales y necesidad que atienden</p>
+<table>
+<thead><tr><th style="width:27%">Función</th><th style="width:40%">Necesidad que atiende</th><th>Pantallas</th></tr></thead>
+<tbody>
+<tr><td>Perfil de adaptación por edad y ajustes manuales</td><td>Lectura e interacción acordes con la edad, sin imponerlas (especificación 2.2 y 3.3)</td><td>Registro, Accesibilidad</td></tr>
+<tr><td>Intereses y catálogo ordenado por compatibilidad</td><td>Encontrar productos pertinentes con menos esfuerzo, sin ocultar el resto (3.4, 3.9)</td><td>Intereses, Catálogo</td></tr>
+<tr><td>Búsqueda y filtros (edad, precio, disponibilidad, categoría)</td><td>Llegar a cualquier producto (3.7, 3.8)</td><td>Catálogo</td></tr>
+<tr><td>Carrito con validación de inventario</td><td>Evitar compras imposibles (3.10, RN09)</td><td>Carrito</td></tr>
+<tr><td>Confirmación de envío y pago simulado</td><td>Comprar con direcciones guardadas y sin exponer datos de tarjeta (3.11, 3.12)</td><td>Confirmar envío y pago</td></tr>
+<tr><td>Pedidos y seguimiento</td><td>Saber en qué estado está la compra (3.14, 3.15)</td><td>Mis pedidos, Seguimiento</td></tr>
+<tr><td>Registro de productos con revisión</td><td>Publicar productos con datos coherentes para las recomendaciones (4.5 a 4.7)</td><td>Productos, Agregar producto</td></tr>
+<tr><td>Inventario y pedidos del vendedor</td><td>Controlar existencias y avanzar pedidos dentro del plazo (4.8 a 4.15)</td><td>Inventario, Pedidos, Detalle de pedido</td></tr>
+<tr><td>Moderación y supervisión</td><td>Aprobar o rechazar productos, atender incidencias, gestionar cuentas (5.3 a 5.10)</td><td>Panel del administrador</td></tr>
+</tbody>
+</table>
+
+<h2 id="s3-2">3.2 Organización de la interfaz</h2>
+<p>La interfaz se organiza por rol (<a class="ref" data-fig="fig-mapa"></a>). Después de iniciar sesión, cada persona llega a su propio espacio y la aplicación no muestra opciones de otros roles; el API vuelve a validar el rol en cada petición. El comprador usa una barra superior con buscador, carrito y perfil, porque su tarea principal es explorar y comprar. El vendedor y el administrador usan un panel con navegación lateral agrupada, porque trabajan con varios módulos de gestión y necesitan cambiar entre ellos con frecuencia.</p>
+<figure id="fig-mapa">
+<div class="mapa">
+  <div class="inicio"><span class="caja fuerte">Iniciar sesión</span> <span>→ según el rol →</span> <span class="caja">Crear cuenta (comprador)</span></div>
+  <div class="cols">
+    <div class="col c"><h5>Comprador · /tienda</h5><ol>
+      <li><span class="caja">Accesibilidad<small>edad, letra, botones, contraste (primer ingreso)</small></span></li><li class="flecha">↓</li>
+      <li><span class="caja">Intereses</span></li><li class="flecha">↓</li>
+      <li><span class="caja">Catálogo y búsqueda<small>«Para ti» / «Categorías», filtros</small></span></li><li class="flecha">↓</li>
+      <li><span class="caja">Detalle de producto</span></li><li class="flecha">↓</li>
+      <li><span class="caja">Carrito</span></li><li class="flecha">↓</li>
+      <li><span class="caja">Confirmar envío y pago<small>enlace a Direcciones</small></span></li><li class="flecha">↓</li>
+      <li><span class="caja">Mis pedidos → Seguimiento</span></li>
+    </ol></div>
+    <div class="col v"><h5>Vendedor · /vendedor</h5><ol>
+      <li><span class="caja">Panel principal<small>resumen y alertas</small></span></li><li class="flecha">↓</li>
+      <li><span class="caja">Productos</span></li>
+      <li class="sub"><span class="caja">Agregar producto</span></li>
+      <li><span class="caja">Inventario</span></li>
+      <li><span class="caja">Pedidos</span></li>
+      <li class="sub"><span class="caja">Detalle de pedido<small>preparar · listo · registrar envío</small></span></li>
+      <li><span class="caja">Ventas y estadísticas</span></li>
+      <li><span class="caja">Configuración<small>dirección de origen</small></span></li>
+    </ol></div>
+    <div class="col a"><h5>Administrador · /admin</h5><ol>
+      <li><span class="caja">Inicio<small>indicadores y alertas</small></span></li><li class="flecha">↓</li>
+      <li><span class="caja">Operación: Pedidos</span></li>
+      <li><span class="caja">Operación: Productos<small>aprobar / rechazar con motivo</small></span></li>
+      <li><span class="caja">Operación: Incidencias</span></li>
+      <li><span class="caja">Usuarios: Clientes</span></li>
+      <li><span class="caja">Usuarios: Vendedores<small>alta, suspender</small></span></li>
+    </ol></div>
+  </div>
+</div>
+<figcaption><span class="tit">Mapa de navegación por rol.</span> Pantallas de la versión entregada y el camino desde el inicio de sesión. Las flechas indican el recorrido principal; los elementos sin flecha se alcanzan desde la navegación lateral. Elaborado a partir de las rutas de <code>App.jsx</code>.</figcaption>
+</figure>
+
+<h2 id="s3-3">3.3 Pantallas principales y recorrido del usuario</h2>
+<p>Las pantallas principales de cada rol se muestran en las figuras <a class="ref" data-fig="fig-pant-comprador" data-solo-num></a>, <a class="ref" data-fig="fig-pant-vendedor" data-solo-num></a> y <a class="ref" data-fig="fig-pant-admin" data-solo-num></a>. La <a class="ref" data-fig="fig-pant-comprador"></a> incluye el catálogo con el modo de alto contraste, letra grande y botones grandes, que es la presentación que reciben automáticamente los perfiles «Infantil» y «Accesible».</p>
+<figure id="fig-pant-comprador"><img src="../figuras/fig_pantallas_comprador.png" alt="Cuatro pantallas del comprador"><figcaption><span class="tit">Pantallas principales del comprador.</span> Catálogo, detalle de producto, mis pedidos y catálogo con alto contraste, letra grande y botones grandes. Versión actual.</figcaption></figure>
+<figure id="fig-pant-vendedor"><img src="../figuras/fig_pantallas_vendedor.png" alt="Cuatro pantallas del vendedor"><figcaption><span class="tit">Pantallas principales del vendedor.</span> Panel principal, productos, pedidos y ventas y estadísticas. Versión actual.</figcaption></figure>
+<figure id="fig-pant-admin"><img src="../figuras/fig_pantallas_admin.png" alt="Cuatro pantallas del administrador"><figcaption><span class="tit">Pantallas principales del administrador.</span> Inicio con indicadores y alertas, revisión de productos, pedidos y vendedores. Versión actual.</figcaption></figure>
+
+<h3 id="s3-3-1">Recorrido F1. Iniciar sesión</h3>
+<ol>
+<li>La persona escribe su correo y contraseña y pulsa «Iniciar sesión».</li>
+<li>Si la contraseña es incorrecta, aparece «Correo o contraseña incorrectos.», los dos campos se marcan en rojo y quedan ligados al mensaje para los lectores de pantalla; el mensaje no revela si el correo existe.</li>
+<li>Con los datos correctos llega al inicio de su rol; el comprador, al catálogo (<a class="ref" data-fig="fig-rec-f1"></a>).</li>
+</ol>
+<figure id="fig-rec-f1"><img src="../figuras/fig_recorrido_f1.png" alt="Recorrido de inicio de sesión"><figcaption><span class="tit">Recorrido F1: iniciar sesión.</span> Formulario, estado de error con los campos marcados y llegada al catálogo. Versión actual.</figcaption></figure>
+
+<h3 id="s3-3-2">Recorrido F2. Buscar y comprar</h3>
+<ol>
+<li>En el catálogo escribe «café» en el buscador y pulsa Enter: el foco permanece en el buscador y se anuncia «1 producto para «café»».</li>
+<li>Abre el producto: el título de la pestaña y el encabezado cambian a «Café de olla 500g» y el foco pasa al encabezado. Pulsa «Agregar al carrito».</li>
+<li>En el carrito revisa cantidades, subtotal, total y la validación de inventario.</li>
+<li>En «Confirmar envío y pago» elige una dirección guardada y un método de pago, revisa el resumen y pulsa «Confirmar y pagar» (<a class="ref" data-fig="fig-rec-f2"></a>). El pago es simulado y no solicita datos de tarjeta.</li>
+</ol>
+<figure id="fig-rec-f2"><img src="../figuras/fig_recorrido_f2.png" alt="Recorrido de búsqueda y compra"><figcaption><span class="tit">Recorrido F2: buscar y comprar.</span> Resultados de búsqueda, detalle de producto, carrito y confirmación de envío y pago. En las capturas no se confirmó el pago para no alterar los datos de demostración.</figcaption></figure>
+
+<h3 id="s3-3-3">Recorrido F3. Registrar un producto (vendedor)</h3>
+<ol>
+<li>En «Productos» pulsa «Agregar producto».</li>
+<li>Llena nombre, descripción, categorías, precio, inventario y edad recomendada. Los obligatorios están marcados con * y una nota explica que la descripción y la categoría se piden al enviar a revisión.</li>
+<li>Si envía el formulario incompleto, cada campo con problema muestra su mensaje, se marca como inválido y el foco va al primero (<a class="ref" data-fig="fig-rec-f3"></a>).</li>
+<li>Al completarlo, el producto pasa de «Borrador» a «Pendiente de revisión» hasta que el administrador lo apruebe o lo rechace con un motivo.</li>
+</ol>
+<figure id="fig-rec-f3"><img src="../figuras/fig_recorrido_f3.png" alt="Recorrido de registro de producto"><figcaption><span class="tit">Recorrido F3: registrar un producto.</span> Lista de productos del vendedor y formulario enviado incompleto, con los errores por campo. El último paso (envío a revisión) no se ejecutó en las capturas para no crear productos de prueba.</figcaption></figure>
+
+<h2 id="s3-4">3.4 Alcance de la versión entregada</h2>
+<p>La versión entregada es una <b>aplicación funcional</b>, no un prototipo: una interfaz web en React que consume un API REST (FastAPI) conectado a una base de datos PostgreSQL. Funciona en un equipo local; no está desplegada en un servidor público. El pago y la paquetería son simulados, como lo prevé la especificación.</p>
+<p class="tcap" data-tab id="tab-alcance">Alcance de la versión entregada respecto de la especificación</p>
+<table>
+<thead><tr><th style="width:44%">Implementado</th><th>No implementado o parcial</th></tr></thead>
+<tbody><tr><td><ul style="margin:0">
+<li>Registro, inicio y cierre de sesión con roles separados.</li>
+<li>Perfil por edad aplicado a letra, botones y contraste; ajustes manuales.</li>
+<li>Intereses, recomendaciones, búsqueda y filtros.</li>
+<li>Carrito con validación de inventario, pago simulado, pedidos y seguimiento.</li>
+<li>Productos (alta, envío a revisión, desactivar y reactivar), inventario, estados de pedido y registro de envío.</li>
+<li>Revisión de productos, pedidos, incidencias, clientes y vendedores.</li>
+<li>Pantallas de error (403, 404, sesión expirada, sin conexión).</li>
+</ul></td><td><ul style="margin:0">
+<li>La densidad del catálogo, la cantidad de información por tarjeta y el nivel de guía no cambian con el perfil, aunque el API ya los calcula.</li>
+<li>El vendedor solo edita el inventario; no hay pantalla para editar nombre, descripción o imágenes.</li>
+<li>El comprador no recibe notificaciones en la interfaz.</li>
+<li>Supervisión de la integración y configuración administrativa: solo como incidencias de tipo «Error con paquetería».</li>
+<li>Del prototipo no se pasaron calificaciones, gráfica de ventas por día, ofertas del día ni verificación de nuevos vendedores, porque el API no tiene servicios para ellas.</li>
+<li>No se confirman acciones como desactivar un producto o quitarlo del carrito.</li>
+</ul></td></tr></tbody>
+</table>
+
+<h2 id="s3-5">3.5 Justificación de las decisiones de diseño</h2>
+<p class="tcap" data-tab id="tab-decisiones">Decisiones de diseño y su justificación</p>
+<table>
+<thead><tr><th style="width:30%">Decisión</th><th>Justificación (usuarios, tareas y contexto)</th></tr></thead>
+<tbody>
+<tr><td>Aplicar el perfil por edad desde el primer ingreso, pero dejar que la persona cambie cada ajuste</td><td>Responde a las limitaciones de visión, destreza y lectura descritas para adultos mayores y niños (Henry, 2025; Kane, 2019; Sherwin y Nielsen, 2019) y a la regla de la especificación de no asumir que la adaptación automática siempre es adecuada. La pantalla dice qué se ajustó y por qué, para que el cambio no sea sorpresivo.</td></tr>
+<tr><td>Configuración inicial justo después del registro (accesibilidad y luego intereses)</td><td>La adaptación debe verse antes de que la persona empiece a comprar, no cuando ya tuvo dificultades.</td></tr>
+<tr><td>Catálogo «Para ti» con la opción de ver todas las edades y buscar libremente</td><td>La edad orienta, pero no restringe (especificación RN04 y RN06).</td></tr>
+<tr><td>Barra superior para el comprador; panel lateral agrupado para vendedor y administrador</td><td>El comprador explora y compra, por lo que necesita el buscador y el carrito siempre visibles. Vendedor y administrador trabajan con varios módulos de gestión, y los grupos (General, Operación, Usuarios) reducen la búsqueda visual. La estructura viene de los wireframes de Figma (<a class="ref" data-fig="fig-evol-admin"></a>).</td></tr>
+<tr><td>Mensajes de error junto a cada campo y foco en el primero</td><td>El formulario de producto es largo; un mensaje general obliga a revisar todo (Nielsen, 1994/2024, heurística 9; W3C, 2024, criterio 3.3.1).</td></tr>
+<tr><td>Botón de registrar envío solo cuando el pedido está «Listo para envío»; rechazo de productos con motivo</td><td>Previene cambios de estado imposibles (especificación RN14) y deja registro de las decisiones del administrador.</td></tr>
+<tr><td>Pago simulado sin datos de tarjeta y con aviso explícito</td><td>En una demostración académica no deben circular datos de tarjeta; el aviso evita que la persona crea que se hará un cargo real.</td></tr>
+<tr><td>Tres modos de contraste con razones de contraste de al menos 4.5:1</td><td>La sensibilidad al contraste disminuye con la edad (Henry, 2025), y el contraste mínimo es un criterio AA de WCAG 2.2 (W3C, 2024).</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ===================================================== 4 ===================================================== -->
+<section>
+<h1 id="s4">4. Aplicación de estándares, técnicas y heurísticas</h1>
+
+<h2 id="s4-1">4.1 Estándares y pautas</h2>
+<h3 id="s4-1-1">WCAG 2.2, nivel AA</h3>
+<p>La pauta principal fue <b>Web Content Accessibility Guidelines (WCAG) 2.2</b>, recomendación del W3C, en su nivel AA (W3C, 2024). Se aplicó a los tres flujos evaluados (F1, F2 y F3), a la configuración inicial del comprador y a los modos de contraste. La <a class="ref" data-tab-ref="tab-wcag"></a> indica, para cada criterio, dónde se aplicó, cómo se verificó y el resultado. La verificación combinó axe-core 4.14 con las reglas de WCAG 2.0, 2.1 y 2.2 A y AA (10 estados de pantalla por versión), Lighthouse 13.6 (7 pantallas), un recorrido con teclado automatizado con Playwright, la lectura del árbol de accesibilidad de Chromium y un cálculo de contraste con la fórmula de WCAG sobre los colores definidos en el CSS.</p>
+<p class="tcap" data-tab id="tab-wcag">Criterios de WCAG 2.2 revisados</p>
+<table>
+<thead><tr><th style="width:17%">Criterio</th><th style="width:27%">Dónde se aplicó</th><th style="width:27%">Cómo se verificó</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>1.1.1 Contenido no textual (A)</td><td>Tarjetas del catálogo: el enlace de imagen duplicado se ocultó a tecnologías de apoyo</td><td>axe-core en catálogo y búsqueda</td><td><span class="ok">Sin incumplimientos</span> en los estados evaluados</td></tr>
+<tr><td>1.3.1 Información y relaciones (A)</td><td><code>&lt;main&gt;</code> en login y registro, <code>&lt;header&gt;</code> en el panel, h2 en el formulario de producto, categorías en <code>fieldset/legend</code>, encabezado «Acciones» en el carrito</td><td>axe-core: <code>landmark-one-main</code>, <code>region</code>, <code>heading-order</code>, <code>empty-table-header</code></td><td>Antes 1–2 reglas por estado; <span class="ok">después 0</span></td></tr>
+<tr><td>1.4.3 Contraste mínimo (AA)</td><td>Los tres modos: estándar, alto contraste y cálido</td><td>Cálculo con la fórmula de luminancia de WCAG sobre los colores del CSS (11 pares por modo) y regla <code>color-contrast</code> de axe-core</td><td><span class="ok">Todos los pares ≥ 4.80:1</span> (mínimo exigido: 4.5:1)</td></tr>
+<tr><td>2.1.1 Teclado (A)</td><td>F1, F2 y F3</td><td>Recorrido con Tab y Enter simulados con Playwright</td><td><span class="parcial">Parcial:</span> los tres flujos se completaron con teclado; no se revisaron las demás pantallas</td></tr>
+<tr><td>2.4.2 Titulado de páginas (A)</td><td>Todas las pantallas (hook <code>useCambioDePantalla</code>)</td><td>Lectura del título de la pestaña en cada pantalla</td><td>Antes «E-COMERCE» en todas; <span class="ok">después un título por pantalla</span></td></tr>
+<tr><td>2.4.3 Orden del foco (A)</td><td>Búsqueda, cambio de pantalla, formulario de producto</td><td>Elemento con foco medido después de cada acción</td><td>Después de buscar: antes <code>body</code>, <span class="ok">después el buscador</span>; tras abrir un producto: antes <code>body</code>, <span class="ok">después el h1</span></td></tr>
+<tr><td>2.4.6 Encabezados y etiquetas (AA)</td><td>h1 en pago; «Mostrar contraseña»; «Quitar &lt;producto&gt;»</td><td>Árbol de accesibilidad; axe-core <code>page-has-heading-one</code></td><td><span class="ok">Corregido</span> en los estados evaluados</td></tr>
+<tr><td>2.4.7 Foco visible (AA)</td><td>Toda la aplicación: contorno de 3 px con <code>:focus-visible</code></td><td>Inspección de las capturas con foco (figuras <a class="ref" data-fig="fig-m1" data-solo-num></a> y <a class="ref" data-fig="fig-m2" data-solo-num></a>)</td><td><span class="ok">Visible</span> en los estados capturados</td></tr>
+<tr><td>2.5.3 Etiqueta en el nombre (A)</td><td>Enlace de imagen en las tarjetas del catálogo</td><td>axe-core <code>label-content-name-mismatch</code></td><td>Antes 1 incumplimiento grave; <span class="ok">después 0</span></td></tr>
+<tr><td>3.1.1 Idioma de la página (A)</td><td><code>lang="es"</code> en el documento</td><td>axe-core</td><td><span class="ok">Sin incumplimientos</span></td></tr>
+<tr><td>3.3.1 Identificación de errores (A)</td><td>Login y «Agregar producto»</td><td>Árbol de accesibilidad (<code>aria-invalid</code>) y capturas</td><td>Campos marcados: antes 0; <span class="ok">después 2 (login) y 5 (producto)</span></td></tr>
+<tr><td>3.3.2 Etiquetas o instrucciones (A)</td><td>«Agregar producto»: obligatorios con * y nota previa</td><td>Revisión del formulario y recorrido con teclado</td><td>Antes ninguno indicado; <span class="ok">después Nombre *, Precio *, Stock *</span></td></tr>
+<tr><td>4.1.2 Nombre, función, valor (A)</td><td>Botones de preferencia (<code>aria-pressed</code>), campos con error, botones de carrito y contraseña</td><td>Árbol de accesibilidad; axe-core</td><td><span class="ok">Sin incumplimientos</span> en los estados evaluados</td></tr>
+<tr><td>4.1.3 Mensajes de estado (AA)</td><td>Número de resultados de búsqueda; perfil asignado en la configuración inicial (<code>role="status"</code>)</td><td>Árbol de accesibilidad</td><td><span class="ok">El mensaje se expone como región de estado</span></td></tr>
+</tbody>
+</table>
+<p class="tcap" data-tab id="tab-wcag-no">Criterios de WCAG 2.2 no revisados (las conclusiones no los incluyen)</p>
+<table>
+<thead><tr><th style="width:40%">Criterio</th><th>Motivo</th></tr></thead>
+<tbody>
+<tr><td>1.2.x Medios tempodependientes</td><td>No aplica: la interfaz no tiene audio ni video.</td></tr>
+<tr><td>1.4.4 Cambio de tamaño del texto; 1.4.10 Reajuste del contenido (<i>reflow</i>); 1.4.12 Espaciado del texto</td><td>No se probó con ampliación al 200 % ni en pantallas de celular; la evaluación fue en escritorio (1280 a 1366 px).</td></tr>
+<tr><td>1.4.11 Contraste no textual</td><td>El cálculo de contraste cubrió texto, no bordes ni iconos.</td></tr>
+<tr><td>2.4.11 Foco no oculto (mínimo); 2.5.8 Tamaño del objetivo (mínimo)</td><td>Criterios nuevos de la versión 2.2 que no se midieron; los botones grandes del modo accesible no se verificaron contra los 24 × 24 px.</td></tr>
+<tr><td>3.2.6 Ayuda consistente; 3.3.7 Entrada redundante; 3.3.8 Autenticación accesible (mínimo)</td><td>No se revisaron.</td></tr>
+<tr><td>Uso con lectores de pantalla reales (NVDA, Orca)</td><td>No se probó; el árbol de accesibilidad indica lo que un lector recibiría, no cómo lo vive una persona.</td></tr>
+<tr><td>Pantallas no incluidas en F1–F3 (vendedor y administrador, salvo «Agregar producto»)</td><td>Solo se revisaron con capturas, no con herramientas.</td></tr>
+</tbody>
+</table>
+<div class="nota"><b>Delimitación.</b> Los resultados anteriores solo permiten afirmar que en los 10 estados evaluados axe-core no detecta incumplimientos y que los criterios de la <a class="ref" data-tab-ref="tab-wcag"></a> se atendieron en esas pantallas. No permiten afirmar que la aplicación «cumple con WCAG 2.2»: las herramientas automáticas solo detectan una parte de los problemas, y quedan criterios sin revisar.</div>
+
+<h3 id="s4-1-2">ISO 9241-11:2018 e ISO 9241-210:2019</h3>
+<p><b>ISO 9241-11:2018</b> define la usabilidad como el grado en que usuarios específicos logran objetivos específicos con eficacia, eficiencia y satisfacción en un contexto de uso determinado (ISO, 2018). El equipo la usó durante el análisis para formular metas medibles por tarea: compra (≥ 95 % de carritos completados, ≤ 3 min y ≤ 5 pantallas, satisfacción ≥ 4.2/5), registro (≥ 90 % sin error, ≤ 2 min, ≤ 6 campos obligatorios) y pago (≥ 97 % aprobado al primer intento, ≤ 1.5 min). Estas metas orientaron la elección de las tareas F1–F3 y el número de pasos de la compra (catálogo, detalle, carrito y pago: cuatro pantallas), pero <b>no se han medido</b>, porque no se ha hecho una prueba con usuarios.</p>
+<p><b>ISO 9241-210:2019</b> describe el ciclo de diseño centrado en las personas: comprender el contexto de uso, especificar los requisitos, producir soluciones y evaluarlas (ISO, 2019). En el proyecto, el contexto y los requisitos quedaron en la especificación; las soluciones evolucionaron de wireframes a prototipo y a aplicación (apartado <a href="#s6">6</a>); y la evaluación se hizo con herramientas automatizadas. El diagnóstico del equipo con esta norma identificó como carencia la falta de participación de usuarios reales, que sigue pendiente (apartado <a href="#s7-3">7.3</a>). Durante el análisis también se revisaron ISO/IEC 9126 e ISO/IEC 14598, ya retiradas; no se utilizaron para tomar decisiones de diseño.</p>
+
+<h2 id="s4-2">4.2 Técnicas de diseño y evaluación</h2>
+<p class="tcap" data-tab id="tab-tecnicas">Técnicas utilizadas: aplicación, información obtenida y decisiones</p>
+<table>
+<thead><tr><th style="width:17%">Técnica</th><th style="width:28%">Cómo se aplicó</th><th style="width:27%">Información obtenida</th><th>Decisiones tomadas</th></tr></thead>
+<tbody>
+<tr><td>Especificación funcional y reglas de negocio</td><td>Documento de 30 páginas (28-sep) con roles, flujos, estados, 32 reglas de negocio y consideraciones de diseño.</td><td>Tareas por rol, estados del pedido y del producto, regla de adaptación por edad sin restricciones.</td><td>Organización por rol, estados visibles, acciones disponibles solo cuando proceden.</td></tr>
+<tr><td>Diagramas de flujo</td><td>draw.io (28-sep): verificación de vendedores y reclamaciones o garantías.</td><td>Puntos de decisión del administrador y datos que necesita.</td><td>Rechazo con motivo; incidencias con responsable y resumen.</td></tr>
+<tr><td>Wireframes</td><td>Figma: bocetos de las pantallas del administrador (22 y 29-sep) y de la interfaz del comprador (enlaces en el material complementario).</td><td>Estructura de panel lateral agrupado e indicadores en tarjetas.</td><td>Se conservó en el prototipo y en la aplicación (<a class="ref" data-fig="fig-evol-admin"></a>).</td></tr>
+<tr><td>Prototipado interactivo</td><td>HTML y JavaScript con datos simulados para los tres roles, incluido un botón para simular errores.</td><td>Flujos completos navegables y estados de error antes de integrar el API.</td><td>Pantallas de error 403, 404, sesión expirada y sin conexión; base visual de la aplicación.</td></tr>
+<tr><td>Evaluación de accesibilidad automatizada</td><td>Lighthouse y axe-core sobre las mismas pantallas y estados, antes y después de los cambios (30-nov y 2-dic).</td><td>Problemas P4, P5, P6 y P9 a P12 (<a class="ref" data-tab-ref="tab-heuristicas"></a>).</td><td>Mejoras M3, M4 y M5.</td></tr>
+<tr><td>Recorrido con teclado (inspección)</td><td>Playwright simuló Tab y Enter en F1–F3 y registró foco, orden y títulos.</td><td>Foco perdido al buscar y al cambiar de pantalla; errores sin señalar (P1, P2, P3, P7).</td><td>Mejoras M1, M2 y M3.</td></tr>
+<tr><td>Revisión de conformidad con la especificación</td><td>Comparación, requisito por requisito, de la especificación con el código (2-dic).</td><td>La adaptación por edad no se aplicaba en la interfaz y el registro omitía la configuración inicial.</td><td>Mejora M6 y corrección del registro.</td></tr>
+<tr><td>Prueba simulada con dos perfiles de usuario (apartado <a href="#s6-10">6.10</a>)</td><td>Playwright ejecutó F1–F3 en la versión con mejoras actuando como dos perfiles: uno inexperto que usa el ratón y uno con experiencia que usa el teclado, cada uno con sus errores típicos. El tiempo se estimó con el modelo KLM (Card et al., 1980).</td><td>Los dos perfiles completaron las 6 tareas sin ayuda (≈ 176 s contra ≈ 69 s en total). Se encontraron 6 problemas nuevos (P14–P19), como la contraseña que se borra al fallar y el foco que se pierde al agregar al carrito.</td><td>Confirmar M1 y M2 en la práctica y agregar P14–P19 al trabajo futuro (<a class="ref" data-tab-ref="tab-futuro"></a>).</td></tr>
+</tbody>
+</table>
+<p><b>Técnicas no realizadas.</b> No se hicieron entrevistas, encuestas, personas de diseño basadas en investigación, <i>card sorting</i>, evaluación heurística formal ni pruebas de usabilidad con usuarios. Por eso, ninguna de las mejoras de este reporte tiene un beneficio comprobado con personas usuarias.</p>
+
+<h2 id="s4-3">4.3 Heurísticas de usabilidad</h2>
+<p>Se usaron las 10 heurísticas de Nielsen (1994/2024) como marco para clasificar los problemas encontrados. Como no se hizo una evaluación heurística con evaluadores ni con la escala de severidad de Nielsen, la <a class="ref" data-tab-ref="tab-heuristicas"></a> es un <b>mapeo posterior</b>: relaciona cada problema detectado por las técnicas del apartado <a href="#s4-2">4.2</a> con la heurística que vulnera. En lugar de severidad, se indica la prioridad que se asignó al evaluar (alta: impide completar la tarea; media: la dificulta o provoca errores; baja: mejora menor).</p>
+<p class="tcap" data-tab id="tab-heuristicas">Heurísticas, problemas identificados y modificaciones</p>
+<table>
+<thead><tr><th style="width:16%">Heurística (Nielsen)</th><th style="width:31%">Problema identificado</th><th style="width:9%">Prioridad</th><th style="width:30%">Modificación</th><th>Figura</th></tr></thead>
+<tbody>
+<tr><td>1. Visibilidad del estado del sistema</td><td>P2: la búsqueda no informaba cuántos resultados había.</td><td>Media</td><td>«N productos para «…»» en una región de estado (M2).</td><td class="c"><a class="ref" data-fig="fig-m2" data-solo-num></a></td></tr>
+<tr><td>1. Visibilidad del estado del sistema</td><td>P3: al cambiar de pantalla no se anunciaba el cambio y todas las pestañas se llamaban igual.</td><td>Media</td><td>Título por pantalla y foco en el encabezado (M3).</td><td class="c"><a class="ref" data-fig="fig-m3" data-solo-num></a></td></tr>
+<tr><td>1. Visibilidad del estado del sistema</td><td>P6: la pantalla quedaba en blanco unos 3 s mientras cargaba la fuente externa.</td><td>Media</td><td>Fuente servida por el propio sitio (M4).</td><td class="c"><a class="ref" data-fig="fig-m4" data-solo-num></a></td></tr>
+<tr><td>1. Visibilidad del estado del sistema</td><td>P14: el perfil por edad se nombraba, pero la interfaz no cambiaba.</td><td>—*</td><td>Se aplica el perfil y se explica qué se ajustó (M6).</td><td class="c"><a class="ref" data-fig="fig-m6a" data-solo-num></a></td></tr>
+<tr><td>3. Control y libertad del usuario</td><td>P15: tras registrarse, el comprador no llegaba a la configuración inicial.</td><td>—*</td><td>El registro lleva a la configuración inicial (M6).</td><td class="c"><a class="ref" data-fig="fig-m6a" data-solo-num></a></td></tr>
+<tr><td>4. Consistencia y estándares</td><td>P5: el pago no tenía encabezado principal. P9: login sin <code>main</code> y barra del panel sin <code>header</code>. P10: encabezados de h1 a h3.</td><td>Media / Baja</td><td>h1 «Confirmar envío y pago»; regiones <code>main</code> y <code>header</code>; secciones en h2 (M3, M5, M1).</td><td class="c"><a class="ref" data-fig="fig-m3" data-solo-num></a></td></tr>
+<tr><td>5. Prevención de errores</td><td>P1 (parte): no se indicaban de antemano los campos obligatorios.</td><td>Media</td><td>* en obligatorios y nota previa (M1).</td><td class="c"><a class="ref" data-fig="fig-m1" data-solo-num></a></td></tr>
+<tr><td>6. Reconocer antes que recordar</td><td>P8: «Mostrar» sin decir qué muestra. P11: varios botones «Quitar» idénticos.</td><td>Baja</td><td>«Mostrar contraseña» y «Quitar &lt;producto&gt;» como nombre accesible (M5).</td><td class="c"><a class="ref" data-fig="fig-m5a" data-solo-num></a>, <a class="ref" data-fig="fig-m5b" data-solo-num></a></td></tr>
+<tr><td>7. Flexibilidad y eficiencia de uso</td><td>P2 (parte): el foco se perdía al buscar. P4: tres paradas de tabulación por tarjeta, dos al mismo destino.</td><td>Media</td><td>Foco conservado en el buscador; enlace de imagen fuera del orden de tabulación (M2).</td><td class="c"><a class="ref" data-fig="fig-m2" data-solo-num></a></td></tr>
+<tr><td>9. Reconocer, diagnosticar y recuperarse de errores</td><td>P1: un solo mensaje genérico al final del formulario de producto. P7: los campos del login no se marcaban tras un error.</td><td>Media / Baja</td><td>Mensaje por campo, <code>aria-invalid</code> y foco en el primer error (M1, M5).</td><td class="c"><a class="ref" data-fig="fig-m1" data-solo-num></a>, <a class="ref" data-fig="fig-m5a" data-solo-num></a></td></tr>
+<tr><td>2. Relación con el mundo real</td><td>P13: un producto de prueba («Café de olla») aparece en la categoría Deportes.</td><td>Baja</td><td>Pendiente: es un dato de la base de datos, no de la interfaz.</td><td class="c">—</td></tr>
+<tr><td>—</td><td>P12: error 401 en la consola al abrir el login (comprobación de sesión).</td><td>Baja</td><td>Pendiente: requiere un cambio en el API.</td><td class="c">—</td></tr>
+</tbody>
+</table>
+<p style="font-size:9pt">* P14 y P15 se encontraron en la revisión de conformidad del 2 de diciembre y no se priorizaron con la escala anterior; se corrigieron por afectar directamente al objetivo del proyecto.</p>
+</section>
+
+<!-- ===================================================== 5 ===================================================== -->
+<section>
+<h1 id="s5">5. Aplicación de herramientas tecnológicas</h1>
+<p>La <a class="ref" data-tab-ref="tab-herramientas"></a> reúne las herramientas que se usaron efectivamente, en el orden de las etapas del proyecto. Después de la tabla se explica la aportación de las que tuvieron más peso en las decisiones de diseño.</p>
+<p class="tcap" data-tab id="tab-herramientas">Herramientas utilizadas</p>
+<table>
+<thead><tr><th style="width:13%">Herramienta</th><th style="width:11%">Etapa</th><th style="width:24%">Tarea realizada</th><th style="width:22%">Producto o resultado</th><th>Contribución</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Word</td><td>Análisis</td><td>Redactar la especificación funcional</td><td>Especificación de 30 páginas (PDF)</td><td>Fijó roles, estados y la regla de adaptación; sirvió para la revisión de conformidad que originó M6.</td></tr>
+<tr><td>draw.io</td><td>Análisis</td><td>Diagramar la verificación de vendedores y las reclamaciones</td><td><code>diagrama.drawio</code></td><td>Definió las decisiones del administrador (rechazo con motivo, culpable de la incidencia).</td></tr>
+<tr><td>Microsoft PowerPoint</td><td>Análisis</td><td>Presentar el análisis con normas ISO</td><td>Presentación de 10 diapositivas</td><td>Metas por tarea (ISO 9241-11) y diagnóstico del proceso (ISO 9241-210).</td></tr>
+<tr><td>Figma</td><td>Diseño</td><td>Bocetos de las pantallas del administrador y de la interfaz del comprador</td><td><code>interfaces.fig</code>, <code>interfaces2.fig</code> (Boceto Admin) y Boceto interfaz comprador</td><td>Estructura de panel lateral e indicadores, conservada hasta la versión final (<a class="ref" data-fig="fig-evol-admin"></a>).</td></tr>
+<tr><td>HTML, CSS y JavaScript</td><td>Prototipado</td><td>Prototipo interactivo de los tres roles con datos simulados y simulador de errores</td><td><code>admin-interactivo.html</code></td><td>Validó flujos y estados de error antes de integrar el API; base visual de la aplicación (figuras <a class="ref" data-fig="fig-evol-catalogo" data-solo-num></a> y <a class="ref" data-fig="fig-evol-pago" data-solo-num></a>).</td></tr>
+<tr><td>React 19 y React Router 7</td><td>Implementación</td><td>Componentes, rutas por rol, componente <code>Campo</code>, hook <code>useCambioDePantalla</code>, módulo <code>adaptacion.js</code></td><td>Interfaz web <code>ecommerce_web</code></td><td>Los componentes compartidos aplicaron cada mejora en todas las pantallas a la vez (M1, M3, M6).</td></tr>
+<tr><td>Vite 8</td><td>Implementación</td><td>Servidor de desarrollo, compilación y política de seguridad de contenido</td><td>Compilaciones identificables por su <i>hash</i></td><td>Permitió comparar exactamente la versión inicial y la final.</td></tr>
+<tr><td>@fontsource</td><td>Implementación</td><td>Servir la tipografía Plus Jakarta Sans desde el propio sitio</td><td>Fuente local</td><td>Rendimiento del carrito de 66 a 100 (M4).</td></tr>
+<tr><td>oxlint</td><td>Revisión</td><td>Análisis estático del código</td><td>0 errores; 20 avisos, los mismos antes y después de M6</td><td>Comprobó que los cambios no añadieran problemas.</td></tr>
+<tr><td>FastAPI y PostgreSQL</td><td>Implementación</td><td>API REST: perfil por edad, recomendaciones, inventario, estados</td><td><code>ecommerce_api_rest</code>, BD <code>ecomerce</code></td><td>Calcula el perfil de adaptación que M6 aplica en la interfaz.</td></tr>
+<tr><td>Chromium y DevTools</td><td>Evaluación</td><td>Navegador de prueba y árbol de accesibilidad</td><td>Árboles de accesibilidad antes y después</td><td>Evidencia de nombres y estados de controles (M5).</td></tr>
+<tr><td>Lighthouse 13.6</td><td>Evaluación</td><td>Auditar 7 pantallas antes y después</td><td>Informes HTML y JSON</td><td>Detectó la fuente que bloqueaba el dibujado (P6) y el error 401 (P12).</td></tr>
+<tr><td>axe-core 4.14</td><td>Evaluación</td><td>Auditar 10 estados por versión con las reglas de WCAG 2.2 A y AA</td><td>Resultados JSON</td><td>Detectó P4, P5 y P9 a P11; confirmó 0 incumplimientos tras las mejoras.</td></tr>
+<tr><td>Playwright</td><td>Evaluación y documentación</td><td>Recorrido con teclado, mediciones de foco y títulos, prueba del registro, capturas</td><td><code>teclado.json</code>, mediciones, figuras</td><td>Detectó P2, P3, P7 y P15; produjo capturas comparables.</td></tr>
+<tr><td>Python</td><td>Evaluación</td><td>Calcular razones de contraste</td><td><code>contraste_tokens.txt</code></td><td>Verificó el criterio 1.4.3 en los tres modos.</td></tr>
+<tr><td>Claude (Claude Code, asistente de IA)</td><td>Desarrollo de software, evaluación y documentación</td><td>Apoyo en la integración con el API, la automatización de las evaluaciones y capturas, los cambios M1 a M6 y la redacción de este reporte</td><td>Código, scripts y borradores revisados por el equipo</td><td>Aceleró la evaluación repetible antes y después; las decisiones las tomó el equipo.</td></tr>
+</tbody>
+</table>
+<p><b>Figma y el prototipo HTML</b> dieron forma a la estructura antes de escribir la aplicación. En Figma se definió el panel del administrador con navegación lateral por grupos y tarjetas de indicadores; el prototipo la llevó a los tres roles con datos simulados y permitió recorrer flujos completos, incluidos los estados de error. La <a class="ref" data-fig="fig-evol-admin"></a> muestra cómo esa estructura llegó hasta la versión final.</p>
+<p><b>Lighthouse, axe-core y Playwright</b> se usaron siempre en pareja antes y después: mismas pantallas, mismos datos y mismo tamaño de ventana, sobre compilaciones identificadas por su <i>hash</i>. Así, cada número de la <a class="ref" data-tab-ref="tab-resultados"></a> se puede reproducir con los scripts guardados en <code>reporte/figuras/fuentes/</code>. Playwright fue la herramienta que más problemas reales encontró: las puntuaciones automáticas eran altas desde el inicio (accesibilidad de 98 a 100), pero el recorrido con teclado mostró la pérdida de foco y los errores sin señalar.</p>
+</section>
+
+<!-- ===================================================== 6 ===================================================== -->
+<section>
+<h1 id="s6">6. Evidencias de la evolución de la interfaz</h1>
+
+<h2 id="s6-1">6.1 Etapas del proceso</h2>
+<p>El proyecto no se llevó en un repositorio con historial de versiones, así que la evolución se reconstruyó con los archivos de cada etapa, que se conservan con su fecha (<a class="ref" data-tab-ref="tab-etapas"></a>).</p>
+<p class="tcap" data-tab id="tab-etapas">Etapas de la interfaz y evidencia de cada una</p>
+<table>
+<thead><tr><th style="width:24%">Etapa</th><th style="width:13%">Fecha</th><th style="width:30%">Evidencia</th><th>Cómo se obtuvieron las capturas</th></tr></thead>
+<tbody>
+<tr><td>1. Wireframes (boceto digital)</td><td>22 y 29-sep</td><td><code>interfaces.fig</code>, <code>interfaces2.fig</code> (Boceto Admin) y Boceto interfaz comprador (Figma)</td><td>Del Boceto Admin se usó la miniatura incluida en el archivo; se marca como boceto</td></tr>
+<tr><td>2. Prototipo interactivo</td><td>Posterior a los wireframes; fecha exacta no registrada</td><td><code>admin-interactivo.html</code></td><td>Abierto en Chromium con datos simulados</td></tr>
+<tr><td>3. Aplicación, versión inicial</td><td>30-nov (mediodía)</td><td>Respaldo previo a las mejoras de accesibilidad</td><td>Compilada desde el respaldo; mismo archivo que se evaluó ese día</td></tr>
+<tr><td>4. Aplicación con M1–M5</td><td>30-nov (noche)</td><td>Respaldo previo a la adaptación por edad</td><td>Compilada desde el respaldo</td></tr>
+<tr><td>5. Aplicación final (M1–M6)</td><td>2-dic</td><td><code>ecommerce_web</code></td><td>Compilación de producción</td></tr>
+</tbody>
+</table>
+<p>La <a class="ref" data-fig="fig-evol-admin"></a> muestra la misma pantalla en tres etapas. Del wireframe al prototipo, los bloques sin contenido se convirtieron en tarjetas con nombre y valor, y la gráfica se sustituyó por una lista de alertas relevantes, porque la especificación pide al administrador ver lo que requiere intervención (sección 5.3). Del prototipo a la aplicación, la estructura se mantuvo y los datos simulados se reemplazaron por los del API; la gráfica de ventas no pasó a la aplicación porque el API no ofrece ese dato. La <a class="ref" data-fig="fig-evol-catalogo"></a> muestra el mismo cambio de datos simulados a datos reales en el catálogo.</p>
+<figure id="fig-evol-admin"><img src="../figuras/fig_evol_admin_inicio.png" alt="Inicio del administrador en tres etapas"><figcaption><span class="tit">Evolución del inicio del administrador.</span> Etapa 1: <b>wireframe (boceto en Figma)</b>; la imagen es la miniatura de 400 px que guarda el archivo, ampliada, por eso se ve borrosa. Etapa 2: <b>prototipo HTML</b> con datos simulados. Etapa 5: aplicación final con datos del API.</figcaption></figure>
+<figure id="fig-evol-catalogo"><img src="../figuras/fig_evol_catalogo.png" alt="Catálogo en prototipo y en la aplicación"><figcaption><span class="tit">Evolución del catálogo del comprador.</span> Arriba, el <b>prototipo HTML</b> con productos simulados; abajo, la aplicación final con los productos, filtros y mensaje de catálogo adaptativo que entrega el API.</figcaption></figure>
+
+<h2 id="s6-2">6.2 Mejora E1. Confirmación de envío y pago</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>En el prototipo, la pantalla de pago empezaba con un botón y no tenía título; la dirección se escribía a mano en cada compra y solo había un método de pago (<a class="ref" data-fig="fig-evol-pago"></a>, arriba).</dd>
+<dt>Criterio aplicado</dt><dd>Especificación 3.11 a 3.13 (el pedido conserva dirección y código postal); heurística 6, reconocer antes que recordar (Nielsen, 1994/2024): elegir una dirección guardada en lugar de recordarla y escribirla; WCAG 2.4.6 Encabezados y etiquetas (W3C, 2024).</dd>
+<dt>Modificación realizada</dt><dd>Encabezado «Confirmar envío y pago»; lista de direcciones guardadas con «+ Agregar dirección»; cuatro métodos de pago; resumen con cada producto y aviso de que el pago es simulado y no se solicitan datos de tarjeta.</dd>
+<dt>Herramienta utilizada</dt><dd>Prototipo HTML para definir el flujo; React y el API para guardar y reutilizar direcciones.</dd>
+<dt>Evidencia visual</dt><dd><a class="ref" data-fig="fig-evol-pago"></a>.</dd>
+<dt>Resultado</dt><dd><i>Cambio visible:</i> la pantalla tiene título, direcciones seleccionables y aviso de pago simulado. <i>Efecto esperado:</i> menos escritura y menos errores de dirección en compras repetidas. No se ha medido con usuarios.</dd>
+</dl>
+<figure id="fig-evol-pago"><img src="../figuras/fig_evol_pago.png" alt="Pago en prototipo y en la aplicación"><figcaption><span class="tit">Mejora E1: confirmación de envío y pago.</span> Arriba, el <b>prototipo HTML</b>: 1, sin título; 2, dirección escrita a mano; 3, un solo método. Abajo, la aplicación final: 1, encabezado; 2, direcciones guardadas; 3, cuatro métodos y aviso de pago simulado.</figcaption></figure>
+
+<h2 id="s6-3">6.3 Mejora M1. Errores por campo en «Agregar producto»</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>Al pulsar «Enviar a revisión» con el formulario vacío no cambiaba nada en la parte visible: el único mensaje («Escribe al menos nombre, precio (mayor a 0) y stock.») aparecía al final del formulario, fuera de la vista, ningún campo se marcaba y no se indicaban de antemano los obligatorios (P1). Además, los encabezados saltaban de h1 a h3 y las categorías no estaban agrupadas (P10).</dd>
+<dt>Criterio aplicado</dt><dd>WCAG 3.3.1 Identificación de errores, 3.3.2 Etiquetas o instrucciones y 1.3.1 Información y relaciones (W3C, 2024); heurísticas 5 y 9 (Nielsen, 1994/2024).</dd>
+<dt>Modificación realizada</dt><dd>Cada campo inválido muestra su mensaje debajo, se marca con borde rojo y con <code>aria-invalid</code> y <code>aria-describedby</code>, y el foco va al primero. Los obligatorios llevan * y una nota previa explica cuándo se piden la descripción y la categoría. Las categorías se agruparon en <code>fieldset</code> con <code>legend</code>, y las secciones pasaron de h3 a h2 con el mismo aspecto. Al final queda un resumen: «Revisa los 5 campos marcados antes de continuar.»</dd>
+<dt>Herramienta utilizada</dt><dd>El recorrido con teclado (Playwright) encontró el problema; React permitió implementarlo en el componente <code>Campo</code>, reutilizable en otros formularios; axe-core y Lighthouse verificaron el resultado.</dd>
+<dt>Evidencia visual</dt><dd>Figuras <a class="ref" data-fig="fig-m1" data-solo-num></a> y <a class="ref" data-fig="fig-m1b" data-solo-num></a>.</dd>
+<dt>Resultado</dt><dd><i>Evaluación automatizada (mismo estado, antes → después):</i> campos marcados como inválidos 0 → 5; obligatorios indicados 0 → 3; elemento con foco tras enviar: el botón «Enviar a revisión» → el campo «Nombre»; reglas de axe incumplidas 2 → 0; accesibilidad en Lighthouse 98 → 100. <i>Efecto esperado:</i> que el vendedor sepa de inmediato qué falta y no tenga que revisar todo el formulario. No comprobado con usuarios.</dd>
+</dl>
+<figure id="fig-m1"><img src="../figuras/fig_m1_producto_nuevo.png" alt="Formulario de producto con errores, antes y después"><figcaption><span class="tit">Mejora M1: estado del formulario después de pulsar «Enviar a revisión» vacío.</span> Arriba, la versión inicial: la vista no cambia (1). Abajo, la versión con M1: nota de obligatorios (1), campo marcado con mensaje propio y foco (2) y categorías agrupadas con su error (3).</figcaption></figure>
+<figure id="fig-m1b"><img src="../figuras/fig_m1_mensaje_final.png" alt="Mensaje al final del formulario"><figcaption><span class="tit">Mejora M1: mensaje al final del formulario.</span> Antes, el único mensaje, genérico; después, un resumen que remite a los campos marcados.</figcaption></figure>
+
+<h2 id="s6-4">6.4 Mejora M2. Búsqueda que conserva el foco y anuncia los resultados</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>Al buscar con Enter, el campo de búsqueda se volvía a crear y el foco se perdía (quedaba en el documento); no se informaba cuántos resultados había (P2). Cada tarjeta tenía tres paradas de tabulación, dos de ellas al mismo destino, y el enlace de la imagen tenía un nombre distinto de su texto visible (P4).</dd>
+<dt>Criterio aplicado</dt><dd>WCAG 2.4.3 Orden del foco, 4.1.3 Mensajes de estado y 2.5.3 Etiqueta en el nombre (W3C, 2024; W3C WAI, 2026a); heurísticas 1 y 7 (Nielsen, 1994/2024).</dd>
+<dt>Modificación realizada</dt><dd>El texto del buscador se sincroniza con la dirección (<code>?q=</code>) sin volver a crear el campo. Encima de los productos aparece «N productos para «…»» en una región <code>role="status"</code>, que los lectores de pantalla anuncian sin mover el foco. El enlace de la imagen se sacó del orden de tabulación y del árbol de accesibilidad, porque el enlace del nombre ya lleva al mismo lugar.</dd>
+<dt>Herramienta utilizada</dt><dd>Playwright (recorrido con teclado) y axe-core detectaron el problema y verificaron el cambio; React Router permitió sincronizar el buscador con la URL.</dd>
+<dt>Evidencia visual</dt><dd><a class="ref" data-fig="fig-m2"></a>.</dd>
+<dt>Resultado</dt><dd><i>Evaluación automatizada:</i> foco después de buscar, documento → buscador; anuncio de resultados, ninguno → «1 producto para «café»»; paradas de tabulación por tarjeta, 3 → 2; reglas de axe incumplidas en catálogo y búsqueda, 1 (grave) → 0. <i>Efecto esperado:</i> que quien navega con teclado o lector de pantalla no pierda su posición y sepa si la búsqueda encontró algo.</dd>
+</dl>
+<figure id="fig-m2"><img src="../figuras/fig_m2_busqueda.png" alt="Búsqueda antes y después"><figcaption><span class="tit">Mejora M2: catálogo después de buscar «café» con Enter.</span> Arriba, la versión inicial: el buscador pierde el foco (1) y la imagen es un enlace adicional (2). Abajo, con M2: el foco permanece en el buscador, con contorno visible (1); el número de resultados se anuncia (2); la imagen ya no es una parada de tabulación (3).</figcaption></figure>
+
+<h2 id="s6-5">6.5 Mejora M3. Títulos, foco al cambiar de pantalla y encabezado del pago</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>Al cambiar de pantalla, el foco quedaba en el documento y los lectores no anunciaban el cambio; todas las pestañas se llamaban «E-COMERCE» (P3). La pantalla de pago no tenía encabezado principal (P5).</dd>
+<dt>Criterio aplicado</dt><dd>WCAG 2.4.2 Titulado de páginas, 2.4.3 Orden del foco, 2.4.6 Encabezados y etiquetas y 1.3.1 (W3C, 2024; W3C WAI, 2026a); heurísticas 1 y 4 (Nielsen, 1994/2024).</dd>
+<dt>Modificación realizada</dt><dd>El hook <code>useCambioDePantalla</code>, usado en los dos diseños de página, pone como título de la pestaña el encabezado de la pantalla (por ejemplo, «Café de olla 500g · E-COMERCE») y mueve el foco a ese encabezado al cambiar de ruta; no reacciona a la búsqueda, para no quitar el foco del buscador. El pago recibió el encabezado «Confirmar envío y pago».</dd>
+<dt>Herramienta utilizada</dt><dd>Playwright midió títulos y foco; axe-core verificó el encabezado.</dd>
+<dt>Evidencia visual</dt><dd><a class="ref" data-fig="fig-m3"></a>.</dd>
+<dt>Resultado</dt><dd><i>Evaluación automatizada:</i> títulos de pestaña, «E-COMERCE» en todas → «Iniciar sesión», «Catálogo», «Café de olla 500g», «Confirmar envío y pago», «Agregar producto» (más «· E-COMERCE»); foco tras abrir un producto, documento → h1; axe <code>page-has-heading-one</code> en pago, 1 → 0. <i>Efecto esperado:</i> que la persona sepa en qué pantalla está, también con varias pestañas abiertas o con un lector de pantalla.</dd>
+</dl>
+<figure id="fig-m3"><img src="../figuras/fig_m3_pago.png" alt="Pago antes y después"><figcaption><span class="tit">Mejora M3: pantalla de pago.</span> Arriba, la versión inicial: empieza con un botón y no tiene h1 (1); la pestaña se llama «E-COMERCE». Abajo, con M3: encabezado «Confirmar envío y pago», que recibe el foco (1), y título de pestaña propio.</figcaption></figure>
+
+<h2 id="s6-6">6.6 Mejora M4. Tipografía servida por el propio sitio</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>La tipografía se cargaba desde Google Fonts y bloqueaba el dibujado: el primer contenido tardaba entre 3.1 y 3.5 s, y la pantalla quedaba en blanco mientras tanto (P6).</dd>
+<dt>Criterio aplicado</dt><dd>Heurística 1, visibilidad del estado del sistema (Nielsen, 1994/2024): una pantalla en blanco no informa que la página está cargando. Métricas de rendimiento de Lighthouse (Google, s. f.).</dd>
+<dt>Modificación realizada</dt><dd>Se instaló <code>@fontsource/plus-jakarta-sans</code> y se importa desde la aplicación; se quitaron las ligas a Google Fonts y sus dominios de la política de seguridad; Vite se configuró para servir las fuentes como archivos.</dd>
+<dt>Herramienta utilizada</dt><dd>Lighthouse detectó el recurso que bloqueaba y midió el resultado; @fontsource y Vite lo resolvieron.</dd>
+<dt>Evidencia visual</dt><dd><a class="ref" data-fig="fig-m4"></a>.</dd>
+<dt>Resultado</dt><dd><i>Evaluación automatizada:</i> rendimiento del carrito 66 → 100, con primer dibujado de 3.1 s antes de la mejora; en las 7 pantallas evaluadas el rendimiento quedó en 100. <i>Efecto esperado:</i> que la página no parezca detenida con una conexión lenta.</dd>
+</dl>
+<figure id="fig-m4"><img src="../figuras/fig_m4_lighthouse.png" alt="Informes de Lighthouse antes y después"><figcaption><span class="tit">Mejora M4: informe de Lighthouse 13.6 del carrito (30-nov).</span> Izquierda, antes: rendimiento 66 y primer dibujado de 3.1 s. Derecha, después: rendimiento 100.</figcaption></figure>
+
+<h2 id="s6-7">6.7 Mejora M5. Regiones, nombres de controles y estado de error en login y carrito</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>El login no tenía región principal y la barra del panel no era un <code>header</code> (P9). Tras un error de inicio de sesión, los campos no se marcaban como inválidos (P7). El botón «Mostrar» no decía qué mostraba (P8). En el carrito, la columna de acciones no tenía encabezado y el botón «Quitar» no decía qué producto quitaba (P11).</dd>
+<dt>Criterio aplicado</dt><dd>WCAG 1.3.1, 3.3.1, 2.4.6 y 4.1.2 (W3C, 2024); heurísticas 6 y 9 (Nielsen, 1994/2024).</dd>
+<dt>Modificación realizada</dt><dd>Regiones <code>main</code> y <code>header</code>; campos del login con <code>aria-invalid</code> y ligados al mensaje mientras hay error; nombre accesible «Mostrar contraseña» u «Ocultar contraseña», aunque el texto visible siga siendo «Mostrar»; encabezado «Acciones», solo para lectores, y botones «Quitar &lt;producto&gt;».</dd>
+<dt>Herramienta utilizada</dt><dd>axe-core detectó las regiones y el encabezado vacío; el árbol de accesibilidad de Chromium, obtenido con Playwright, documenta los nombres y estados.</dd>
+<dt>Evidencia visual</dt><dd>Figuras <a class="ref" data-fig="fig-m5a" data-solo-num></a> y <a class="ref" data-fig="fig-m5b" data-solo-num></a>.</dd>
+<dt>Resultado</dt><dd><i>Evaluación automatizada:</i> reglas de axe en el login (inicial y con error), 2 → 0 en cada estado; campos marcados tras una contraseña incorrecta, 0 → 2; en carrito y mis productos, 1 → 0. <i>Cambio visible:</i> el borde rojo en los campos del login. <i>Efecto esperado:</i> que quien usa lector de pantalla sepa qué campo tiene el error y qué hace cada botón.</dd>
+</dl>
+<figure id="fig-m5a"><img src="../figuras/fig_m5_login.png" alt="Login con error antes y después"><figcaption><span class="tit">Mejora M5: inicio de sesión con contraseña incorrecta.</span> Bajo cada captura, el árbol de accesibilidad de Chromium: después de la mejora, los campos se exponen como <code>[invalid]</code> y el botón se llama «Mostrar contraseña».</figcaption></figure>
+<figure id="fig-m5b"><img src="../figuras/fig_m5_carrito.png" alt="Carrito antes y después"><figcaption><span class="tit">Mejora M5: botón para quitar un producto del carrito.</span> El aspecto no cambia; cambia lo que reciben las tecnologías de apoyo: un encabezado de columna «Acciones» y el nombre «Quitar Café de olla 500g».</figcaption></figure>
+
+<h2 id="s6-8">6.8 Mejora M6. Adaptación automática por edad</h2>
+<dl class="mejora">
+<dt>Problema identificado</dt><dd>La revisión de conformidad con la especificación mostró que el API calculaba un perfil de adaptación por edad (por ejemplo, «Accesible» para 60 años o más: letra grande, botones grandes y alto contraste), pero la interfaz lo ignoraba: solo aplicaba lo que la persona elegía a mano, con valores estándar por omisión. La pantalla mostraba «Perfil asignado: Lectura fácil» sin ningún efecto, y los nombres de los perfiles no coincidían con los del API (P14). Además, al registrarse, el comprador era enviado al catálogo y se saltaba la configuración inicial (P15). Era el aspecto central de la problemática (apartado <a href="#s2-1">2.1</a>).</dd>
+<dt>Criterio aplicado</dt><dd>Especificación 2.2 y 3.3 y reglas RN03 y RN05 (Equipo del proyecto, 2026); necesidades de adultos mayores y niños (Henry, 2025; Kane, 2019; Sherwin y Nielsen, 2019); heurísticas 1, visibilidad del estado del sistema, y 3, control y libertad del usuario (Nielsen, 1994/2024); WCAG 4.1.3 Mensajes de estado (W3C, 2024).</dd>
+<dt>Modificación realizada</dt><dd>Nuevo módulo <code>utils/adaptacion.js</code>: traduce el perfil del API a letra, botones y contraste y lo combina con las elecciones manuales, que siempre tienen prioridad. El diseño del comprador aplica ese resultado desde el primer ingreso. En la pantalla de accesibilidad, al escribir la edad se actualizan en vivo los ajustes que la persona no ha tocado, y un mensaje de estado dice qué se ajustó y que se puede cambiar. Los nombres de los perfiles se unificaron con los del API (Infantil, Juvenil, Estándar, Accesible) y también se muestran en el panel del administrador. La ruta de registro ahora lleva al comprador nuevo a la configuración inicial.</dd>
+<dt>Herramienta utilizada</dt><dd>La especificación (Word) y la lectura del código del API identificaron la brecha; React implementó el cambio; Playwright registró una cuenta de prueba de 68 años y midió el modo aplicado en ambas versiones; axe-core verificó las pantallas adaptadas; oxlint confirmó que no aparecieron avisos nuevos.</dd>
+<dt>Evidencia visual</dt><dd>Figuras <a class="ref" data-fig="fig-evol-acc" data-solo-num></a> (etapa de prototipo), <a class="ref" data-fig="fig-m6a" data-solo-num></a> y <a class="ref" data-fig="fig-m6b" data-solo-num></a>.</dd>
+<dt>Resultado</dt><dd><i>Evaluación automatizada (misma cuenta de 68 años, sin ajustes manuales):</i> letra, botones y contraste, mediano/estándar/estándar → grande/grande/alto contraste, tanto en la configuración inicial como en el catálogo. Vista previa por edad: 8 años, grande/grande/alto; 15 y 35 años, estándar; 68 años, grande/grande/alto. Si la persona elige «Mediano» a mano, el perfil ya no cambia la letra. El comprador de demostración de 28 años sigue con la presentación estándar. Un registro nuevo llega a la configuración inicial. axe-core: 0 incumplimientos en el catálogo y en la configuración adaptados. <i>Efecto esperado:</i> que adultos mayores y niños lean e interactúen con menos esfuerzo desde el primer momento. <b>Pendiente de comprobar con usuarios</b>, incluida la elección de alto contraste (fondo negro) como presentación por omisión para niños y adultos mayores, que viene del perfil definido en el API.</dd>
+</dl>
+<figure id="fig-evol-acc"><img src="../figuras/fig_evol_accesibilidad.png" alt="Pantalla de accesibilidad en prototipo y aplicación"><figcaption><span class="tit">Evolución de la pantalla de configuración de accesibilidad.</span> Arriba, el <b>prototipo HTML</b>; abajo, la aplicación final para el comprador de demostración de 28 años (perfil Estándar). La pantalla existía desde el prototipo; M6 hizo que la edad tuviera efecto.</figcaption></figure>
+<figure id="fig-m6a"><img src="../figuras/fig_m6_bienvenida.png" alt="Configuración inicial de un comprador de 68 años antes y después"><figcaption><span class="tit">Mejora M6: configuración inicial de un comprador de 68 años.</span> Arriba, antes: el perfil solo se nombra (1) y la presentación queda en los valores estándar (2). Abajo, la misma persona recién registrada con M6: perfil «Accesible» y aviso de lo que se ajustó (1); letra grande, botones grandes y alto contraste ya aplicados (2).</figcaption></figure>
+<figure id="fig-m6b"><img src="../figuras/fig_m6_catalogo.png" alt="Catálogo del comprador de 68 años antes y después"><figcaption><span class="tit">Mejora M6: catálogo del mismo comprador, sin ajustes manuales.</span> Arriba, antes: presentación estándar. Abajo, después: se aplica el perfil «Accesible».</figcaption></figure>
+
+<h2 id="s6-9">6.9 Resumen de la evaluación automatizada</h2>
+<p class="tcap" data-tab id="tab-resultados">Resultados de Lighthouse (30-nov) y axe-core (2-dic), versión inicial → versión con mejoras</p>
+<table>
+<thead><tr><th>Pantalla</th><th class="c">Rendimiento</th><th class="c">Accesibilidad</th><th class="c">Buenas prácticas</th><th class="c">Reglas de axe incumplidas</th></tr></thead>
+<tbody>
+<tr><td>F1 Login (inicial / con error)</td><td class="c">99 → 100</td><td class="c">98 → 100</td><td class="c">96 → 96*</td><td class="c">2 → 0 / 2 → 0</td></tr>
+<tr><td>F2 Catálogo / búsqueda</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">1 → 0 / 1 → 0</td></tr>
+<tr><td>F2 Producto</td><td class="c">98 → 100</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">0 → 0</td></tr>
+<tr><td>F2 Carrito</td><td class="c">66 → 100</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">1 → 0</td></tr>
+<tr><td>F2 Pago</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">1 → 0</td></tr>
+<tr><td>F3 Mis productos</td><td class="c">94 → 100</td><td class="c">100 → 100</td><td class="c">100 → 100</td><td class="c">1 → 0</td></tr>
+<tr><td>F3 Nuevo producto (vacío / con errores)</td><td class="c">63 → 100</td><td class="c">98 → 100</td><td class="c">100 → 100</td><td class="c">2 → 0 / 2 → 0</td></tr>
+</tbody>
+</table>
+<p style="font-size:9pt">* El 96 se debe al error 401 de la comprobación de sesión (P12), pendiente. Los valores de rendimiento varían entre ejecuciones. axe-core 4.14.1 con las reglas de WCAG 2.0, 2.1 y 2.2 A y AA más buenas prácticas; los JSON están en <code>reporte/evidencias/</code>.</p>
+<div class="nota"><b>Alcance de estos números.</b> Una puntuación de 100 o cero incumplimientos en axe solo indican que las herramientas no detectaron fallos automatizables en esos estados. Los problemas con más efecto para las personas (foco perdido, errores sin señalar, adaptación sin efecto) no aparecían en las puntuaciones: los encontraron el recorrido con teclado y la revisión de conformidad.</div>
+<h2 id="s6-10">6.10 Prueba simulada con dos perfiles de usuario</h2>
+<p><b>Cómo se hizo.</b> Para observar las tareas desde el punto de vista de una persona y no solo de las herramientas, se ejecutaron los tres flujos (F1–F3) sobre la versión con mejoras (compilación de producción, Chromium, 1366 × 860 px) con un navegador automatizado que actuaba como dos perfiles de usuario simulados, cada uno con sus errores típicos, su forma de navegar y sus pausas para leer. Cada tarea empezó en una sesión nueva y con las cuentas de demostración. Los mensajes, el foco, el número de pulsaciones y el resultado de cada tarea se observaron en la aplicación; los tiempos son estimaciones.</p>
+<p><b>Participante 1 (simulado), inexperto.</b> 52 años. Usa el celular para mensajes y redes sociales y casi nunca compra en línea. Usa solo el ratón, escribe despacio, lee todo antes de actuar y no conoce términos técnicos como «URL».</p>
+<p><b>Participante 2 (simulado), con experiencia.</b> 21 años. Estudia una carrera de informática, compra en línea con frecuencia y conoce las pautas de accesibilidad. Navega sobre todo con el teclado (Tab, Mayús+Tab, Enter) y escribe rápido.</p>
+<p><b>Tiempo estimado.</b> Las acciones de cada perfil se convirtieron a segundos con el modelo de pulsaciones KLM (Card et al., 1980): tecla K = 0.50 s (inexperto) o 0.20 s (con experiencia); apuntar con el ratón P = 1.5 s o 1.1 s; pausa para leer o decidir M = 2.0 s o 1.35 s; mover la mano entre teclado y ratón H = 0.4 s; clic B = 0.2 s. Los errores y las correcciones de cada perfil están incluidos. La columna «¿Qué cambiaría?» resume lo que pediría cada perfil según las dificultades observadas.</p>
+<p class="tcap" data-tab id="tab-simulada">Resultados de la prueba simulada por perfil y tarea</p>
+<table>
+<thead><tr><th style="width:13%">Participante</th><th style="width:11%">Tarea</th><th style="width:10%">Resultado</th><th style="width:7%">Tiempo</th><th>Errores, dudas o dificultades</th><th style="width:21%">¿Qué cambiaría?</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><b>Participante 1</b> (simulado)<br>52 años, inexperto, usa ratón</td><td>F1 Inicio de sesión</td><td>Completó sin ayuda</td><td>≈ 58 s</td><td>Pulsó «Iniciar sesión» con los campos vacíos y leyó «Escribe tu correo y contraseña.». Después escribió la contraseña en minúsculas y apareció «Correo o contraseña incorrectos.»: no supo cuál de los dos estaba mal. El campo de contraseña se vació, así que «Mostrar contraseña» no le sirvió para ver su error y la tuvo que escribir completa otra vez.</td><td>Que no se borre la contraseña al fallar y que avise si las mayúsculas están activadas.</td></tr>
+<tr><td>F2 Buscar y comprar</td><td>Completó sin ayuda</td><td>≈ 37 s</td><td>Buscó «cafe» sin acento y sí lo encontró («1 producto»). Dudó porque el café tiene la etiqueta «DEPORTES». Al agregarlo vio el aviso «Agregado al carrito» y el contador «Carrito 1», y eso le dio confianza. En el carrito, el botón «Proceder a confirmar envío y pago →» le pareció largo pero claro. Llegó a «Confirmar y pagar $129.00» y entendió el aviso de pago simulado.</td><td>Corregir la categoría del producto y usar un texto más corto, como «Continuar al pago».</td></tr>
+<tr><td>F3 Registrar producto</td><td>Completó sin ayuda</td><td>≈ 81 s</td><td>Escribió «$85» en Precio: el campo se quedó con «85» sin avisar. En el primer envío se marcaron 2 campos (descripción y categoría) con su mensaje y el foco fue a Descripción, lo que le ayudó. No encontró una categoría para alimentos y eligió «Hogar». Dejó vacío «Imágenes (una URL https://…)» porque no sabe qué es una URL. El producto quedó «Pendiente de revisión».</td><td>Poder subir una foto desde la computadora, agregar la categoría «Alimentos» y mostrar el signo $ fijo junto al precio.</td></tr>
+<tr><td rowspan="3"><b>Participante 2</b> (simulado)<br>21 años, con experiencia, usa teclado</td><td>F1 Inicio de sesión</td><td>Completó sin ayuda</td><td>≈ 17 s</td><td>Con Tab pasó de Correo a Contraseña y envió con Enter. Tras un error de dedo, el mensaje se anunció (<code>role="alert"</code>) y el foco siguió en Contraseña, así que corrigió sin buscar el campo. Al entrar, el foco quedó en el título «Catálogo».</td><td>Conservar la contraseña escrita al fallar; por lo demás, sin cambios.</td></tr>
+<tr><td>F2 Buscar y comprar</td><td>Completó sin ayuda</td><td>≈ 13 s</td><td>Desde el título «Catálogo» necesitó 10 pulsaciones de Tab para llegar al buscador, porque el buscador está antes en la página y el recorrido tuvo que dar la vuelta. La búsqueda conservó el foco y anunció «1 producto». Del buscador al producto: 8 Tab. Después de «Agregar al carrito» el foco se perdió (quedó en el cuerpo de la página) y tuvo que volver a ubicarse.</td><td>Un atajo o enlace «Ir al buscador» y que el foco se quede en el botón después de agregar al carrito.</td></tr>
+<tr><td>F3 Registrar producto</td><td>Completó sin ayuda</td><td>≈ 39 s</td><td>Omitió a propósito la categoría, el precio y el stock: apareció «Revisa los 3 campos marcados antes de continuar.» y el foco fue al primer error (botón «Deportes»). Notó que «Tecnologia» no lleva acento. Escribió una imagen con http:// y el mensaje del campo le explicó que debe empezar con https://. Al corregir, el producto quedó «Pendiente de revisión».</td><td>Escribir «Tecnología» con acento y aceptar fotos subidas desde la computadora.</td></tr>
+</tbody>
+</table>
+<p><b>Resultados.</b> Los dos perfiles completaron las seis tareas sin ayuda. El perfil inexperto necesitó unas 2.5 veces más tiempo (≈ 176 s contra ≈ 69 s en total), sobre todo por escribir despacio, leer cada pantalla y repetir la contraseña. Las mejoras M1 y M2 funcionaron en la práctica: los errores por campo y el foco en el primer error resolvieron el formulario de producto para ambos perfiles, y el buscador conservó el foco y anunció el número de resultados. La prueba encontró problemas nuevos que las herramientas automatizadas no detectan:</p>
+<ul>
+<li><b>P14 (media).</b> Al fallar el inicio de sesión se borra la contraseña, así que «Mostrar contraseña» no sirve para revisar qué se escribió mal (heurística 9: ayudar a reconocer y corregir errores).</li>
+<li><b>P15 (media).</b> Después de «Agregar al carrito» el foco se pierde; quien usa teclado o lector de pantalla queda fuera de contexto (WCAG 2.4.3, orden del foco).</li>
+<li><b>P16 (media).</b> Las imágenes del producto solo se aceptan como direcciones https://; un vendedor sin conocimientos técnicos no puede subir la foto de su producto (heurística 2: relación con el mundo real).</li>
+<li><b>P17 (baja).</b> Desde el título «Catálogo» se necesitan 10 pulsaciones de Tab para llegar al buscador.</li>
+<li><b>P18 (baja).</b> El campo Precio descarta el signo «$» sin avisar, y no hay una categoría para alimentos.</li>
+<li><b>P19 (baja).</b> La categoría «Tecnologia» aparece sin acento.</li>
+</ul>
+<div class="nota"><b>Alcance de estos resultados.</b> Los perfiles y los tiempos son simulados: muestran dónde es probable que una persona tropiece, pero no sustituyen las mediciones con personas reales. El script, las capturas de cada paso y los resultados están en <code>evaluacion_accesibilidad/prueba_simulada/</code>.</div>
+</section>
+
+<!-- ===================================================== 7 ===================================================== -->
+<section>
+<h1 id="s7">7. Resultados y conclusiones</h1>
+
+<h2 id="s7-1">7.1 Síntesis de las mejoras</h2>
+<p class="tcap" data-tab id="tab-sintesis">Mejoras, aspecto de la problemática que atienden y tipo de evidencia</p>
+<table>
+<thead><tr><th style="width:24%">Mejora</th><th style="width:36%">Aspecto de la problemática</th><th>Evidencia disponible</th></tr></thead>
+<tbody>
+<tr><td>M6 Adaptación automática por edad</td><td>Núcleo del proyecto: la interfaz se adapta a la edad sin quitar control</td><td>Cambio visible y medido (modo aplicado); sin prueba con usuarios</td></tr>
+<tr><td>M1 Errores por campo</td><td>Registrar productos con datos completos</td><td>Cambio visible; axe 2 → 0; Lighthouse 98 → 100</td></tr>
+<tr><td>M2 Búsqueda con foco y anuncio</td><td>Encontrar productos sin perder la posición</td><td>Foco y anuncio medidos; axe 1 → 0</td></tr>
+<tr><td>M3 Títulos y foco por pantalla</td><td>Saber dónde se está en todo el recorrido de compra</td><td>Títulos y foco medidos; axe 1 → 0 en pago</td></tr>
+<tr><td>M4 Fuente local</td><td>Que la página no parezca detenida</td><td>Lighthouse: rendimiento 66 → 100</td></tr>
+<tr><td>M5 Regiones y nombres</td><td>Uso con tecnologías de apoyo</td><td>Árbol de accesibilidad; axe 2 → 0</td></tr>
+<tr><td>E1 Envío y pago</td><td>Comprar con menos escritura y sin datos sensibles</td><td>Cambio visible; sin medición</td></tr>
+</tbody>
+</table>
+<p>En conjunto, la interfaz pasó de mostrar la misma presentación a todas las personas a aplicar el perfil por edad desde el registro, y los tres flujos evaluados dejaron de perder el foco, de ocultar errores y de depender de servicios externos para dibujarse. Los diez estados evaluados con axe-core pasaron de tener entre 0 y 2 reglas incumplidas a ninguna. Ninguno de estos resultados demuestra todavía que las tareas sean más rápidas o tengan menos errores para personas reales: eso requiere la prueba con usuarios de la <a class="ref" data-tab-ref="tab-futuro"></a>.</p>
+
+<h2 id="s7-2">7.2 Aprendizajes</h2>
+<ul>
+<li><b>Estándares.</b> Trabajar con criterios concretos de WCAG 2.2 (W3C, 2024) obligó a delimitar qué se revisó y qué no. Afirmar «cumple con WCAG» habría ocultado criterios que nunca se probaron, como el reajuste en celular o el tamaño de los objetivos.</li>
+<li><b>Técnicas.</b> Las puntuaciones automáticas eran altas desde el principio (accesibilidad de 98 a 100). Los problemas que más afectan la interacción los encontraron técnicas de inspección: el recorrido con teclado y la comparación con la especificación. La lección es no detenerse en la puntuación.</li>
+<li><b>Heurísticas.</b> Clasificar los problemas con las heurísticas de Nielsen (1994/2024) ayudó a explicar por qué importaban, más allá del criterio técnico; por ejemplo, la falta de anuncio de resultados es un problema de visibilidad del estado del sistema. También dejó ver que faltó una evaluación heurística propia, con varios evaluadores y escala de severidad.</li>
+<li><b>Herramientas.</b> Comparar compilaciones identificadas, con los mismos datos y estados, hizo que el antes y el después fueran verificables. Sin control de versiones, la reconstrucción dependió de respaldos; usar git desde el inicio habría documentado la evolución de forma natural.</li>
+<li><b>Proceso.</b> La especificación sirvió como lista de verificación al final del proyecto: gracias a ella se descubrió que la función central (la adaptación por edad) no llegaba a la interfaz.</li>
+</ul>
+
+<h2 id="s7-3">7.3 Trabajo futuro priorizado</h2>
+<p class="tcap" data-tab id="tab-futuro">Aspectos pendientes y su prioridad</p>
+<table>
+<thead><tr><th style="width:33%">Aspecto pendiente</th><th style="width:9%">Prioridad</th><th>Justificación</th></tr></thead>
+<tbody>
+<tr><td>Corregir los problemas de la prueba simulada: conservar la contraseña al fallar (P14), mantener el foco tras agregar al carrito (P15) y permitir subir fotos (P16)</td><td>Alta</td><td>Afectan tareas centrales (entrar, comprar y publicar productos) y los encontró la prueba simulada del apartado <a href="#s6-10">6.10</a>; P16 impide a vendedores sin conocimientos técnicos mostrar sus productos.</td></tr>
+<tr><td>Prueba de usabilidad con personas de cada perfil de edad (al menos niños, adultos y adultos mayores) en F1–F3</td><td>Alta</td><td>Ningún beneficio de las mejoras está comprobado con usuarios; ISO 9241-210 lo exige en el ciclo de diseño, y las metas de ISO 9241-11 del apartado <a href="#s4-1-2">4.1</a> no se han medido.</td></tr>
+<tr><td>Validar con usuarios la presentación por omisión de los perfiles Infantil y Accesible (alto contraste con fondo negro)</td><td>Alta</td><td>Es una decisión que afecta a toda la interfaz de esos grupos y no se ha probado; podría preferirse el modo «Lectura clara».</td></tr>
+<tr><td>Evaluación heurística formal (3 a 5 evaluadores, escala de severidad)</td><td>Alta</td><td>El mapeo del apartado <a href="#s4-3">4.3</a> se hizo después; una evaluación propia puede encontrar problemas que las herramientas no ven.</td></tr>
+<tr><td>Revisar los criterios de WCAG no evaluados: 1.4.4 y 1.4.10 (ampliación y celular), 2.5.8 (tamaño de objetivos), 1.4.11; prueba con NVDA u Orca</td><td>Alta</td><td>Criterios fuera de la delimitación de la <a class="ref" data-tab-ref="tab-wcag-no"></a>; muchos compradores usan celular.</td></tr>
+<tr><td>Adaptar densidad, productos por página, información por tarjeta y nivel de guía según el perfil</td><td>Media</td><td>La especificación lo pide (3.3) y el API ya lo calcula; completa la adaptación de M6.</td></tr>
+<tr><td>Confirmar acciones irreversibles (desactivar producto, quitar del carrito)</td><td>Media</td><td>Especificación, sección 19; heurística 5, prevención de errores.</td></tr>
+<tr><td>Pantalla para editar productos (vendedor) y notificaciones para el comprador</td><td>Media</td><td>Funciones de la especificación (4.4, 3.16) que no están en la interfaz.</td></tr>
+<tr><td>Comprobar si llevar el foco al título del catálogo obliga a regresar con Mayús+Tab para buscar</td><td>Baja</td><td>Comportamiento recomendado para aplicaciones de una sola página, pero conviene confirmarlo con usuarios.</td></tr>
+<tr><td>Corregir el error 401 en la consola del login (P12) y la categoría del producto de prueba (P13)</td><td>Baja</td><td>Sin efecto visible; el primero requiere un cambio en el API y el segundo es un dato de prueba.</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ===================================================== 8 ===================================================== -->
+<section>
+<h1 id="s8">8. Referencias</h1>
+<div class="refs">
+<p>Card, S. K., Moran, T. P. y Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. <i>Communications of the ACM, 23</i>(7), 396–410. https://doi.org/10.1145/358886.358895</p>
+<p>Deque Systems. (s. f.). <i>axe-core: Accessibility engine for automated Web UI testing</i> [Software]. GitHub. https://github.com/dequelabs/axe-core</p>
+<p>Equipo del proyecto. (2026). <i>Especificación funcional del sistema de comercio electrónico adaptativo</i> [Documento interno no publicado]. Universidad Veracruzana.</p>
+<p>Google. (s. f.). <i>Lighthouse</i> [Documentación]. Chrome for Developers. https://developer.chrome.com/docs/lighthouse/overview</p>
+<p>Henry, S. L. (Ed.). (2025, 20 de noviembre). <i>Older users and web accessibility: Meeting the needs of ageing web users</i>. W3C Web Accessibility Initiative. https://www.w3.org/WAI/older-users/</p>
+<p>International Organization for Standardization. (2018). <i>Ergonomics of human-system interaction — Part 11: Usability: Definitions and concepts</i> (ISO 9241-11:2018). https://www.iso.org/standard/63500.html</p>
+<p>International Organization for Standardization. (2019). <i>Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems</i> (ISO 9241-210:2019). https://www.iso.org/standard/77520.html</p>
+<p>Kane, L. (2019, 8 de septiembre). <i>Usability for older adults: Challenges and changes</i>. Nielsen Norman Group. https://www.nngroup.com/articles/usability-for-senior-citizens/</p>
+<p>Microsoft. (s. f.). <i>Playwright</i> [Documentación]. https://playwright.dev/docs/intro</p>
+<p>Nielsen, J. (2024, 30 de enero). <i>10 usability heuristics for user interface design</i>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/ (Trabajo original publicado en 1994)</p>
+<p>Sherwin, K., y Nielsen, J. (2019, 13 de enero). <i>Children’s UX: Usability issues in designing for young people</i>. Nielsen Norman Group. https://www.nngroup.com/articles/childrens-websites-usability-issues/</p>
+<p>W3C Web Accessibility Initiative. (s. f.). <i>ARIA Authoring Practices Guide (APG)</i>. W3C. https://www.w3.org/WAI/ARIA/apg/</p>
+<p>W3C Web Accessibility Initiative. (2026a, 4 de octubre). <i>Understanding Success Criterion 2.4.3: Focus order</i>. W3C. https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html</p>
+<p>W3C Web Accessibility Initiative. (2026b, 4 de octubre). <i>Understanding Success Criterion 1.4.3: Contrast (minimum)</i>. W3C. https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html</p>
+<p>World Wide Web Consortium. (2024). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i> (W3C Recommendation, 12 de diciembre de 2024). https://www.w3.org/TR/WCAG22/</p>
+</div>
+<p style="margin-top:10pt;font-size:9.5pt">Nota: en el texto, «W3C, 2024» se refiere a WCAG 2.2; «Nielsen, 1994/2024», al artículo de las 10 heurísticas, publicado originalmente en 1994 y revisado en 2024. Las páginas de ISO no pudieron consultarse en línea con herramientas automatizadas; los datos de las normas se tomaron de su número y título oficiales. El contraste (W3C WAI, 2026b) y los patrones de botones con estado <code>aria-pressed</code> (W3C WAI, s. f.) se aplicaron en los modos de contraste y en la pantalla de accesibilidad.</p>
+
+<h2 id="s-mat" class="sin-num">Material complementario</h2>
+<table>
+<thead><tr><th style="width:28%">Recurso</th><th>Enlace o ubicación</th></tr></thead>
+<tbody>
+<tr><td>Boceto Admin (Figma)</td><td><a href="https://www.figma.com/design/6qIxgGiOIwU26EeeY1xwQF/interfaces2?node-id=0-1&amp;t=Hk0SQffKIcozAdC1-1">https://www.figma.com/design/6qIxgGiOIwU26EeeY1xwQF/interfaces2?node-id=0-1&amp;t=Hk0SQffKIcozAdC1-1</a></td></tr>
+<tr><td>Boceto interfaz comprador (Figma)</td><td><a href="https://www.figma.com/design/7FYQPTuccYpDAqyb1Epfrd">https://www.figma.com/design/7FYQPTuccYpDAqyb1Epfrd</a></td></tr>
+<tr><td>Sistema desplegado</td><td>No aplica: la versión entregada se ejecuta de forma local (API en FastAPI con PostgreSQL e interfaz en React con Vite); no está publicada en un servidor.</td></tr>
+<tr><td>Repositorio</td><td>No disponible: el código no está publicado en un repositorio en línea.</td></tr>
+<tr><td>Evidencias de evaluación</td><td>Carpeta <code>reporte/evidencias/</code> del proyecto: resultados de axe-core, informes de Lighthouse, recorrido con teclado, mediciones de M6 y cálculo de contraste</td></tr>
+<tr><td>Figuras y scripts</td><td>Carpeta <code>reporte/figuras/</code>: capturas por versión, figuras compuestas, índice (<code>indice.md</code>) y scripts para reproducirlas</td></tr>
+</tbody>
+</table>
+</section>
+
+</div>
+</body>
+</html>

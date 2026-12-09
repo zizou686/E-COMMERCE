@@ -1,0 +1,146 @@
+{
+ "inicial": {
+  "login_mensaje": {
+   "x": 440,
+   "y": 485,
+   "w": 400,
+   "h": 18
+  },
+  "login_mostrar": {
+   "x": 759,
+   "y": 433,
+   "w": 75,
+   "h": 29
+  },
+  "buscador": {
+   "x": 185,
+   "y": 12,
+   "w": 520,
+   "h": 44
+  },
+  "estado_busqueda": null,
+  "tarjeta_imagen": {
+   "x": 99,
+   "y": 375,
+   "w": 241,
+   "h": 181
+  },
+  "quitar": {
+   "x": 995,
+   "y": 276,
+   "w": 82,
+   "h": 38
+  },
+  "pago_h1": null,
+  "pago_volver": {
+   "x": 86,
+   "y": 101,
+   "w": 138,
+   "h": 38
+  },
+  "nota_obligatorios": null,
+  "nombre": {
+   "x": 281,
+   "y": 248,
+   "w": 938,
+   "h": 44
+  },
+  "nombre_error": null,
+  "categorias": null,
+  "form_mensaje_general": {
+   "x": 281,
+   "y": 1073,
+   "w": 938,
+   "h": 18
+  },
+  "form_mensaje_general_doc": {
+   "x": 281,
+   "y": 1073,
+   "w": 938,
+   "h": 18,
+   "texto": "Escribe al menos nombre, precio (mayor a 0) y stock."
+  }
+ },
+ "actual": {
+  "login_mensaje": {
+   "x": 440,
+   "y": 487,
+   "w": 400,
+   "h": 18
+  },
+  "login_mostrar": {
+   "x": 759,
+   "y": 434,
+   "w": 75,
+   "h": 29
+  },
+  "buscador": {
+   "x": 185,
+   "y": 12,
+   "w": 520,
+   "h": 44
+  },
+  "estado_busqueda": {
+   "x": 86,
+   "y": 155,
+   "w": 1108,
+   "h": 16
+  },
+  "tarjeta_imagen": {
+   "x": 99,
+   "y": 375,
+   "w": 241,
+   "h": 181
+  },
+  "quitar": {
+   "x": 995,
+   "y": 276,
+   "w": 82,
+   "h": 38
+  },
+  "pago_h1": {
+   "x": 86,
+   "y": 105,
+   "w": 264,
+   "h": 30
+  },
+  "pago_volver": {
+   "x": 1056,
+   "y": 101,
+   "w": 138,
+   "h": 38
+  },
+  "nota_obligatorios": {
+   "x": 281,
+   "y": 200,
+   "w": 938,
+   "h": 16
+  },
+  "nombre": {
+   "x": 281,
+   "y": 276,
+   "w": 938,
+   "h": 46
+  },
+  "nombre_error": {
+   "x": 281,
+   "y": 328,
+   "w": 938,
+   "h": 18
+  },
+  "categorias": {
+   "x": 281,
+   "y": 524,
+   "w": 938,
+   "h": 100
+  },
+  "form_mensaje_general": null,
+  "form_mensaje_general_doc": {
+   "x": 281,
+   "y": 1217,
+   "w": 938,
+   "h": 18,
+   "texto": "Revisa los 5 campos marcados antes de continuar."
+  }
+ }
+}

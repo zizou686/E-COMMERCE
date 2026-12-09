@@ -1,0 +1,15 @@
+{
+  "url": "/tienda/producto/6",
+  "violaciones": [],
+  "aprobadas": 35,
+  "incompletas": [
+    {
+      "id": "color-contrast",
+      "n": 1
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "n": 2
+    }
+  ]
+}
