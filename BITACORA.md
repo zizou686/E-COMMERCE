@@ -7,7 +7,7 @@ contenido.
 | # | Fecha | Commit | Fase | Contenido | Origen | Etiqueta |
 |---|---|---|---|---|---|---|
 | 0 | 2026-12-08 | `3093177` | Preliminar | Especificación, bocetos Figma, diagrama, prototipo admin, esquema y datos de BD | Análisis y diseño (sep–nov 2026) | — |
-| 1 | 2026-12-08 | (este commit) | API inicial | `api/`: FastAPI con modelos, esquemas, servicios, routers, permisos por rol, JWT y pruebas con pytest | Versión del 2026-11-03 | — |
+| 1 | 2026-12-08 | `c4f3fcb` | API inicial | `api/`: FastAPI con modelos, esquemas, servicios, routers, permisos por rol, JWT y pruebas con pytest | Versión del 2026-11-03 | — |
 
 ## Fases pendientes
 
