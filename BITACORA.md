@@ -14,7 +14,12 @@ contenido.
 | 5 | 2026-12-08 | `305485c` | Accesibilidad | `web/`: errores por campo con `aria-invalid`/`aria-describedby`, título de página y foco al cambiar de pantalla (`useCambioDePantalla`), mensajes con `role=alert`/`status`, etiquetas accesibles en botones e imágenes decorativas ocultas, fuente servida localmente (@fontsource) en lugar de Google Fonts y CSP más estricta | Versión del 2026-11-30 (tras la evaluación de accesibilidad) | — |
 | 6 | 2026-12-08 | `f778aaf` | Adaptación por edad | `web/`: la interfaz aplica automáticamente el perfil por edad que calcula la API (infantil, juvenil, estándar, accesible) a letra, botones y contraste (`src/utils/adaptacion.js`); lo que el comprador elige a mano tiene prioridad. Vista previa al escribir la edad en Accesibilidad, el registro lleva a esa pantalla de bienvenida y el administrador ve el perfil de cada cliente | Versión del 2026-12-02 | — |
 | 7 | 2026-12-08 | `222c32b` | Entrega DIU | `docs/diu/`: reporte final (PDF, .docx y fuente HTML), figuras, evidencias (axe, Lighthouse, teclado, contraste, adaptación por edad) y reporte de evaluación de accesibilidad con capturas antes/después y prueba simulada. `design/capturas_interfaz/` | Versión entregada el 2026-12-03 | `diu-v1.0` |
-| 8 | 2026-12-08 | (este commit) | Entrega Tecnologías | `docs/tecnologias/`: mapa conceptual del comercio electrónico, investigación XML/JSON (validación y namespaces) con ejemplos ejecutables, requerimientos funcionales, diagrama de casos de uso e identidad corporativa | Versión entregada el 2026-12-03 | `tecnologias-v1.0` |
+| 8 | 2026-12-08 | `ed32a7d` | Entrega Tecnologías | `docs/tecnologias/`: mapa conceptual del comercio electrónico, investigación XML/JSON (validación y namespaces) con ejemplos ejecutables, requerimientos funcionales, diagrama de casos de uso e identidad corporativa | Versión entregada el 2026-12-03 | `tecnologias-v1.0` |
+| 9 | 2026-12-08 | (este commit) | Seguridad | `docs/SEGURIDAD.md`: activos, 18 riesgos clasificados con OWASP Top 10 (probabilidad, impacto y mitigación), protección de datos, autenticación y autorización, validación de entrada, pruebas de seguridad existentes, riesgos residuales y lista de verificación para desplegar | Documento nuevo | — |
+
+El 2026-12-08 los mensajes de los commits 0–8 se reescribieron al formato
+Conventional Commits (`tipo(alcance): descripción`); cada commit conserva su
+mensaje original en la descripción. Los códigos de esta tabla ya son los nuevos.
 
 ## Próximas entregas
 

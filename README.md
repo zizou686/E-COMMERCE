@@ -13,7 +13,7 @@ Contenido actual del repositorio:
 
 | Carpeta | Contenido |
 |---|---|
-| `docs/` | Especificación del sistema (`especificacion_YaVamosaChambear.pdf`) y entregables por experiencia educativa |
+| `docs/` | Especificación del sistema (`especificacion_YaVamosaChambear.pdf`), [análisis de seguridad](docs/SEGURIDAD.md) y entregables por experiencia educativa |
 | `design/` | Bocetos en Figma (administrador y comprador), diagrama (`diagrama.drawio`) prototipo navegable del panel de administración (`prototipo_admin_interactivo.html`, se abre directo en el navegador) y capturas de la interfaz (`capturas_interfaz/`) |
 | `database/` | Esquema relacional de PostgreSQL alineado con la API, datos de ejemplo y scripts de migración (`migraciones/`) para actualizar una base creada con el esquema original |
 | `web/` | Interfaz React (Vite) para administrador, vendedor y comprador; consume la API por el proxy `/api`. Detalles en [`web/README.md`](web/README.md) |
