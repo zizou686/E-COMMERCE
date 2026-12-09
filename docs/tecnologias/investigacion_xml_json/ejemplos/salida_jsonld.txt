@@ -1,0 +1,11 @@
+@id = https://grupomenendez.example/cotizaciones/COT-2026-0042
+@type = ['https://grupomenendez.example/cotizacion#Cotizacion']
+https://grupomenendez.example/cotizacion#cliente
+    @type = ['https://schema.org/Person']
+    https://grupomenendez.example/cotizacion#nombre = Laura Gómez
+https://schema.org/provider = https://grupomenendez.example/
+https://proveedores.example/catalogo/v2#material
+    https://proveedores.example/catalogo/v2#clave = CEM-50
+    https://proveedores.example/catalogo/v2#nombre = Cemento gris 50 kg
+    https://proveedores.example/catalogo/v2#precio = 245.0
+https://schema.org/name = Cotización de remodelación de oficinas

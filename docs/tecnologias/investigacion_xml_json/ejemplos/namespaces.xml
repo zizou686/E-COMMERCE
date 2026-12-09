@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Una cotización que mezcla tres vocabularios. Los tres tienen un elemento "nombre". -->
+<cotizacion xmlns="https://grupomenendez.example/cotizacion"
+            xmlns:prov="https://proveedores.example/catalogo/v2"
+            xmlns:dc="http://purl.org/dc/elements/1.1/"
+            folio="COT-2026-0042">
+  <dc:title>Cotización de remodelación de oficinas</dc:title>
+  <dc:creator>Grupo Menéndez</dc:creator>
+  <cliente>
+    <nombre>Laura Gómez</nombre>
+  </cliente>
+  <partida>
+    <prov:material prov:clave="CEM-50">
+      <prov:nombre>Cemento gris 50 kg</prov:nombre>
+      <prov:precio>245.00</prov:precio>
+    </prov:material>
+    <cantidad>40</cantidad>
+  </partida>
+</cotizacion>

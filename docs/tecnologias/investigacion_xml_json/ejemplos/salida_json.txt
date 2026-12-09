@@ -1,0 +1,12 @@
+### cotizacion_valida.json: válido
+### cotizacion_invalida.json: 10 errores
+  /                      [additionalProperties] Additional properties are not allowed ('descuento' was unexpected)
+  /adjuntos/0            [pattern] 'plano.docx' does not match '\\.(pdf|jpg|png)$'
+  /cliente/correo        [format] 'laura-arroba-ejemplo' is not a 'email'
+  /cliente/telefono      [type] 2721234567 is not of type 'string'
+  /descripcion           [minLength] 'Urgente.' is too short
+  /estado                [enum] 'urgente' is not one of ['nueva', 'en_revision', 'cotizada']
+  /fechaInicio           [format] '15/01/2027' is not a 'date'
+  /folio                 [pattern] '42' does not match '^COT-\\d{4}-\\d{4}$'
+  /presupuesto/moneda    [const] 'MXN' was expected
+  /presupuesto/monto     [type] '250 mil' is not of type 'number'

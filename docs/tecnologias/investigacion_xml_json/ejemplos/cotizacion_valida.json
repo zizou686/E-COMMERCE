@@ -1,0 +1,10 @@
+{
+  "folio": "COT-2026-0042",
+  "servicio": "Remodelación de oficinas",
+  "cliente": { "nombre": "Laura Gómez", "empresa": "Constructora del Golfo",
+               "correo": "laura@ejemplo.com", "telefono": "2721234567" },
+  "presupuesto": { "monto": 250000, "moneda": "MXN" },
+  "fechaInicio": "2027-01-15",
+  "descripcion": "Remodelar 120 m2 de oficinas en dos niveles.",
+  "adjuntos": ["https://grupomenendez.example/archivos/plano.pdf"]
+}

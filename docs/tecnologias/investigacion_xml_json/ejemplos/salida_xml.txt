@@ -1,0 +1,29 @@
+### cotizacion_dtd_valida.xml
+(sin mensajes: el documento es válido)
+
+### cotizacion_dtd_invalida.xml
+cotizacion_dtd_invalida.xml:3: element solicitud: validity error : Value "urgente" for attribute estado of solicitud is not among the enumerated set
+<solicitud estado="urgente">
+                           ^
+cotizacion_dtd_invalida.xml:8: element cliente: validity error : Element cliente content does not follow the DTD, expecting (nombre , empresa? , correo , telefono), got (nombre telefono )
+  </cliente>
+            ^
+cotizacion_dtd_invalida.xml:11: element solicitud: validity error : Element solicitud does not carry attribute folio
+</solicitud>
+            ^
+
+### cotizacion_xsd_valida.xml
+cotizacion_xsd_valida.xml validates
+
+### cotizacion_xsd_invalida.xml
+cotizacion_xsd_invalida.xml:2: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}solicitud', attribute 'folio': [facet 'pattern'] The value '42' is not accepted by the pattern 'COT-\d{4}-\d{4}'.
+cotizacion_xsd_invalida.xml:2: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}solicitud', attribute 'estado': [facet 'enumeration'] The value 'urgente' is not an element of the set {'nueva', 'en_revision', 'cotizada'}.
+cotizacion_xsd_invalida.xml:3: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}servicio': [facet 'enumeration'] The value 'Jardinería' is not an element of the set {'Construcción', 'Remodelación de oficinas', 'Mantenimiento'}.
+cotizacion_xsd_invalida.xml:6: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}correo': [facet 'pattern'] The value 'laura-arroba-ejemplo' is not accepted by the pattern '[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}'.
+cotizacion_xsd_invalida.xml:7: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}telefono': [facet 'pattern'] The value '272-123' is not accepted by the pattern '\d{10}'.
+cotizacion_xsd_invalida.xml:9: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}presupuesto', attribute 'moneda': The value 'USD' does not match the fixed value constraint 'MXN'.
+cotizacion_xsd_invalida.xml:9: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}presupuesto': [facet 'minInclusive'] The value '1500' is less than the minimum value allowed ('5000').
+cotizacion_xsd_invalida.xml:10: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}fechaInicio': '15/01/2027' is not a valid value of the atomic type 'xs:date'.
+cotizacion_xsd_invalida.xml:11: Schemas validity error : Element '{https://grupomenendez.example/cotizacion}descripcion': [facet 'minLength'] The value has a length of '8'; this underruns the allowed minimum length of '20'.
+cotizacion_xsd_invalida.xml fails to validate
+

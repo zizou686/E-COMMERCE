@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapa conceptual: componentes de una aplicación de comercio electrónico por tipo de usuario</title>
+<style>
+@font-face { font-family: "Jakarta"; src: url(fuentes/plus-jakarta-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url(fuentes/plus-jakarta-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url(fuentes/plus-jakarta-sans-latin-700-normal.woff2); font-weight: 700; }
+:root {
+  --tx: #1B2559; --mu: #5A6386; --linea: #2F5DB8;
+  --azul: #2F5DB8; --azul-f: #E8F0FC; --rosa: #C8418F; --rosa-f: #FBEAF4;
+  /* tipos de usuario */
+  --vis: #0E8A7E; --vis-f: #E3F5F2;
+  --cli: #2F5DB8; --cli-f: #E8F0FC;
+  --ven: #C8418F; --ven-f: #FBEAF4;
+  --adm: #B26A00; --adm-f: #FFF3DE;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1500px; font-family: "Jakarta", sans-serif; color: var(--tx); background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 40%, #FDF6FA 100%); }
+#lienzo { position: relative; padding: 40px 48px 36px; }
+svg#lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+h1 { margin: 0; font-size: 30px; text-align: center; letter-spacing: -0.3px; }
+.sub { text-align: center; color: var(--mu); font-size: 15px; margin: 6px 0 34px; }
+
+.nodo { position: relative; z-index: 1; border-radius: 22px; }
+.pastilla { display: flex; align-items: center; gap: 14px; margin: 0 auto; width: max-content; padding: 12px 34px 12px 14px; border-radius: 999px; font-weight: 700; font-size: 22px; }
+.ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.ico svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.raiz { background: linear-gradient(90deg, #2F5DB8, #23439A); color: #fff; box-shadow: 0 6px 18px rgba(35,67,154,.25); }
+.raiz .ico { background: rgba(255,255,255,.18); }
+
+.fila { display: grid; gap: 22px; margin-top: 70px; }
+.f4 { grid-template-columns: repeat(4, 1fr); }
+.f3 { grid-template-columns: repeat(3, 1fr); }
+
+.usuario { background: #fff; border: 2px solid var(--c); border-radius: 18px; padding: 14px 16px 14px; box-shadow: 0 4px 14px rgba(27,37,89,.06); }
+.usuario .cab { display: flex; align-items: center; gap: 12px; }
+.usuario .ico { background: var(--c); }
+.usuario h3 { margin: 0; font-size: 19px; color: var(--c); }
+.usuario .rol { font-size: 12.5px; color: var(--mu); font-weight: 600; }
+.usuario p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.4; }
+
+.capa { margin: 70px auto 0; border-radius: 22px; padding: 16px 22px 20px; }
+.capa > .titulo { display: flex; align-items: center; gap: 14px; }
+.capa > .titulo h2 { margin: 0; font-size: 23px; }
+.capa > .titulo .que { color: var(--mu); font-size: 14px; font-weight: 600; }
+.front { background: var(--azul-f); border: 2px solid #C9DAF6; }
+.front .titulo .ico { background: var(--azul); }
+.api { background: var(--rosa-f); border: 2px solid #F1C7E0; width: 1100px; }
+.api .titulo .ico { background: var(--rosa); }
+
+.vistas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+.vista { background: #fff; border-radius: 14px; border-top: 5px solid var(--c); padding: 10px 13px 12px; }
+.vista b { display: block; color: var(--c); font-size: 14px; margin-bottom: 5px; }
+ul { margin: 0; padding-left: 17px; font-size: 13.5px; line-height: 1.5; }
+
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.chip { background: #fff; border-radius: 14px; padding: 10px 13px; font-size: 13px; line-height: 1.4; border: 1px solid #F1C7E0; }
+.chip b { display: block; font-size: 14px; color: var(--rosa); margin-bottom: 2px; }
+
+.servicio { background: #fff; border: 2px solid var(--borde); border-radius: 20px; padding: 16px 18px 16px; display: flex; flex-direction: column; }
+.servicio .cab { text-align: center; }
+.servicio .ico { width: 58px; height: 58px; margin: 0 auto 6px; background: var(--c); }
+.servicio .ico svg { width: 28px; height: 28px; }
+.servicio h3 { margin: 0; font-size: 22px; }
+.servicio .tipo { color: var(--mu); font-size: 15px; }
+.funciones { list-style: none; padding: 0; margin: 14px 0 0; font-size: 13.5px; }
+.funciones li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 2px; border-bottom: 1px dashed #DDE3F2; }
+.funciones li:last-child { border-bottom: 0; }
+.puntos { display: flex; gap: 4px; flex: none; padding-top: 3px; }
+.p { width: 13px; height: 13px; border-radius: 50%; background: var(--c); }
+.enlace-bd { text-align: center; font-size: 12px; color: var(--mu); font-style: italic; margin: 10px 0 4px; }
+.bd { display: flex; align-items: center; gap: 12px; margin: 0 auto; width: 88%; background: var(--fondo); border-radius: 999px; padding: 9px 18px; font-size: 13px; line-height: 1.35; }
+.bd svg { width: 34px; height: 34px; flex: none; stroke: var(--tx); fill: none; stroke-width: 1.8; }
+.bd b { font-size: 15px; }
+.s-usu { --c: var(--azul); --borde: #C9DAF6; --fondo: var(--azul-f); }
+.s-pro { --c: var(--rosa); --borde: #F1C7E0; --fondo: var(--rosa-f); background: #FFF9FC; }
+.s-pag { --c: #3E86D9; --borde: #C9DAF6; --fondo: var(--azul-f); }
+
+.vis { --c: var(--vis); } .cli { --c: var(--cli); } .ven { --c: var(--ven); } .adm { --c: var(--adm); }
+.etq { position: absolute; z-index: 2; transform: translate(-50%, -50%); background: #fff; border: 1.5px solid #C9D6F0; color: var(--linea); font-size: 13px; font-weight: 600; font-style: italic; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+
+.leyenda { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: 30px; font-size: 14px; color: var(--mu); flex-wrap: wrap; }
+.leyenda span { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--tx); }
+</style>
+</head>
+<body>
+<div id="lienzo">
+<svg id="lineas"><defs><marker id="flecha" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F5DB8"/></marker></defs></svg>
+
+<h1>Componentes de una aplicación de comercio electrónico por tipo de usuario</h1>
+<p class="sub">Mapa conceptual basado en la arquitectura del Ejemplo 3.1: Usuario → Frontend → API → Servicios con su propia base de datos</p>
+
+<!-- RAÍZ -->
+<div class="nodo pastilla raiz" id="raiz">
+  <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="18" cy="19.5" r="1.5"/></svg></div>
+  Aplicación de comercio electrónico
+</div>
+
+<!-- TIPOS DE USUARIO -->
+<div class="fila f4" id="usuarios">
+  <div class="nodo usuario vis" id="u-vis">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div><h3>Visitante</h3><div class="rol">Sin cuenta o sin iniciar sesión</div></div></div>
+    <p>Explora la tienda, busca productos y compara precios. Para comprar debe registrarse o iniciar sesión.</p>
+  </div>
+  <div class="nodo usuario cli" id="u-cli">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+      <div><h3>Cliente</h3><div class="rol">Comprador registrado</div></div></div>
+    <p>Agrega productos al carrito, paga, consulta sus pedidos y administra su perfil y direcciones.</p>
+  </div>
+  <div class="nodo usuario ven" id="u-ven">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg></div>
+      <div><h3>Vendedor</h3><div class="rol">Tienda que publica productos</div></div></div>
+    <p>Publica y edita productos, controla su inventario, prepara los pedidos y revisa sus ventas.</p>
+  </div>
+  <div class="nodo usuario adm" id="u-adm">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div><h3>Administrador</h3><div class="rol">Responsable de la plataforma</div></div></div>
+    <p>Aprueba productos, gestiona cuentas de clientes y vendedores, atiende incidencias y supervisa pagos.</p>
+  </div>
+</div>
+
+<!-- FRONTEND -->
+<div class="nodo capa front" id="frontend">
+  <div class="titulo"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+    <h2>Frontend</h2><span class="que">Interfaz que ve cada usuario (web o app móvil); muestra solo las pantallas que le corresponden a su tipo</span></div>
+  <div class="vistas">
+    <div class="vista vis"><b>Vistas públicas</b><ul><li>Inicio y catálogo</li><li>Buscador y filtros</li><li>Detalle del producto</li><li>Registro e inicio de sesión</li></ul></div>
+    <div class="vista cli"><b>Tienda del cliente</b><ul><li>Carrito de compras</li><li>Checkout: envío y pago</li><li>Mis pedidos y seguimiento</li><li>Perfil, direcciones y preferencias</li></ul></div>
+    <div class="vista ven"><b>Panel del vendedor</b><ul><li>Alta y edición de productos</li><li>Inventario y existencias</li><li>Pedidos por preparar y enviar</li><li>Ventas y estadísticas</li></ul></div>
+    <div class="vista adm"><b>Panel de administración</b><ul><li>Revisión y aprobación de productos</li><li>Gestión de clientes y vendedores</li><li>Pedidos e incidencias</li><li>Reportes generales</li></ul></div>
+  </div>
+</div>
+
+<!-- API -->
+<div class="nodo capa api" id="api">
+  <div class="titulo"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div>
+    <h2>API</h2><span class="que">Punto de entrada único: recibe las peticiones del frontend y las envía al servicio correcto</span></div>
+  <div class="chips">
+    <div class="chip"><b>Autenticación</b>Comprueba quién es el usuario (inicio de sesión, sesión o token).</div>
+    <div class="chip"><b>Autorización por rol</b>Decide qué puede hacer cada tipo: un cliente no entra al panel del vendedor.</div>
+    <div class="chip"><b>Validación</b>Revisa que los datos estén completos y sean correctos antes de procesarlos.</div>
+    <div class="chip"><b>Enrutamiento</b>Envía cada solicitud al servicio de Usuarios, Productos o Pagos.</div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<div class="fila f3" id="servicios">
+  <div class="nodo servicio s-usu" id="s-usu">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c3 0 5 2.2 5 5"/></svg></div>
+      <h3>Usuarios</h3><div class="tipo">Servicio</div></div>
+    <ul class="funciones">
+      <li>Registro de cuentas<span class="puntos"><i class="p vis"></i></span></li>
+      <li>Inicio de sesión<span class="puntos"><i class="p cli"></i><i class="p ven"></i><i class="p adm"></i></span></li>
+      <li>Perfiles y direcciones<span class="puntos"><i class="p cli"></i><i class="p ven"></i></span></li>
+      <li>Roles, permisos y suspensión de cuentas<span class="puntos"><i class="p adm"></i></span></li>
+    </ul>
+    <div class="enlace-bd">guarda su información en</div>
+    <div class="bd"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><div><b>BD Usuarios</b><br>cuentas, contraseñas cifradas, roles y direcciones</div></div>
+  </div>
+  <div class="nodo servicio s-pro" id="s-pro">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.8l8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z"/><path d="M3.5 7.4L12 12l8.5-4.6M12 12v9.2"/></svg></div>
+      <h3>Productos</h3><div class="tipo">Servicio</div></div>
+    <ul class="funciones">
+      <li>Catálogo y categorías<span class="puntos"><i class="p vis"></i><i class="p cli"></i></span></li>
+      <li>Búsqueda y filtros<span class="puntos"><i class="p vis"></i><i class="p cli"></i></span></li>
+      <li>Alta de productos e inventario<span class="puntos"><i class="p ven"></i></span></li>
+      <li>Revisión y aprobación de productos<span class="puntos"><i class="p adm"></i></span></li>
+    </ul>
+    <div class="enlace-bd">guarda su información en</div>
+    <div class="bd"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><div><b>BD Productos</b><br>productos, categorías, precios, imágenes y existencias</div></div>
+  </div>
+  <div class="nodo servicio s-pag" id="s-pag">
+    <div class="cab"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></div>
+      <h3>Pagos</h3><div class="tipo">Servicio</div></div>
+    <ul class="funciones">
+      <li>Métodos de pago y cobro (pasarela)<span class="puntos"><i class="p cli"></i></span></li>
+      <li>Comprobantes y facturas<span class="puntos"><i class="p cli"></i><i class="p ven"></i></span></li>
+      <li>Liquidación de ventas al vendedor<span class="puntos"><i class="p ven"></i></span></li>
+      <li>Reembolsos y supervisión de transacciones<span class="puntos"><i class="p adm"></i></span></li>
+    </ul>
+    <div class="enlace-bd">guarda su información en</div>
+    <div class="bd"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><div><b>BD Pagos</b><br>transacciones, estados de pago y comprobantes</div></div>
+  </div>
+</div>
+
+<div class="leyenda">Tipo de usuario que usa cada función:
+  <span><i class="p vis"></i>Visitante</span><span><i class="p cli"></i>Cliente</span><span><i class="p ven"></i>Vendedor</span><span><i class="p adm"></i>Administrador</span>
+</div>
+</div>
+
+<script>
+// Dibuja los conectores con su frase de enlace después de acomodar los nodos.
+function dibujar() {
+  const L = document.getElementById('lienzo'), svg = document.getElementById('lineas')
+  svg.querySelectorAll('path.c').forEach((e) => e.remove()); L.querySelectorAll('.etq').forEach((e) => e.remove())
+  const R = L.getBoundingClientRect()
+  const caja = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { x: r.left - R.left + r.width / 2, top: r.top - R.top, bot: r.bottom - R.top, left: r.left - R.left, right: r.right - R.left } }
+  const linea = (d, flecha) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); p.setAttribute('class', 'c'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#2F5DB8'); p.setAttribute('stroke-width', '2.2'); if (flecha) p.setAttribute('marker-end', 'url(#flecha)'); svg.appendChild(p) }
+  const etiqueta = (x, y, t) => { const e = document.createElement('div'); e.className = 'etq'; e.textContent = t; e.style.left = x + 'px'; e.style.top = y + 'px'; L.appendChild(e) }
+  // uno a varios: tronco, barra horizontal y una flecha a cada hijo
+  const rama = (de, a, texto) => {
+    const o = caja(de), hijos = a.map(caja), yb = (o.bot + Math.min(...hijos.map((h) => h.top))) / 2 + 6
+    linea(`M${o.x},${o.bot} V${yb}`)
+    linea(`M${hijos[0].x},${yb} H${hijos[hijos.length - 1].x}`)
+    hijos.forEach((h) => linea(`M${h.x},${yb} V${h.top - 2}`, true))
+    etiqueta(o.x, (o.bot + yb) / 2 - 2, texto)
+  }
+  // varios a uno: cada hijo baja a una barra y de ahí una flecha al destino
+  const junta = (de, a, texto) => {
+    const os = de.map(caja), d = caja(a), yb = (Math.max(...os.map((h) => h.bot)) + d.top) / 2 - 6
+    os.forEach((h) => linea(`M${h.x},${h.bot} V${yb}`))
+    linea(`M${os[0].x},${yb} H${os[os.length - 1].x}`)
+    linea(`M${d.x},${yb} V${d.top - 2}`, true)
+    etiqueta(d.x, (yb + d.top) / 2 + 1, texto)
+  }
+  const recta = (de, a, texto) => { const o = caja(de), d = caja(a); linea(`M${o.x},${o.bot} V${d.top - 2}`, true); etiqueta(o.x, (o.bot + d.top) / 2, texto) }
+  rama('raiz', ['u-vis', 'u-cli', 'u-ven', 'u-adm'], 'es utilizada por cuatro tipos de usuario')
+  junta(['u-vis', 'u-cli', 'u-ven', 'u-adm'], 'frontend', 'interactúan por medio del')
+  recta('frontend', 'api', 'envía peticiones HTTP a la')
+  rama('api', ['s-usu', 's-pro', 's-pag'], 'distribuye las solicitudes a los servicios')
+}
+document.fonts.ready.then(() => { dibujar(); document.body.dataset.listo = '1' })
+</script>
+</body>
+</html>

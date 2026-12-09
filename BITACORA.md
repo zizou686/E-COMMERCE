@@ -13,8 +13,12 @@ contenido.
 | 4 | 2026-12-08 | `c8eb239` | Integración y seguridad | `web/`: interfaz React (Vite) para administrador, vendedor y comprador conectada a la API por proxy `/api`. `api/`: sesión por cookie HttpOnly + token CSRF (sin localStorage), CORS restringido, límite de intentos de inicio de sesión y pruebas de seguridad. `CUENTAS_DEMO.txt` con cuentas de prueba | Versión del 2026-11-30 (integración) | — |
 | 5 | 2026-12-08 | `305485c` | Accesibilidad | `web/`: errores por campo con `aria-invalid`/`aria-describedby`, título de página y foco al cambiar de pantalla (`useCambioDePantalla`), mensajes con `role=alert`/`status`, etiquetas accesibles en botones e imágenes decorativas ocultas, fuente servida localmente (@fontsource) en lugar de Google Fonts y CSP más estricta | Versión del 2026-11-30 (tras la evaluación de accesibilidad) | — |
 | 6 | 2026-12-08 | `f778aaf` | Adaptación por edad | `web/`: la interfaz aplica automáticamente el perfil por edad que calcula la API (infantil, juvenil, estándar, accesible) a letra, botones y contraste (`src/utils/adaptacion.js`); lo que el comprador elige a mano tiene prioridad. Vista previa al escribir la edad en Accesibilidad, el registro lleva a esa pantalla de bienvenida y el administrador ve el perfil de cada cliente | Versión del 2026-12-02 | — |
-| 7 | 2026-12-08 | (este commit) | Entrega DIU | `docs/diu/`: reporte final (PDF, .docx y fuente HTML), figuras, evidencias (axe, Lighthouse, teclado, contraste, adaptación por edad) y reporte de evaluación de accesibilidad con capturas antes/después y prueba simulada. `design/capturas_interfaz/` | Versión entregada el 2026-12-03 | `diu-v1.0` |
+| 7 | 2026-12-08 | `222c32b` | Entrega DIU | `docs/diu/`: reporte final (PDF, .docx y fuente HTML), figuras, evidencias (axe, Lighthouse, teclado, contraste, adaptación por edad) y reporte de evaluación de accesibilidad con capturas antes/después y prueba simulada. `design/capturas_interfaz/` | Versión entregada el 2026-12-03 | `diu-v1.0` |
+| 8 | 2026-12-08 | (este commit) | Entrega Tecnologías | `docs/tecnologias/`: mapa conceptual del comercio electrónico, investigación XML/JSON (validación y namespaces) con ejemplos ejecutables, requerimientos funcionales, diagrama de casos de uso e identidad corporativa | Versión entregada el 2026-12-03 | `tecnologias-v1.0` |
 
-## Fases pendientes
+## Próximas entregas
 
-- [ ] `docs/tecnologias/` → etiqueta `tecnologias-v1.0`
+Nuevas experiencias educativas se agregan en `docs/<materia>/` con la etiqueta
+`<materia>-v1.0`; las correcciones a una entrega ya etiquetada suben la versión
+(`diu-v1.1`, `diu-v2.0`…).
+

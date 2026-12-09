@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "@vocab": "https://grupomenendez.example/cotizacion#",
+    "schema": "https://schema.org/",
+    "prov": "https://proveedores.example/catalogo/v2#",
+    "titulo": "schema:name",
+    "emitidaPor": { "@id": "schema:provider", "@type": "@id" },
+    "precio": { "@id": "prov:precio", "@type": "schema:Number" },
+    "material": {
+      "@id": "prov:material",
+      "@context": { "nombre": "prov:nombre", "clave": "prov:clave" }
+    }
+  },
+  "@id": "https://grupomenendez.example/cotizaciones/COT-2026-0042",
+  "@type": "Cotizacion",
+  "titulo": "Cotización de remodelación de oficinas",
+  "emitidaPor": "https://grupomenendez.example/",
+  "cliente": { "@type": "schema:Person", "nombre": "Laura Gómez" },
+  "material": { "clave": "CEM-50", "nombre": "Cemento gris 50 kg", "precio": 245.0 }
+}

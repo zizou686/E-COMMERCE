@@ -1,0 +1,16 @@
+<!-- DTD: estructura de una solicitud de cotización del portal de Grupo Menéndez -->
+<!ELEMENT solicitud (servicio, cliente, presupuesto?, descripcion, adjunto*)>
+<!ATTLIST solicitud
+    folio   ID                       #REQUIRED
+    estado  (nueva|en_revision|cotizada) "nueva">
+<!ELEMENT servicio    (#PCDATA)>
+<!ELEMENT cliente     (nombre, empresa?, correo, telefono)>
+<!ELEMENT nombre      (#PCDATA)>
+<!ELEMENT empresa     (#PCDATA)>
+<!ELEMENT correo      (#PCDATA)>
+<!ELEMENT telefono    (#PCDATA)>
+<!ELEMENT presupuesto (#PCDATA)>
+<!ATTLIST presupuesto moneda CDATA #FIXED "MXN">
+<!ELEMENT descripcion (#PCDATA)>
+<!ELEMENT adjunto     EMPTY>
+<!ATTLIST adjunto archivo CDATA #REQUIRED>

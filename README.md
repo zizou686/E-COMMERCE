@@ -7,7 +7,7 @@ Tecnologías, campus Ixtaczoquitlán, grupo 502).
 **Integrantes:** Samuel Maciel Villa, Julián Kristof Márquez Morales,
 Arturo Carrera Huerta, Ángel Jesús Moreno Corona.
 
-## Estado: fase 7 (entrega de DIU)
+## Estado: fase 8 (entregas de DIU y Tecnologías)
 
 Contenido actual del repositorio:
 
@@ -70,6 +70,7 @@ Cuentas de prueba: [`CUENTAS_DEMO.txt`](CUENTAS_DEMO.txt).
 - [x] Adaptación de la interfaz según la edad del usuario
 - [ ] Entregables por experiencia educativa (`docs/<materia>/`)
   - [x] Diseño de Interfaces de Usuario → [`docs/diu/`](docs/diu/), etiqueta `diu-v1.0`
+  - [x] Tecnologías para el Desarrollo de Software → [`docs/tecnologias/`](docs/tecnologias/), etiqueta `tecnologias-v1.0`
 
 El historial de commits se registra en [`BITACORA.md`](BITACORA.md).
 Cada entrega a una experiencia educativa se marcará con una etiqueta

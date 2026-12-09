@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE solicitud SYSTEM "cotizacion.dtd">
+<solicitud folio="COT-2026-0042" estado="nueva">
+  <servicio>Remodelación de oficinas</servicio>
+  <cliente>
+    <nombre>Laura Gómez</nombre>
+    <empresa>Constructora del Golfo</empresa>
+    <correo>laura@ejemplo.com</correo>
+    <telefono>2721234567</telefono>
+  </cliente>
+  <presupuesto>250000</presupuesto>
+  <descripcion>Remodelar 120 m2 de oficinas en dos niveles.</descripcion>
+</solicitud>

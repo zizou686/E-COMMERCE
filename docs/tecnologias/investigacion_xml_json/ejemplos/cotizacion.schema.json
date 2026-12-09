@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://grupomenendez.example/schemas/cotizacion.schema.json",
+  "title": "Solicitud de cotización",
+  "type": "object",
+  "required": ["folio", "servicio", "cliente", "descripcion"],
+  "additionalProperties": false,
+  "properties": {
+    "folio":    { "type": "string", "pattern": "^COT-\\d{4}-\\d{4}$" },
+    "estado":   { "enum": ["nueva", "en_revision", "cotizada"], "default": "nueva" },
+    "servicio": { "enum": ["Construcción", "Remodelación de oficinas", "Mantenimiento"] },
+    "cliente":  { "$ref": "#/$defs/cliente" },
+    "presupuesto": {
+      "type": "object",
+      "required": ["monto"],
+      "properties": {
+        "monto":  { "type": "number", "minimum": 5000, "maximum": 50000000, "multipleOf": 0.01 },
+        "moneda": { "const": "MXN" }
+      }
+    },
+    "fechaInicio": { "type": "string", "format": "date" },
+    "descripcion": { "type": "string", "minLength": 20, "maxLength": 2000 },
+    "adjuntos": {
+      "type": "array", "maxItems": 5, "uniqueItems": true,
+      "items": { "type": "string", "format": "uri", "pattern": "\\.(pdf|jpg|png)$" }
+    }
+  },
+  "$defs": {
+    "cliente": {
+      "type": "object",
+      "required": ["nombre", "correo", "telefono"],
+      "properties": {
+        "nombre":   { "type": "string", "minLength": 2, "maxLength": 80 },
+        "empresa":  { "type": "string", "maxLength": 80 },
+        "correo":   { "type": "string", "format": "email" },
+        "telefono": { "type": "string", "pattern": "^\\d{10}$" }
+      }
+    }
+  }
+}

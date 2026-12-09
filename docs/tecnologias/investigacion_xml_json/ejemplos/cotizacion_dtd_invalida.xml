@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE solicitud SYSTEM "cotizacion.dtd">
+<solicitud estado="urgente">
+  <servicio>Remodelación de oficinas</servicio>
+  <cliente>
+    <nombre>Laura Gómez</nombre>
+    <telefono>2721234567</telefono>
+  </cliente>
+  <presupuesto>muchísimo</presupuesto>
+  <descripcion>Remodelar 120 m2 de oficinas en dos niveles.</descripcion>
+</solicitud>

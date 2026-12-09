@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<solicitud xmlns="https://grupomenendez.example/cotizacion" folio="42" estado="urgente">
+  <servicio>Jardinería</servicio>
+  <cliente>
+    <nombre>Laura Gómez</nombre>
+    <correo>laura-arroba-ejemplo</correo>
+    <telefono>272-123</telefono>
+  </cliente>
+  <presupuesto moneda="USD">1500</presupuesto>
+  <fechaInicio>15/01/2027</fechaInicio>
+  <descripcion>Urgente.</descripcion>
+</solicitud>

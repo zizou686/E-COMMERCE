@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<solicitud xmlns="https://grupomenendez.example/cotizacion" folio="COT-2026-0042">
+  <servicio>Remodelación de oficinas</servicio>
+  <cliente>
+    <nombre>Laura Gómez</nombre>
+    <empresa>Constructora del Golfo</empresa>
+    <correo>laura@ejemplo.com</correo>
+    <telefono>2721234567</telefono>
+  </cliente>
+  <presupuesto moneda="MXN">250000.00</presupuesto>
+  <fechaInicio>2027-01-15</fechaInicio>
+  <descripcion>Remodelar 120 m2 de oficinas en dos niveles.</descripcion>
+</solicitud>

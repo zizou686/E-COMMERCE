@@ -1,0 +1,11 @@
+{
+  "folio": "42",
+  "estado": "urgente",
+  "servicio": "Remodelación de oficinas",
+  "cliente": { "nombre": "Laura Gómez", "correo": "laura-arroba-ejemplo", "telefono": 2721234567 },
+  "presupuesto": { "monto": "250 mil", "moneda": "USD" },
+  "fechaInicio": "15/01/2027",
+  "descripcion": "Urgente.",
+  "adjuntos": ["plano.docx"],
+  "descuento": 10
+}

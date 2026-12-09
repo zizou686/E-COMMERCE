@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mecanismos de control y validación estructural en XML y JSON</title>
+<style>
+@font-face { font-family: "Jakarta"; src: url(../mapa_conceptual/fuentes/plus-jakarta-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url(../mapa_conceptual/fuentes/plus-jakarta-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url(../mapa_conceptual/fuentes/plus-jakarta-sans-latin-700-normal.woff2); font-weight: 700; }
+:root { --tx: #1B2559; --mu: #5A6386; --pri: #2F5DB8; --rosa: #C8418F; --borde: #D5DCEE; --fondo: #F3F6FC; }
+@page { size: Letter; margin: 2.3cm 2.2cm 2.3cm 2.2cm; }
+body { font: 10.6pt/1.5 "Noto Serif", "DejaVu Serif", serif; color: var(--tx); margin: 0; text-align: justify; hyphens: auto; }
+h1, h2, h3, .portada, table, .nota, .indice, figcaption, .tcap { font-family: "Jakarta", "Noto Sans", sans-serif; text-align: left; hyphens: manual; }
+h1 { font-size: 18pt; color: var(--pri); margin: 0 0 12pt; break-before: page; line-height: 1.2; }
+h2 { font-size: 13pt; margin: 16pt 0 5pt; break-after: avoid; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; color: var(--rosa); }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; } li { margin-bottom: 3pt; }
+code { font: 8.8pt "DejaVu Sans Mono", monospace; background: var(--fondo); padding: 0 2pt; border-radius: 2pt; }
+pre { font: 7.9pt/1.38 "DejaVu Sans Mono", monospace; background: #F6F8FD; border: 1px solid var(--borde); border-left: 3pt solid var(--pri); border-radius: 4pt; padding: 7pt 9pt; white-space: pre-wrap; word-break: break-word; margin: 3pt 0 10pt; text-align: left; hyphens: manual; }
+pre.salida { background: #1E2440; color: #E6E9F5; border-left-color: var(--rosa); }
+.tcap, figcaption { font-size: 9pt; font-weight: 700; margin: 9pt 0 2pt; break-after: avoid; color: var(--tx); }
+.tcap span { font-weight: 400; color: var(--mu); }
+table { width: 100%; border-collapse: collapse; font-size: 8.7pt; line-height: 1.35; margin: 3pt 0 11pt; }
+th, td { border: 1px solid var(--borde); padding: 4pt 6pt; vertical-align: top; }
+th { background: #E8EEFA; }
+tr { break-inside: avoid; } thead { display: table-header-group; }
+.nota { font-size: 9.4pt; background: var(--fondo); border: 1px solid var(--borde); border-radius: 4pt; padding: 6pt 9pt; margin: 6pt 0 11pt; break-inside: avoid; }
+.nota b:first-child { color: var(--pri); }
+.ok { color: #0E7A55; font-weight: 700; } .mal { color: #B4233F; font-weight: 700; }
+.portada { height: 22.6cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+.portada .uni { font-size: 17pt; font-weight: 700; margin: 0; }
+.portada .campus, .portada .fac { font-size: 12pt; margin: 3pt 0 0; }
+.portada .ee { font-size: 11pt; color: var(--mu); margin-top: 16pt; }
+.portada .titulo { font-size: 23pt; font-weight: 700; color: var(--pri); line-height: 1.2; margin: 0 0 8pt; }
+.portada .sub { font-size: 12.5pt; color: var(--mu); }
+.portada .datos { font-size: 11pt; line-height: 1.55; }
+.portada .datos b { display: block; font-size: 8.5pt; letter-spacing: .6pt; text-transform: uppercase; color: var(--mu); margin-top: 9pt; }
+.refs p { padding-left: 22pt; text-indent: -22pt; text-align: left; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.dos pre { margin-top: 0; }
+.indice ol { list-style: none; padding: 0; font-size: 10.5pt; } .indice li { margin: 4pt 0; } .indice .ent { display: flex; gap: 6pt; } .indice .ent::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #9AA3C2; margin-bottom: 4pt; } .indice .pag { order: 2; } .mk { font-size: 1px; color: transparent; } .indice ol ol { padding-left: 16pt; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div>
+    <p class="uni">Universidad Veracruzana</p>
+    <p class="campus">Campus Ixtaczoquitlán</p>
+    <p class="fac">Facultad de Negocios y Tecnologías</p>
+    <p class="ee">Experiencia educativa: Tecnologías para el Desarrollo de Software</p>
+  </div>
+  <div>
+    <p class="titulo">Mecanismos de control y validación estructural en XML y JSON</p>
+    <p class="sub">Investigación: esquemas (DTD, XSD y JSON Schema), espacios de nombres y JSON-LD</p>
+  </div>
+  <div class="datos">
+    <b>Presenta</b>Samuel Maciel Villa
+    <b>Docente</b>María Dolores González Martínez
+    <b>Fecha</b>3 de diciembre de 2026
+  </div>
+</section>
+
+<h1 style="break-before: page">Contenido</h1>
+<div class="indice"><ol>
+  <li>Introducción</li>
+  <li>1. Esquemas y validación estructural
+    <ol><li>1.1 XML con DTD</li><li>1.2 XML con XSD (XML Schema Definition)</li><li>1.3 DTD frente a XSD</li><li>1.4 JSON con JSON Schema</li><li>1.5 Validación en tiempo de ejecución</li><li>1.6 XSD frente a JSON Schema</li></ol></li>
+  <li>2. Espacios de nombres y contexto
+    <ol><li>2.1 Espacios de nombres en XML (xmlns)</li><li>2.2 El mismo problema en JSON: prefijos en las claves</li><li>2.3 JSON-LD: contexto con significado</li><li>2.4 Comparación</li></ol></li>
+  <li>3. Conclusiones y aplicación al portal de Grupo Menéndez</li>
+  <li>Referencias</li>
+  <li>Anexo: archivos de los ejemplos</li>
+</ol></div>
+
+<h1>Introducción</h1>
+<p>XML y JSON son los dos formatos más usados para intercambiar datos entre sistemas. Ambos son flexibles: un documento solo tiene que estar <i>bien formado</i> (etiquetas cerradas en XML, llaves y comillas correctas en JSON) para que un programa lo pueda leer. Pero «bien formado» no significa «correcto»: un presupuesto escrito como <code>"muchísimo"</code> o un correo sin arroba pasan esa primera revisión sin problema. Para controlar el contenido, cada formato ofrece <b>esquemas</b>: documentos que describen qué elementos o propiedades deben existir, de qué tipo es cada dato, qué valores se permiten y cómo se anidan.</p>
+<p>El segundo problema aparece al combinar vocabularios de distintos orígenes. Si una cotización usa un elemento <code>nombre</code> para el cliente y el catálogo de un proveedor usa <code>nombre</code> para un material, el programa necesita saber a cuál se refiere cada uno. XML lo resuelve con <b>espacios de nombres</b> (<code>xmlns</code>); JSON no tiene un mecanismo propio, y se apoya en convenciones o en <b>JSON-LD</b>.</p>
+<p>Para que la comparación sea concreta, todos los ejemplos describen el mismo dato: la <b>solicitud de cotización</b> del portal web de Grupo Menéndez (folio, servicio, cliente, presupuesto, fecha de inicio, descripción y archivos adjuntos), el formulario que se definió en los casos de uso del proyecto. Cada ejemplo se validó de verdad con <code>xmllint</code> (libxml2 2.15.4) y con la biblioteca <code>jsonschema</code> 4.26.0 de Python; las salidas que se muestran son las que produjeron esas herramientas.</p>
+
+<!-- ================================================================== 1 -->
+<h1>1. Esquemas y validación estructural</h1>
+<p>Un validador recibe dos cosas: el documento y su esquema. Primero comprueba que el documento esté bien formado y después que cumpla cada regla del esquema. Si alguna falla, informa en qué lugar y por qué. Así, la aplicación puede rechazar los datos antes de guardarlos o procesarlos, en vez de descubrir el error más adelante.</p>
+
+<h2>1.1 XML con DTD</h2>
+<p>La <b>DTD</b> (<i>Document Type Definition</i>) es el mecanismo de validación original de XML: forma parte de la propia especificación XML 1.0 (W3C, 2008) y viene de SGML. Define la gramática del documento con dos declaraciones principales:</p>
+<ul>
+<li><code>&lt;!ELEMENT&gt;</code> indica qué contiene cada elemento: otros elementos en un orden (<code>,</code>), alternativas (<code>|</code>), texto (<code>#PCDATA</code>) o nada (<code>EMPTY</code>). La <b>obligatoriedad</b> se marca con indicadores de cardinalidad: sin indicador, exactamente una vez; <code>?</code> cero o una; <code>*</code> cero o más; <code>+</code> una o más.</li>
+<li><code>&lt;!ATTLIST&gt;</code> declara los atributos de un elemento, su tipo (<code>CDATA</code>, <code>ID</code>, <code>IDREF</code>, o una lista de valores permitidos) y si es obligatorio (<code>#REQUIRED</code>), opcional (<code>#IMPLIED</code>), fijo (<code>#FIXED</code>) o con un valor por omisión.</li>
+</ul>
+<p class="tcap">Código 1. <span>DTD de la solicitud de cotización (<code>cotizacion.dtd</code>)</span></p>
+<pre>{{incluir:cotizacion.dtd}}</pre>
+<p>El documento se liga a la DTD con <code>&lt;!DOCTYPE solicitud SYSTEM "cotizacion.dtd"&gt;</code>. Para probarla se creó una solicitud con tres errores de estructura y uno de contenido: falta el atributo obligatorio <code>folio</code>, el estado <code>urgente</code> no está en la lista, el cliente no trae <code>correo</code> y el presupuesto dice <code>muchísimo</code>.</p>
+<p class="tcap">Salida 1. <span><code>xmllint --noout --valid</code> sobre las dos solicitudes</span></p>
+<pre class="salida">{{salida:dtd}}</pre>
+<div class="nota"><b>Lo que la DTD no puede revisar.</b> Los tres errores de estructura se detectaron, pero <code>&lt;presupuesto&gt;muchísimo&lt;/presupuesto&gt;</code> pasó sin aviso: para una DTD todo contenido es texto (<code>#PCDATA</code>). La DTD no tiene tipos de datos (número, fecha, booleano), ni rangos, ni patrones, ni longitud mínima; tampoco entiende los espacios de nombres, y su sintaxis no es XML, así que no se puede procesar con las herramientas de XML. Por eso se creó XML Schema.</div>
+
+<h2>1.2 XML con XSD (XML Schema Definition)</h2>
+<p><b>XML Schema</b> (W3C, 2004; versión 1.1 en 2012) es un esquema escrito en XML que separa dos ideas: la <b>estructura</b> (qué elementos hay y cómo se anidan) y los <b>tipos de datos</b> de cada valor. Sus mecanismos principales son:</p>
+<ul>
+<li><b>Tipos integrados.</b> Más de 40 tipos predefinidos: <code>xs:string</code>, <code>xs:decimal</code>, <code>xs:integer</code>, <code>xs:boolean</code>, <code>xs:date</code>, <code>xs:dateTime</code>, <code>xs:anyURI</code>, entre otros. Un valor que no corresponde a su tipo es inválido; por ejemplo, <code>15/01/2027</code> no es un <code>xs:date</code>, que exige el formato ISO 8601 <code>2027-01-15</code>.</li>
+<li><b>Restricciones por facetas.</b> Un tipo simple nuevo se crea restringiendo otro con <code>&lt;xs:restriction&gt;</code> y facetas: <code>minInclusive</code>/<code>maxInclusive</code> (y sus versiones exclusivas) para <b>rangos</b>; <code>minLength</code>, <code>maxLength</code> y <code>length</code> para longitudes; <code>pattern</code> para expresiones regulares; <code>enumeration</code> para listas cerradas; <code>totalDigits</code> y <code>fractionDigits</code> para la precisión de los números.</li>
+<li><b>Obligatoriedad.</b> En los elementos, <code>minOccurs</code> y <code>maxOccurs</code> (por omisión, ambos valen 1, es decir, el elemento es obligatorio); en los atributos, <code>use="required"</code>, <code>default</code> o <code>fixed</code>.</li>
+<li><b>Tipos complejos.</b> <code>xs:sequence</code> (orden fijo), <code>xs:choice</code> (uno de varios) y <code>xs:all</code> (cualquier orden). Se pueden derivar por extensión o restricción, como una herencia.</li>
+<li><b>Integridad.</b> <code>xs:unique</code>, <code>xs:key</code> y <code>xs:keyref</code> definen claves únicas y referencias entre partes del documento. XSD 1.1 añade <code>xs:assert</code> para reglas entre campos (por ejemplo, «la fecha de fin debe ser posterior a la de inicio»).</li>
+</ul>
+<p class="tcap">Código 2. <span>XSD de la solicitud de cotización (<code>cotizacion.xsd</code>)</span></p>
+<pre>{{incluir:cotizacion.xsd}}</pre>
+<p class="tcap">Código 3. <span>Solicitud que no cumple el XSD (<code>cotizacion_xsd_invalida.xml</code>)</span></p>
+<pre>{{incluir:cotizacion_xsd_invalida.xml}}</pre>
+<p class="tcap">Salida 2. <span><code>xmllint --noout --schema cotizacion.xsd</code> sobre la solicitud válida y la inválida</span></p>
+<pre class="salida">{{salida:xsd}}</pre>
+<p>El validador encontró los nueve errores y cada mensaje indica la faceta que se incumplió: <code>pattern</code> en el folio, el correo y el teléfono; <code>enumeration</code> en el estado y el servicio; <code>minInclusive</code> en el presupuesto de 1 500 (el rango es de 5 000 a 50 000 000); <code>fixed</code> en la moneda; el tipo <code>xs:date</code> en la fecha, y <code>minLength</code> en la descripción. Los mensajes muestran los elementos con su espacio de nombres completo (<code>{https://grupomenendez.example/cotizacion}correo</code>), porque el esquema declara un <code>targetNamespace</code> (apartado 2.1).</p>
+
+<h2>1.3 DTD frente a XSD</h2>
+<p class="tcap">Tabla 1. <span>Capacidades de validación de DTD y XSD</span></p>
+<table>
+<thead><tr><th style="width:24%">Aspecto</th><th style="width:38%">DTD</th><th>XSD</th></tr></thead>
+<tbody>
+<tr><td>Sintaxis</td><td>Propia (no es XML)</td><td>XML: se puede validar y transformar con herramientas XML</td></tr>
+<tr><td>Tipos de datos</td><td>No: todo es texto (<code>#PCDATA</code>, <code>CDATA</code>)</td><td>Más de 40 tipos integrados y tipos definidos por el usuario</td></tr>
+<tr><td>Rangos y longitudes</td><td>No</td><td><code>minInclusive</code>, <code>maxExclusive</code>, <code>minLength</code>, <code>totalDigits</code>…</td></tr>
+<tr><td>Expresiones regulares</td><td>No</td><td>Faceta <code>pattern</code></td></tr>
+<tr><td>Obligatoriedad y repetición</td><td><code>?</code>, <code>*</code>, <code>+</code>; <code>#REQUIRED</code>/<code>#IMPLIED</code></td><td><code>minOccurs</code>/<code>maxOccurs</code> con cualquier número; <code>use</code>, <code>default</code>, <code>fixed</code></td></tr>
+<tr><td>Valores permitidos</td><td>Solo en atributos</td><td>En elementos y atributos (<code>enumeration</code>)</td></tr>
+<tr><td>Espacios de nombres</td><td>No los reconoce</td><td>Sí (<code>targetNamespace</code>, <code>xs:import</code>)</td></tr>
+<tr><td>Claves y referencias</td><td><code>ID</code>/<code>IDREF</code> globales</td><td><code>xs:key</code>/<code>xs:keyref</code> con alcance y XPath</td></tr>
+<tr><td>Uso actual</td><td>Documentos heredados, entidades</td><td>Estándar en la industria: SOAP, CFDI del SAT, UBL, OOXML</td></tr>
+</tbody></table>
+
+<h2>1.4 JSON con JSON Schema</h2>
+<p>JSON (Bray, 2017) no incluye ningún mecanismo de validación. <b>JSON Schema</b> lo agrega: es un vocabulario, escrito en JSON, para describir qué forma debe tener un documento. La versión vigente es la <b>2020-12</b> (Wright et al., 2022), que se declara con la palabra clave <code>$schema</code>. Un esquema es un conjunto de <b>palabras clave</b>, y cada una es una regla independiente que se evalúa contra el valor en esa posición:</p>
+<ul>
+<li><b>Tipos de datos.</b> <code>type</code> acepta <code>string</code>, <code>number</code>, <code>integer</code>, <code>boolean</code>, <code>object</code>, <code>array</code> y <code>null</code>. A diferencia de XML, en JSON el tipo ya viene en el dato: <code>2721234567</code> (número) y <code>"2721234567"</code> (texto) son distintos, y el esquema puede exigir uno u otro.</li>
+<li><b>Valores y rangos.</b> <code>enum</code> (lista cerrada), <code>const</code> (un único valor), <code>minimum</code>/<code>maximum</code> y sus versiones exclusivas, <code>multipleOf</code> (por ejemplo, 0.01 para centavos), <code>minLength</code>/<code>maxLength</code>.</li>
+<li><b>Expresiones regulares.</b> <code>pattern</code> aplica una expresión regular con la sintaxis de ECMA-262 (la de JavaScript). A diferencia de XSD, no se ancla sola: hay que escribir <code>^</code> y <code>$</code> para que valide la cadena completa. <code>patternProperties</code> aplica reglas a las claves que cumplan un patrón.</li>
+<li><b>Formatos.</b> <code>format</code> nombra formatos conocidos (<code>date</code>, <code>email</code>, <code>uri</code>, <code>uuid</code>, <code>ipv4</code>…). En la versión 2020-12, <code>format</code> es por omisión solo una <b>anotación</b>: el validador lo comprueba únicamente si se activa, y solo para los formatos que tenga implementados.</li>
+<li><b>Obligatoriedad y propiedades.</b> <code>required</code> lista las propiedades que deben existir; <code>properties</code> describe cada una; <code>additionalProperties: false</code> rechaza las que no estén declaradas; <code>dependentRequired</code> exige una propiedad si otra está presente.</li>
+<li><b>Estructuras anidadas.</b> Un esquema puede contener otros esquemas a cualquier profundidad: <code>properties</code> dentro de <code>properties</code>, <code>items</code> y <code>prefixItems</code> para los arreglos (con <code>minItems</code>, <code>maxItems</code> y <code>uniqueItems</code>), y <code>$defs</code> con <code>$ref</code> para definir una parte una vez y reutilizarla, incluso de forma recursiva (por ejemplo, un árbol de categorías).</li>
+<li><b>Combinación y condiciones.</b> <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code> y <code>not</code> combinan esquemas; <code>if</code>/<code>then</code>/<code>else</code> aplica reglas condicionales (por ejemplo, «si el servicio es Construcción, el presupuesto es obligatorio»).</li>
+</ul>
+<p class="tcap">Código 4. <span>JSON Schema de la solicitud de cotización (<code>cotizacion.schema.json</code>)</span></p>
+<pre>{{incluir:cotizacion.schema.json}}</pre>
+<div class="dos">
+<div><p class="tcap">Código 5. <span>Solicitud válida</span></p><pre>{{incluir:cotizacion_valida.json}}</pre></div>
+<div><p class="tcap">Código 6. <span>Solicitud inválida</span></p><pre>{{incluir:cotizacion_invalida.json}}</pre></div>
+</div>
+<p class="tcap">Salida 3. <span>Validación con <code>jsonschema</code> 4.26.0 (Draft 2020-12, con revisión de formatos activada)</span></p>
+<pre class="salida">{{salida:json}}</pre>
+<p>Cada error trae la <b>ruta</b> exacta dentro del documento anidado (<code>/cliente/correo</code>, <code>/presupuesto/monto</code>, <code>/adjuntos/0</code>) y la palabra clave que falló. Esa ruta es la que una API usa para indicar, campo por campo, qué debe corregir el usuario en el formulario. Destacan dos diferencias con XML: el teléfono <code>2721234567</code> sin comillas falla por <b>tipo</b> (es un número, no un texto), y la propiedad <code>descuento</code>, que nadie declaró, se rechaza por <code>additionalProperties: false</code>.</p>
+<div class="nota"><b>Un detalle que mostró la prueba.</b> El adjunto <code>plano.docx</code> no es una URI, pero <code>format: "uri"</code> no lo detectó: la biblioteca solo revisa ese formato si está instalado un paquete adicional (<code>rfc3987</code>). Lo rechazó la regla <code>pattern</code>, que exige terminar en .pdf, .jpg o .png. Por eso conviene no depender solo de <code>format</code> en reglas importantes y acompañarlo de <code>pattern</code>, o confirmar qué formatos revisa el validador que se use.</div>
+
+<h2>1.5 Validación en tiempo de ejecución</h2>
+<p>En XML, la validación suele hacerse al recibir o generar un documento completo, con un analizador como libxml2 o Xerces. En JSON, la validación se integra en el código de la aplicación y se ejecuta en cada petición:</p>
+<ol>
+<li><b>Carga y compilación del esquema.</b> Al arrancar, la aplicación lee el esquema y lo revisa (en el ejemplo, <code>check_schema</code>). Bibliotecas como <b>Ajv</b> (JavaScript) lo convierten en una función de validación optimizada, para no interpretarlo en cada petición.</li>
+<li><b>Validación de cada mensaje.</b> Cuando llega el cuerpo de una petición, se valida antes de usarlo. Si hay errores, la API responde con un error de cliente (por ejemplo, HTTP 400 o 422) y la lista de rutas y mensajes; si no hay errores, los datos pasan a la lógica de negocio.</li>
+<li><b>Esquemas compartidos.</b> El mismo esquema puede servir al frontend (para validar el formulario antes de enviarlo), a la API (para validar lo que recibe) y a la documentación. OpenAPI 3.1 usa JSON Schema 2020-12 para describir los cuerpos de las peticiones, y frameworks como FastAPI generan ese esquema a partir de los modelos de datos del código.</li>
+</ol>
+
+<h2>1.6 XSD frente a JSON Schema</h2>
+<p class="tcap">Tabla 2. <span>Cómo resuelve cada estándar las mismas reglas de la solicitud</span></p>
+<table>
+<thead><tr><th style="width:22%">Regla</th><th style="width:39%">XSD</th><th>JSON Schema</th></tr></thead>
+<tbody>
+<tr><td>Campo obligatorio</td><td><code>minOccurs="1"</code> (por omisión) o <code>use="required"</code></td><td><code>"required": ["folio", …]</code> en el objeto padre</td></tr>
+<tr><td>Campo opcional</td><td><code>minOccurs="0"</code></td><td>Se declara en <code>properties</code> y no se incluye en <code>required</code></td></tr>
+<tr><td>Rango numérico</td><td><code>minInclusive</code> / <code>maxInclusive</code></td><td><code>minimum</code> / <code>maximum</code></td></tr>
+<tr><td>Precisión decimal</td><td><code>fractionDigits</code></td><td><code>multipleOf: 0.01</code></td></tr>
+<tr><td>Patrón</td><td><code>pattern</code>, anclado a todo el valor</td><td><code>pattern</code> ECMA-262; hay que anclarlo con <code>^…$</code></td></tr>
+<tr><td>Lista cerrada / valor fijo</td><td><code>enumeration</code> / <code>fixed</code></td><td><code>enum</code> / <code>const</code></td></tr>
+<tr><td>Fecha</td><td>Tipo <code>xs:date</code> (siempre se revisa)</td><td><code>format: "date"</code> (se revisa si se activa)</td></tr>
+<tr><td>Orden de los hijos</td><td>Se puede exigir (<code>xs:sequence</code>)</td><td>No existe: las propiedades de un objeto no tienen orden</td></tr>
+<tr><td>Campos no declarados</td><td>Se rechazan salvo que haya <code>xs:any</code></td><td>Se aceptan salvo <code>additionalProperties: false</code></td></tr>
+<tr><td>Reutilización</td><td>Tipos con nombre, <code>xs:import</code>/<code>xs:include</code></td><td><code>$defs</code> y <code>$ref</code> (también a otros archivos por URI)</td></tr>
+<tr><td>Reglas entre campos</td><td><code>xs:assert</code> (solo XSD 1.1)</td><td><code>if</code>/<code>then</code>/<code>else</code>, <code>dependentRequired</code></td></tr>
+</tbody></table>
+
+<!-- ================================================================== 2 -->
+<h1>2. Espacios de nombres y contexto</h1>
+<p>Cuando un documento combina datos de varias fuentes, los nombres pueden coincidir sin significar lo mismo. En una cotización, <code>nombre</code> puede ser el nombre del cliente o el de un material del catálogo de un proveedor, y <code>precio</code> puede ser el precio del proveedor o el que se cobra al cliente. Si el programa no distingue esos casos, puede mezclar datos o tomar el campo equivocado. A esto se le llama <b>colisión de nombres</b> o ambigüedad semántica.</p>
+
+<h2>2.1 Espacios de nombres en XML (xmlns)</h2>
+<p>La recomendación <i>Namespaces in XML</i> (W3C, 2009) asocia cada elemento y atributo con un <b>espacio de nombres</b> identificado por un URI. Funciona así:</p>
+<ul>
+<li><b>Declaración.</b> <code>xmlns:prov="https://proveedores.example/catalogo/v2"</code> asocia el prefijo <code>prov</code> con ese URI. Desde ahí, <code>prov:nombre</code> significa «el elemento <code>nombre</code> del vocabulario de proveedores». El URI solo es un identificador único: el analizador no lo descarga ni necesita que exista una página en esa dirección.</li>
+<li><b>Espacio de nombres por omisión.</b> <code>xmlns="…"</code> sin prefijo se aplica a todos los elementos sin prefijo dentro de ese elemento.</li>
+<li><b>Alcance.</b> Una declaración vale para el elemento donde aparece y para todos sus descendientes, salvo que uno de ellos la redefina.</li>
+<li><b>Nombre expandido.</b> Internamente, cada nombre se convierte en el par {URI, nombre local}. Lo que importa es el URI, no el prefijo: <code>prov:nombre</code> y <code>p:nombre</code> son el mismo elemento si los dos prefijos apuntan al mismo URI.</li>
+<li><b>Atributos.</b> Un atributo sin prefijo <i>no</i> hereda el espacio de nombres por omisión: pertenece al elemento que lo lleva. Para que un atributo sea de otro vocabulario hay que darle prefijo (en el ejemplo, <code>prov:clave</code>).</li>
+<li><b>Relación con el esquema.</b> Un XSD declara su vocabulario con <code>targetNamespace</code> y puede importar los esquemas de otros espacios de nombres con <code>xs:import</code>, así que cada parte del documento se valida con el esquema de su propio estándar.</li>
+</ul>
+<p class="tcap">Código 7. <span>Cotización que combina tres vocabularios (<code>namespaces.xml</code>)</span></p>
+<pre>{{incluir:namespaces.xml}}</pre>
+<p class="tcap">Salida 4. <span>Nombres expandidos que obtiene el analizador de XML de Python (<code>xml.etree</code>)</span></p>
+<pre class="salida">{http://purl.org/dc/elements/1.1/}title                        -> Cotización de remodelación de oficinas
+{https://grupomenendez.example/cotizacion}nombre               -> Laura Gómez
+{https://proveedores.example/catalogo/v2}nombre                -> Cemento gris 50 kg
+atributo {https://proveedores.example/catalogo/v2}clave = CEM-50</pre>
+<p>Los dos elementos <code>nombre</code> tienen el mismo nombre local, pero el analizador los distingue por su URI, sin que se haya renombrado nada. <code>dc:title</code> viene de <b>Dublin Core</b>, un vocabulario estándar de metadatos, y se reutiliza tal cual.</p>
+<p><b>Ejemplos en la industria.</b> En México, el <b>CFDI 4.0</b> del SAT usa <code>xmlns:cfdi="http://www.sat.gob.mx/cfd/4"</code> para el comprobante y agrega complementos con su propio espacio de nombres, como el Timbre Fiscal Digital (<code>xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"</code>). Cada parte se valida con su XSD y ninguna choca con las demás aunque compartan nombres de atributos. Otros casos son los mensajes <b>SOAP</b>, donde el sobre (<code>soap:Envelope</code>) y el contenido pertenecen a espacios de nombres distintos, y los documentos <b>XHTML</b> que incluyen SVG o MathML.</p>
+
+<h2>2.2 El mismo problema en JSON: prefijos en las claves</h2>
+<p>JSON no tiene espacios de nombres: una clave es solo una cadena de texto (Bray, 2017). La forma más sencilla de evitar colisiones es una <b>convención</b>: agregar un prefijo a las claves o agruparlas en un objeto por origen.</p>
+<p class="tcap">Código 8. <span>Prefijos en las claves (<code>colision_json_prefijos.json</code>)</span></p>
+<pre>{{incluir:colision_json_prefijos.json}}</pre>
+<p>Las claves ya no chocan, pero el prefijo <code>gm:</code> o <code>prov:</code> solo forma parte del texto de la clave: no está ligado a ningún identificador global y nada impide que otro sistema use el mismo prefijo con otro significado. Cada programa debe conocer de antemano la convención. Otros ejemplos de esta estrategia son las claves <code>x-</code> de las extensiones de OpenAPI y los objetos anidados por proveedor (<code>{"proveedor": {"nombre": …}}</code>). Los esquemas ayudan en parte: con <code>$id</code> y <code>$schema</code>, un documento indica qué esquema y qué versión describen su estructura, pero eso no le da significado global a cada clave.</p>
+
+<h2>2.3 JSON-LD: contexto con significado</h2>
+<p><b>JSON-LD</b> (W3C, 2020) es una recomendación del W3C que agrega a JSON lo que <code>xmlns</code> agrega a XML: asocia cada clave con un <b>IRI</b> (un URI que admite caracteres internacionales) que la identifica de forma global. El documento sigue siendo JSON normal; la diferencia está en la clave especial <code>@context</code>:</p>
+<ul>
+<li><b>Términos.</b> En el contexto, <code>"titulo": "schema:name"</code> indica que la clave <code>titulo</code> significa <code>https://schema.org/name</code>.</li>
+<li><b>Prefijos reales (IRI compactos).</b> <code>"schema": "https://schema.org/"</code> permite escribir <code>schema:Person</code>. A diferencia de la convención del apartado 2.2, el prefijo sí está ligado a un IRI.</li>
+<li><b>Vocabulario por omisión.</b> <code>@vocab</code> da un IRI base a todas las claves que no estén definidas, igual que <code>xmlns</code> sin prefijo en XML.</li>
+<li><b>Contextos con alcance.</b> Un término puede tener su propio <code>@context</code>: dentro de <code>material</code>, <code>nombre</code> significa «nombre del proveedor», y fuera significa «nombre del cliente». Las claves siguen siendo cortas y no necesitan prefijos.</li>
+<li><b>Identidad y tipo.</b> <code>@id</code> da un identificador global al objeto y <code>@type</code> su clase. Los valores también pueden llevar tipo (por ejemplo, un número o una fecha).</li>
+</ul>
+<p class="tcap">Código 9. <span>La cotización en JSON-LD (<code>cotizacion.jsonld</code>)</span></p>
+<pre>{{incluir:cotizacion.jsonld}}</pre>
+<p>Un procesador de JSON-LD <b>expande</b> el documento: sustituye cada clave por su IRI completo. Así, dos sistemas que usen claves distintas pero los mismos IRI entienden que hablan de lo mismo.</p>
+<p class="tcap">Salida 5. <span>Documento expandido con PyLD 3.3.0 (algoritmo de expansión de JSON-LD 1.1)</span></p>
+<pre class="salida">{{salida:jsonld}}</pre>
+<p>Las dos claves <code>nombre</code> quedaron como <code>…/cotizacion#nombre</code> y <code>…/catalogo/v2#nombre</code>: el mismo resultado que dio XML con <code>xmlns</code>. Además, <code>titulo</code> se convirtió en <code>https://schema.org/name</code>, un término que entienden otros sistemas, como los buscadores que leen JSON-LD con el vocabulario de schema.org en las páginas web.</p>
+
+<h2>2.4 Comparación</h2>
+<p class="tcap">Tabla 3. <span>Cómo evita cada enfoque la ambigüedad de nombres</span></p>
+<table>
+<thead><tr><th style="width:20%">Aspecto</th><th style="width:27%">XML (xmlns)</th><th style="width:26%">JSON con prefijos</th><th>JSON-LD</th></tr></thead>
+<tbody>
+<tr><td>Forma parte del estándar</td><td>Sí (Namespaces in XML)</td><td>No, es una convención</td><td>Sí, recomendación W3C sobre JSON</td></tr>
+<tr><td>Identificador global</td><td>URI del espacio de nombres</td><td>Ninguno: el prefijo es solo texto</td><td>IRI de cada término</td></tr>
+<tr><td>Cómo se declara</td><td><code>xmlns:prefijo="URI"</code></td><td>Se documenta aparte</td><td><code>@context</code>, <code>@vocab</code>, IRI compactos</td></tr>
+<tr><td>Alcance</td><td>El elemento y sus descendientes</td><td>Todo el documento</td><td>El documento o un término (contextos con alcance)</td></tr>
+<tr><td>Validación estructural</td><td>XSD por espacio de nombres (<code>targetNamespace</code>, <code>xs:import</code>)</td><td>JSON Schema, que trata el prefijo como texto</td><td>JSON Schema para la forma; SHACL para validar el significado</td></tr>
+<tr><td>Uso típico</td><td>CFDI, SOAP, XHTML + SVG, UBL</td><td>APIs internas, extensiones <code>x-</code> de OpenAPI</td><td>Datos enlazados, schema.org, credenciales verificables</td></tr>
+</tbody></table>
+
+<!-- ================================================================== 3 -->
+<h1>3. Conclusiones y aplicación al portal de Grupo Menéndez</h1>
+<p><b>Validación.</b> La DTD controla la estructura (qué elementos hay, en qué orden y cuántas veces), pero no el contenido: en la prueba, <code>muchísimo</code> pasó como presupuesto. XSD y JSON Schema sí controlan el contenido, con tipos, rangos, patrones y listas cerradas, y los dos detectaron todos los errores del ejemplo. La diferencia principal está en los valores por omisión: XSD es <b>cerrado</b> (rechaza lo que no se declaró, exige el orden y siempre revisa los tipos), mientras que JSON Schema es <b>abierto</b> (acepta propiedades extra y trata <code>format</code> como anotación) hasta que se le pide lo contrario con <code>additionalProperties: false</code> y con la revisión de formatos activada.</p>
+<p><b>Espacios de nombres.</b> XML resuelve las colisiones desde el propio estándar: cada nombre se convierte en {URI, nombre local}, y cada vocabulario se valida con su propio esquema. JSON necesita una capa adicional. Los prefijos en las claves evitan el choque dentro de un sistema, pero no comunican el significado a otros; JSON-LD sí lo hace, porque liga cada clave a un IRI global.</p>
+<p><b>Aplicación al proyecto.</b> Para el formulario «Solicitar cotización» del portal de Grupo Menéndez, lo más adecuado es <b>JSON con JSON Schema</b>: el frontend envía JSON a la API y el mismo esquema puede validar el formulario antes de enviarlo y la petición al recibirla. Las rutas de error (<code>/cliente/correo</code>) permiten marcar cada campo inválido sin borrar los demás datos, como pide el caso de uso, y el esquema debe ser estricto (<code>additionalProperties: false</code>, <code>pattern</code> además de <code>format</code>). XML con XSD seguiría siendo necesario si el sistema genera o recibe comprobantes fiscales (CFDI), porque el SAT define ese formato con sus propios espacios de nombres y esquemas. Agregar JSON-LD con schema.org a las páginas de servicios ayudaría a que los buscadores entiendan qué ofrece la empresa.</p>
+
+<h1>Referencias</h1>
+<div class="refs">
+<p>Bray, T. (Ed.). (2017). <i>The JavaScript Object Notation (JSON) data interchange format</i> (RFC 8259). Internet Engineering Task Force. https://www.rfc-editor.org/rfc/rfc8259</p>
+<p>Ecma International. (2024). <i>ECMAScript 2024 language specification</i> (ECMA-262, 15.ª ed.). https://ecma-international.org/publications-and-standards/standards/ecma-262/</p>
+<p>Servicio de Administración Tributaria. (2022). <i>Esquema del Comprobante Fiscal Digital por Internet, versión 4.0</i> [Esquema XSD]. http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd</p>
+<p>World Wide Web Consortium. (2004). <i>XML Schema part 1: Structures</i> (2.ª ed.). https://www.w3.org/TR/xmlschema-1/</p>
+<p>World Wide Web Consortium. (2004). <i>XML Schema part 2: Datatypes</i> (2.ª ed.). https://www.w3.org/TR/xmlschema-2/</p>
+<p>World Wide Web Consortium. (2008). <i>Extensible Markup Language (XML) 1.0</i> (5.ª ed.). https://www.w3.org/TR/xml/</p>
+<p>World Wide Web Consortium. (2009). <i>Namespaces in XML 1.0</i> (3.ª ed.). https://www.w3.org/TR/xml-names/</p>
+<p>World Wide Web Consortium. (2012). <i>W3C XML Schema Definition Language (XSD) 1.1 part 1: Structures</i>. https://www.w3.org/TR/xmlschema11-1/</p>
+<p>World Wide Web Consortium. (2020). <i>JSON-LD 1.1: A JSON-based serialization for linked data</i>. https://www.w3.org/TR/json-ld11/</p>
+<p>Wright, A., Andrews, H., Hutton, B. y Dennis, G. (2022). <i>JSON Schema: A media type for describing JSON documents</i> (draft 2020-12). https://json-schema.org/draft/2020-12/json-schema-core</p>
+<p>Wright, A., Andrews, H. y Hutton, B. (2022). <i>JSON Schema Validation: A vocabulary for structural validation of JSON</i> (draft 2020-12). https://json-schema.org/draft/2020-12/json-schema-validation</p>
+</div>
+
+<h1>Anexo: archivos de los ejemplos</h1>
+<p>Todos los ejemplos están en la carpeta <code>investigacion_xml_json/ejemplos/</code> y se pueden volver a ejecutar:</p>
+<table>
+<thead><tr><th style="width:36%">Archivo</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td><code>cotizacion.dtd</code>, <code>cotizacion_dtd_valida.xml</code>, <code>cotizacion_dtd_invalida.xml</code></td><td>DTD y solicitudes de prueba. Se validan con <code>xmllint --noout --valid archivo.xml</code></td></tr>
+<tr><td><code>cotizacion.xsd</code>, <code>cotizacion_xsd_valida.xml</code>, <code>cotizacion_xsd_invalida.xml</code></td><td>XSD y solicitudes de prueba. Se validan con <code>xmllint --noout --schema cotizacion.xsd archivo.xml</code></td></tr>
+<tr><td><code>cotizacion.schema.json</code>, <code>cotizacion_valida.json</code>, <code>cotizacion_invalida.json</code>, <code>validar_json.py</code></td><td>JSON Schema 2020-12 y solicitudes. Se validan con <code>python validar_json.py cotizacion_valida.json cotizacion_invalida.json</code> (requiere el paquete <code>jsonschema</code>)</td></tr>
+<tr><td><code>namespaces.xml</code></td><td>Cotización con tres espacios de nombres (apartado 2.1)</td></tr>
+<tr><td><code>colision_json_prefijos.json</code>, <code>cotizacion.jsonld</code>, <code>expandir_jsonld.py</code></td><td>Prefijos en claves y JSON-LD. La expansión se ejecuta con <code>python expandir_jsonld.py</code> (requiere <code>PyLD</code>)</td></tr>
+<tr><td><code>salida_xml.txt</code>, <code>salida_json.txt</code>, <code>salida_jsonld.txt</code></td><td>Salidas de las herramientas que aparecen en este documento</td></tr>
+</tbody></table>
+</body>
+</html>

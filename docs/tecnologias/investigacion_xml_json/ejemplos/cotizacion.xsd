@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XSD: mismas reglas que el DTD, pero con tipos de datos, rangos y patrones -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="https://grupomenendez.example/cotizacion"
+           targetNamespace="https://grupomenendez.example/cotizacion"
+           elementFormDefault="qualified">
+
+  <xs:element name="solicitud" type="TipoSolicitud"/>
+
+  <xs:complexType name="TipoSolicitud">
+    <xs:sequence>
+      <xs:element name="servicio"    type="TipoServicio"/>
+      <xs:element name="cliente"     type="TipoCliente"/>
+      <xs:element name="presupuesto" type="TipoPresupuesto" minOccurs="0"/>
+      <xs:element name="fechaInicio" type="xs:date"         minOccurs="0"/>
+      <xs:element name="descripcion" type="TipoDescripcion"/>
+      <xs:element name="adjunto"     type="xs:anyURI"       minOccurs="0" maxOccurs="5"/>
+    </xs:sequence>
+    <xs:attribute name="folio"  type="TipoFolio"  use="required"/>
+    <xs:attribute name="estado" type="TipoEstado" default="nueva"/>
+  </xs:complexType>
+
+  <xs:complexType name="TipoCliente">
+    <xs:sequence>
+      <xs:element name="nombre"   type="TipoTextoCorto"/>
+      <xs:element name="empresa"  type="TipoTextoCorto" minOccurs="0"/>
+      <xs:element name="correo"   type="TipoCorreo"/>
+      <xs:element name="telefono" type="TipoTelefono"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Tipos simples: restricciones de rango, longitud, patrón y enumeración -->
+  <xs:simpleType name="TipoFolio">
+    <xs:restriction base="xs:string"><xs:pattern value="COT-\d{4}-\d{4}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TipoEstado">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="nueva"/><xs:enumeration value="en_revision"/><xs:enumeration value="cotizada"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TipoServicio">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Construcción"/><xs:enumeration value="Remodelación de oficinas"/><xs:enumeration value="Mantenimiento"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TipoTextoCorto">
+    <xs:restriction base="xs:string"><xs:minLength value="2"/><xs:maxLength value="80"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TipoCorreo">
+    <xs:restriction base="xs:string"><xs:pattern value="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TipoTelefono">
+    <xs:restriction base="xs:string"><xs:pattern value="\d{10}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="TipoPresupuesto">
+    <xs:simpleContent>
+      <xs:extension base="TipoMonto">
+        <xs:attribute name="moneda" type="xs:string" fixed="MXN"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="TipoMonto">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="5000"/><xs:maxInclusive value="50000000"/><xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TipoDescripcion">
+    <xs:restriction base="xs:string"><xs:minLength value="20"/><xs:maxLength value="2000"/></xs:restriction>
+  </xs:simpleType>
+</xs:schema>

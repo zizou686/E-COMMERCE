@@ -1,0 +1,5 @@
+{
+  "gm:folio": "COT-2026-0042",
+  "gm:cliente": { "gm:nombre": "Laura Gómez" },
+  "prov:material": { "prov:clave": "CEM-50", "prov:nombre": "Cemento gris 50 kg", "prov:precio": 245.0 }
+}
