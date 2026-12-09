@@ -62,7 +62,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Navigate to={usuario ? INICIO_POR_ROL[rol] ?? '/login' : '/login'} replace />} />
         <Route path="/login" element={usuario ? <Navigate to={INICIO_POR_ROL[rol] ?? '/'} replace /> : <Login />} />
-        <Route path="/registro" element={usuario ? <Navigate to="/" replace /> : <Registro />} />
+        {/* Al registrarse, la sesión se abre aquí mismo: el comprador nuevo (sin intereses) va a la configuración inicial. */}
+        <Route path="/registro" element={usuario ? <Navigate to={rol === ROL.COMPRADOR && !usuario.intereses?.length ? '/tienda/accesibilidad?bienvenida=1' : '/'} replace /> : <Registro />} />
 
         <Route path="/admin" element={<SoloRol rol={ROL.ADMIN}><PanelLayout titulo="E-COMERCE Administrador" grupos={NAV_ADMIN} /></SoloRol>}>
           <Route index element={<AdminInicio />} />

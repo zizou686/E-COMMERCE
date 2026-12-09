@@ -4,6 +4,7 @@ import { useApi } from '../../hooks/useApi'
 import { Avatar, Boton, Carga, Chip, Encabezado, Modal, Panel, Tabla, useAccion } from '../../components/ui'
 import { FiltroEstado } from './Pedidos'
 import { iniciales, nombreCompleto, textoEstado } from '../../utils/formato'
+import { NOMBRE_PERFIL } from '../../utils/adaptacion'
 
 const ESTADOS = ['ACTIVO', 'SUSPENDIDO', 'INACTIVO']
 
@@ -80,7 +81,7 @@ export default function Clientes() {
             </div>
             <div className="sx">
               <div><b>Edad</b><div className="bx">{ver.edad ?? '—'}</div></div>
-              <div><b>Perfil de interfaz</b><div className="bx" style={{ fontSize: 16 }}>{ver.perfil_adaptacion?.perfil ?? '—'}</div></div>
+              <div><b>Perfil de interfaz</b><div className="bx" style={{ fontSize: 16 }}>{NOMBRE_PERFIL[ver.perfil_adaptacion?.perfil] ?? ver.perfil_adaptacion?.perfil ?? '—'}</div></div>
             </div>
             <h3>Intereses</h3>
             {ver.intereses.map((c) => c.nombre).join(', ') || 'Sin intereses registrados.'}

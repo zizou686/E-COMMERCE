@@ -7,7 +7,7 @@ Tecnologías, campus Ixtaczoquitlán, grupo 502).
 **Integrantes:** Samuel Maciel Villa, Julián Kristof Márquez Morales,
 Arturo Carrera Huerta, Ángel Jesús Moreno Corona.
 
-## Estado: fase 5 (mejoras de accesibilidad)
+## Estado: fase 6 (adaptación de la interfaz por edad)
 
 Contenido actual del repositorio:
 
@@ -67,7 +67,7 @@ Cuentas de prueba: [`CUENTAS_DEMO.txt`](CUENTAS_DEMO.txt).
 - [x] Interfaz web (React)
 - [x] Integración API + web y seguridad de sesión
 - [x] Evaluación y mejoras de accesibilidad
-- [ ] Adaptación de la interfaz según la edad del usuario
+- [x] Adaptación de la interfaz según la edad del usuario
 - [ ] Entregables por experiencia educativa (`docs/<materia>/`)
 
 El historial de commits se registra en [`BITACORA.md`](BITACORA.md).

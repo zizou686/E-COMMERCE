@@ -4,12 +4,13 @@ import { useAuth } from '../auth/AuthContext'
 import { carrito as apiCarrito } from '../api/endpoints'
 import { useCambioDePantalla, useToast } from '../components/ui'
 import { iniciales, nombreCompleto } from '../utils/formato'
+import { preferenciasEfectivas } from '../utils/adaptacion'
 
 /** Carrito compartido por las pantallas del cliente (el contador del encabezado se actualiza solo). */
 const CarritoContext = createContext(null)
 export const useCarrito = () => useContext(CarritoContext)
 
-/** Aplica las preferencias de accesibilidad guardadas en el API (preferencias_interfaz) a la página. */
+/** Aplica a la página las preferencias de letra, botones y contraste (ver utils/adaptacion.js). */
 export function aplicarPreferencias(p = {}) {
   const h = document.documentElement.dataset
   h.fs = p.tamano_letra ?? 'm'
@@ -48,7 +49,8 @@ export default function ClienteLayout() {
   }, [recargarCarrito])
 
   useEffect(() => {
-    aplicarPreferencias(usuario?.preferencias_interfaz)
+    // Perfil por edad calculado por el API + lo que el comprador eligió a mano.
+    aplicarPreferencias(preferenciasEfectivas(usuario))
     return () => aplicarPreferencias({})
   }, [usuario])
 
