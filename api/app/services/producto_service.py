@@ -198,9 +198,20 @@ def listar_propios(db: Session, vendedor: Vendedor, estado: str | None = None):
     return db.scalars(stmt.order_by(Producto.id_producto.desc())).all()
 
 
-def _catalogo_base(db, q, id_categoria, precio_min, precio_max, solo_disponibles, edad):
-    stmt = (select(Producto).join(Vendedor, Vendedor.id_vendedor == Producto.id_vendedor)
-            .where(Producto.estado.in_(VISIBLES), Vendedor.estado == "ACTIVO"))
+def _catalogo_base(db, q, id_categoria, precio_min, precio_max, solo_disponibles, edad,
+                   id_vendedor=None, estado=None, stock_bajo=False, ver_todo=False):
+    """ver_todo=True (admin / vendedor propietario) quita el filtro de visibilidad pública."""
+    if ver_todo:
+        stmt = select(Producto)
+    else:
+        stmt = (select(Producto).join(Vendedor, Vendedor.id_vendedor == Producto.id_vendedor)
+                .where(Producto.estado.in_(VISIBLES), Vendedor.estado == "ACTIVO"))
+    if id_vendedor is not None:
+        stmt = stmt.where(Producto.id_vendedor == id_vendedor)
+    if estado:
+        stmt = stmt.where(Producto.estado == estado)
+    if stock_bajo:
+        stmt = stmt.where(Producto.estado.in_(VISIBLES), Producto.stock <= Producto.stock_minimo)
     if q:
         like = f"%{q}%"
         stmt = stmt.where(or_(Producto.nombre.ilike(like), Producto.descripcion.ilike(like)))
@@ -219,8 +230,10 @@ def _catalogo_base(db, q, id_categoria, precio_min, precio_max, solo_disponibles
 
 
 def listar_catalogo(db: Session, usuario: Usuario, q=None, id_categoria=None, precio_min=None, precio_max=None,
-                    solo_disponibles=False, edad=None, limit=50, offset=0):
-    productos = _catalogo_base(db, q, id_categoria, precio_min, precio_max, solo_disponibles, edad)
+                    solo_disponibles=False, edad=None, limit=50, offset=0, id_vendedor=None, estado=None,
+                    stock_bajo=False, ver_todo=False):
+    productos = _catalogo_base(db, q, id_categoria, precio_min, precio_max, solo_disponibles, edad,
+                               id_vendedor, estado, stock_bajo, ver_todo)
     ordenados = sorted(productos, key=lambda p: (-compatibilidad(p, usuario), -p.id_producto))
     return [serializar(p, usuario, True) for p in ordenados[offset:offset + limit]]
 
@@ -236,6 +249,13 @@ def listar_categorias(db: Session, solo_activas=True):
     if solo_activas:
         stmt = stmt.where(Categoria.estado == "ACTIVO")
     return db.scalars(stmt.order_by(Categoria.nombre)).all()
+
+
+def obtener_categoria(db: Session, id_categoria: int) -> Categoria:
+    c = db.get(Categoria, id_categoria)
+    if not c:
+        raise NoEncontrado("Categoría no encontrada")
+    return c
 
 
 def crear_categoria(db: Session, data) -> Categoria:

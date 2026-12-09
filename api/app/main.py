@@ -2,14 +2,17 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 
 from app import config
 from app.database import SessionLocal, init_db
-from app.routers import admin, auth, carrito, envios, pedidos, productos, usuarios
+from app.routers import (carrito, categorias, compras, envios, incidencias, logistica, pedidos, plazos, productos,
+                         reportes, sesiones, usuarios, vendedores, webhooks)
 from app.utils.excepciones import registrar_handlers
 
 logging.basicConfig(level=logging.INFO)
+
+API_PREFIX = "/api/v1"
 
 
 def _revisar_plazos():
@@ -36,10 +39,16 @@ async def lifespan(app: FastAPI):
         tarea.cancel()
 
 
-app = FastAPI(title="E-commerce adaptativo", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="E-commerce adaptativo", version="1.0.0", lifespan=lifespan,
+              description="API REST. Recursos en plural, verbos HTTP para las acciones, estados mediante PATCH, "
+                          "errores en formato application/problem+json y versionado por prefijo /api/v1.")
 registrar_handlers(app)
-for r in (auth, usuarios, productos, carrito, pedidos, envios, admin):
-    app.include_router(r.router)
+
+api_v1 = APIRouter(prefix=API_PREFIX)
+for r in (sesiones, usuarios, vendedores, categorias, productos, carrito, compras, pedidos, envios, incidencias,
+          logistica, plazos, reportes, webhooks):
+    api_v1.include_router(r.router)
+app.include_router(api_v1)
 
 
 @app.get("/health", tags=["sistema"])

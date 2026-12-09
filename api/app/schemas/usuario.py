@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
@@ -87,3 +87,17 @@ class VendedorCreate(BaseModel):
 
 class EstadoIn(BaseModel):
     estado: str
+
+
+class VendedorOut(BaseModel):
+    id_vendedor: int
+    id_usuario: int
+    nombre_tienda: str
+    descripcion: str | None = None
+    correo: str
+    estado: str
+
+
+class NotificacionPatch(BaseModel):
+    """Única modificación permitida sobre una notificación: marcarla como leída."""
+    leida: Literal[True]

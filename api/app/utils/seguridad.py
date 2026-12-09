@@ -13,7 +13,7 @@ from app.database import get_db
 from app.models.usuario import Usuario
 from app.utils.excepciones import NoAutorizado, Prohibido
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/token", auto_error=False)
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/sesiones/oauth2", auto_error=False)
 _ITER = 260_000
 
 

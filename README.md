@@ -7,7 +7,7 @@ Tecnologías, campus Ixtaczoquitlán, grupo 502).
 **Integrantes:** Samuel Maciel Villa, Julián Kristof Márquez Morales,
 Arturo Carrera Huerta, Ángel Jesús Moreno Corona.
 
-## Estado: fase 1 (API inicial)
+## Estado: fase 2 (API REST)
 
 Contenido actual del repositorio:
 
@@ -16,7 +16,7 @@ Contenido actual del repositorio:
 | `docs/` | Especificación del sistema (`especificacion_YaVamosaChambear.pdf`) |
 | `design/` | Bocetos en Figma (administrador y comprador), diagrama (`diagrama.drawio`) y prototipo navegable del panel de administración (`prototipo_admin_interactivo.html`, se abre directo en el navegador) |
 | `database/` | Esquema relacional de PostgreSQL y datos de ejemplo |
-| `api/` | API con FastAPI: usuarios y roles, productos, carrito, pedidos, envíos y administración; autenticación JWT y pruebas con pytest |
+| `api/` | API RESTful con FastAPI organizada por recursos (sesiones, usuarios, vendedores, productos, categorías, carrito, compras, pedidos, envíos, incidencias, reportes); autenticación JWT, permisos por rol y 47 pruebas con pytest. Guía de rutas: [`api/docs/MIGRACION_REST.md`](api/docs/MIGRACION_REST.md) |
 
 Para cargar la base de datos:
 
@@ -40,9 +40,8 @@ pytest                          # pruebas
 ## Fases
 
 - [x] Análisis y diseño (fase preliminar)
-
 - [x] API inicial (FastAPI)
-- [ ] Migración de la API a REST
+- [x] Migración de la API a REST
 - [ ] Interfaz web (React)
 - [ ] Integración API + web y seguridad de sesión
 - [ ] Evaluación y mejoras de accesibilidad

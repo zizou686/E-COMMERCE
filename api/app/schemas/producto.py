@@ -1,5 +1,6 @@
 from datetime import datetime
 from decimal import Decimal
+from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 from app.schemas.usuario import CategoriaOut
 
@@ -71,3 +72,9 @@ class ProductoOut(BaseModel):
     motivo_rechazo: str | None = None
     compatibilidad: float | None = None
     fecha_creacion: datetime
+
+
+class ProductoPatch(ProductoUpdate):
+    """PATCH /productos/{id}: edición parcial de campos O cambio de estado (no ambos a la vez)."""
+    estado: Literal["BORRADOR", "PENDIENTE_REVISION", "ACTIVO", "AGOTADO", "INACTIVO", "RECHAZADO"] | None = None
+    motivo_rechazo: str | None = None

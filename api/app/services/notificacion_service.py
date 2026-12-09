@@ -22,11 +22,12 @@ def notificar_admins(db: Session, tipo: str, mensaje: str, id_pedido=None):
         notificar(db, a.id_usuario, tipo, mensaje, id_pedido=id_pedido)
 
 
-def listar(db: Session, usuario: Usuario, solo_no_leidas: bool = False, limit: int = 100):
+def listar(db: Session, usuario: Usuario, leida: bool | None = None, limit: int = 100, offset: int = 0):
     stmt = select(Notificacion).where(Notificacion.id_usuario == usuario.id_usuario)
-    if solo_no_leidas:
-        stmt = stmt.where(Notificacion.leida.is_(False))
-    return db.scalars(stmt.order_by(Notificacion.fecha_creacion.desc(), Notificacion.id_notificacion.desc()).limit(limit)).all()
+    if leida is not None:
+        stmt = stmt.where(Notificacion.leida.is_(leida))
+    return db.scalars(stmt.order_by(Notificacion.fecha_creacion.desc(), Notificacion.id_notificacion.desc())
+                      .limit(limit).offset(offset)).all()
 
 
 def marcar_leida(db: Session, usuario: Usuario, id_notificacion: int) -> Notificacion:

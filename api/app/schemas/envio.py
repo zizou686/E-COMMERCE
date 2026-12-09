@@ -54,3 +54,20 @@ class CalendarioIn(BaseModel):
     fecha: date
     es_laboral: bool
     descripcion: str | None = None
+
+
+class RutaPatch(BaseModel):
+    dias_estimados: int | None = Field(default=None, ge=0, le=60)
+    activa: bool | None = None
+
+
+class CalendarioPut(BaseModel):
+    es_laboral: bool
+    descripcion: str | None = Field(default=None, max_length=150)
+
+
+class CalendarioOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    fecha: date
+    es_laboral: bool
+    descripcion: str | None = None

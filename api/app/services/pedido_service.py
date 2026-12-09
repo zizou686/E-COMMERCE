@@ -80,11 +80,24 @@ def obtener_de_vendedor(db: Session, vendedor: Vendedor, id_pedido: int) -> Pedi
     return p
 
 
-def listar_comprador(db: Session, u: Usuario, estado: str | None = None):
-    stmt = select(Pedido).join(Compra, Compra.id_compra == Pedido.id_compra).where(Compra.id_usuario == u.id_usuario)
+def listar_visibles(db: Session, usuario: Usuario, estado: str | None = None, id_vendedor: int | None = None,
+                    id_compra: int | None = None, limit: int = 50, offset: int = 0):
+    """Colección única de pedidos: el alcance depende del rol y los filtros solo estrechan el resultado."""
+    stmt = select(Pedido)
+    roles = usuario.nombres_roles
+    if "ADMINISTRADOR" in roles:
+        pass
+    elif "VENDEDOR" in roles and usuario.vendedor:
+        stmt = stmt.where(Pedido.id_vendedor == usuario.vendedor.id_vendedor)
+    else:
+        stmt = stmt.join(Compra, Compra.id_compra == Pedido.id_compra).where(Compra.id_usuario == usuario.id_usuario)
     if estado:
         stmt = stmt.where(Pedido.estado == estado)
-    return db.scalars(stmt.order_by(Pedido.id_pedido.desc())).unique().all()
+    if id_vendedor is not None:
+        stmt = stmt.where(Pedido.id_vendedor == id_vendedor)
+    if id_compra is not None:
+        stmt = stmt.where(Pedido.id_compra == id_compra)
+    return db.scalars(stmt.order_by(Pedido.id_pedido.desc()).limit(limit).offset(offset)).unique().all()
 
 
 def listar_vendedor(db: Session, v: Vendedor, estado: str | None = None):
@@ -94,13 +107,16 @@ def listar_vendedor(db: Session, v: Vendedor, estado: str | None = None):
     return db.scalars(stmt.order_by(Pedido.id_pedido.desc())).unique().all()
 
 
-def listar_admin(db: Session, estado: str | None = None, id_vendedor: int | None = None, limit=100, offset=0):
-    stmt = select(Pedido)
-    if estado:
-        stmt = stmt.where(Pedido.estado == estado)
-    if id_vendedor:
-        stmt = stmt.where(Pedido.id_vendedor == id_vendedor)
-    return db.scalars(stmt.order_by(Pedido.id_pedido.desc()).limit(limit).offset(offset)).unique().all()
+def listar_compras(db: Session, u: Usuario, limit: int = 50, offset: int = 0):
+    stmt = select(Compra).where(Compra.id_usuario == u.id_usuario).order_by(Compra.id_compra.desc())
+    return db.scalars(stmt.limit(limit).offset(offset)).unique().all()
+
+
+def obtener_compra(db: Session, usuario: Usuario, id_compra: int) -> Compra:
+    c = db.get(Compra, id_compra)
+    if not c or (c.id_usuario != usuario.id_usuario and "ADMINISTRADOR" not in usuario.nombres_roles):
+        raise NoEncontrado("Compra no encontrada")
+    return c
 
 
 # ---------- estados ----------
@@ -251,13 +267,25 @@ def contexto_incidencia(inc: IncidenciaPedido) -> dict:
                            "fecha": h.fecha_cambio.isoformat(), "detalle": h.detalle} for h in p.historial]}
 
 
-def listar_incidencias(db: Session, estado=None, tipo=None):
+def listar_incidencias(db: Session, estado=None, tipo=None, id_pedido=None, limit: int | None = None, offset: int = 0):
     stmt = select(IncidenciaPedido)
     if estado:
         stmt = stmt.where(IncidenciaPedido.estado == estado)
     if tipo:
         stmt = stmt.where(IncidenciaPedido.tipo == tipo)
-    return db.scalars(stmt.order_by(IncidenciaPedido.id_incidencia.desc())).all()
+    if id_pedido is not None:
+        stmt = stmt.where(IncidenciaPedido.id_pedido == id_pedido)
+    stmt = stmt.order_by(IncidenciaPedido.id_incidencia.desc())
+    if limit is not None:
+        stmt = stmt.limit(limit).offset(offset)
+    return db.scalars(stmt).all()
+
+
+def obtener_incidencia(db: Session, id_incidencia: int) -> IncidenciaPedido:
+    inc = db.get(IncidenciaPedido, id_incidencia)
+    if not inc:
+        raise NoEncontrado("Incidencia no encontrada")
+    return inc
 
 
 def resolver_incidencia(db: Session, admin: Usuario, id_incidencia: int, accion: str, resolucion: str, horas_prorroga=None):

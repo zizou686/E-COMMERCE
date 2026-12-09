@@ -150,6 +150,15 @@ def recibir_estado_simulador(db: Session, pedido_id: int, envio_id: str, estado:
     return {"pedido_id": p.id_pedido, "estado_pedido": p.estado, "estado_envio": e.estado, "duplicado": False}
 
 
+def listar_envios(db: Session, estado: str | None = None, retrasados: bool = False, limit: int = 50, offset: int = 0):
+    stmt = select(Envio)
+    if estado:
+        stmt = stmt.where(Envio.estado == estado)
+    if retrasados:
+        stmt = stmt.where(Envio.estado != SIM_ENTREGADO, Envio.fecha_estimada_entrega < ahora().date())
+    return db.scalars(stmt.order_by(Envio.id_envio.desc()).limit(limit).offset(offset)).all()
+
+
 def supervision_integracion(db: Session) -> dict:
     hoy = ahora().date()
     sin_confirmar = db.scalars(select(Envio).where(Envio.estado != SIM_ENTREGADO, Envio.fecha_estimada_entrega < hoy)).all()

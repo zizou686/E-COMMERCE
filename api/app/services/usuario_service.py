@@ -101,6 +101,10 @@ def _obtener_direccion(db: Session, u: Usuario, id_direccion: int) -> Direccion:
     return d
 
 
+def obtener_direccion(db: Session, u: Usuario, id_direccion: int) -> Direccion:
+    return _obtener_direccion(db, u, id_direccion)
+
+
 def actualizar_direccion(db: Session, u: Usuario, id_direccion: int, data) -> Direccion:
     d = _obtener_direccion(db, u, id_direccion)
     for k, v in data.model_dump().items():
@@ -152,11 +156,30 @@ def cambiar_estado_usuario(db: Session, id_usuario: int, estado: str, actor: Usu
     return u
 
 
-def listar_vendedores(db: Session, estado: str | None = None):
+def listar_vendedores(db: Session, estado: str | None = None, limit: int = 100, offset: int = 0):
     stmt = select(Vendedor)
     if estado:
         stmt = stmt.where(Vendedor.estado == estado)
-    return db.scalars(stmt.order_by(Vendedor.id_vendedor)).all()
+    return db.scalars(stmt.order_by(Vendedor.id_vendedor).limit(limit).offset(offset)).all()
+
+
+def obtener_usuario(db: Session, id_usuario: int) -> Usuario:
+    u = db.get(Usuario, id_usuario)
+    if not u:
+        raise NoEncontrado("Usuario no encontrado")
+    return u
+
+
+def obtener_vendedor(db: Session, id_vendedor: int) -> Vendedor:
+    v = db.get(Vendedor, id_vendedor)
+    if not v:
+        raise NoEncontrado("Vendedor no encontrado")
+    return v
+
+
+def serializar_vendedor(v: Vendedor) -> dict:
+    return {"id_vendedor": v.id_vendedor, "id_usuario": v.id_usuario, "nombre_tienda": v.nombre_tienda,
+            "descripcion": v.descripcion, "correo": v.usuario.correo, "estado": v.estado}
 
 
 def cambiar_estado_vendedor(db: Session, id_vendedor: int, estado: str) -> Vendedor:

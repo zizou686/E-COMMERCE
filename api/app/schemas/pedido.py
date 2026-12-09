@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 from app.schemas.envio import EnvioOut
 
@@ -87,3 +87,8 @@ class PagoResultadoOut(BaseModel):
     compra: CompraOut
     pago: PagoOut
     pedidos: list[PedidoResumenOut]
+
+
+class PedidoPatch(BaseModel):
+    """PATCH /pedidos/{id}: transición de estado solicitada por el vendedor."""
+    estado: Literal["PENDIENTE_ENTREGA", "EN_PREPARACION", "LISTO_PARA_ENVIO", "ENVIADO", "ENTREGADO", "CANCELADO"]
