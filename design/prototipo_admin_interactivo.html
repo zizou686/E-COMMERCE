@@ -1,0 +1,373 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>E-COMERCE Administrador</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"><style>
+:root{color-scheme:light;--bg:#F6F7FB;--sf:#FFFFFF;--tx:#1F2340;--bd:#E3E5F2;--pri:#4F46E5;--pri2:#4338CA;--pt:#4F46E5;--mu:#626579;--tint:#E3E5F2;--ob:#E6F6EC;--ot:#1F7A3E;--wb:#FDF1DC;--wt:#9A5B00;--rbg:#FDE8EC;--rt:#B4233F;--ib:#EAEBF4;--it:#4C5070;--st:#D98A00;--am:#F5A524;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px 'Plus Jakarta Sans',system-ui,sans-serif}
+button,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.top{background:var(--sf);border-bottom:1px solid var(--bd);font-weight:700;font-size:15px;padding:14px 28px;display:flex;align-items:center;gap:10px}
+.top::before{content:"E";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;font-size:13px}
+.row{display:flex}
+.side{width:220px;flex:none;background:var(--sf);border-right:1px solid var(--bd);padding:20px 14px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box}
+.side h6{margin:18px 10px 6px;font-size:12px;font-weight:600;color:var(--mu)}
+.nv{display:block;width:100%;text-align:left;border:0;border-radius:999px;background:none;color:var(--tx);font-size:13px;font-weight:500;padding:11px 16px;cursor:pointer}
+.nv:not(.on):hover{background:var(--tint)}
+.nv.on{background:var(--pri);color:var(--op,#fff);font-weight:600}
+.nv.ex{margin-top:auto;border:1px solid var(--rt);color:var(--rt);text-align:center;font-weight:600}
+.nv.ex:hover{background:var(--rbg)}
+.main{flex:1;min-width:0;padding:32px 36px}
+.hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.hx{display:flex;gap:8px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:700;margin:0;letter-spacing:-.01em}h1:focus{outline:0}
+.sub{font-size:13px;color:var(--mu);margin:-8px 0 16px}
+.pn{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:24px;min-height:380px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 14px;font-size:12px;font-weight:600;color:var(--mu);border-bottom:1px solid var(--bd)}
+td{padding:14px;border-bottom:1px solid var(--bd)}
+tr:last-child td{border-bottom:0}
+tr[data-o]{cursor:pointer}tr[data-o]:hover td{background:var(--bg)}
+.ln{background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:0}.ln:hover{color:var(--pt)}
+.b{border:1px solid var(--bd);border-radius:999px;background:var(--sf);color:var(--tx);font-weight:600;font-size:13px;padding:10px 20px;cursor:pointer;margin-right:6px}
+.b:last-child{margin-right:0}
+.b:hover{background:var(--bg)}
+.g{background:var(--pri);color:var(--op,#fff);border-color:var(--pri)}.g:hover{background:var(--pri2)}
+.r{color:var(--rt);border-color:var(--rt)}.r:hover{background:var(--rbg)}
+.y{background:var(--wb);color:var(--wt);border-color:var(--wt)}.y:hover{background:var(--wb)}
+.b:disabled{opacity:.45;cursor:default}
+.ch{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.ch::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ok{background:var(--ob);color:var(--ot)}.wa{background:var(--wb);color:var(--wt)}.bad{background:var(--rbg);color:var(--rt)}.ia{background:var(--ib);color:var(--it)}.in{background:var(--tint);color:var(--pt)}
+.gt{color:var(--ot);font-weight:700}.rt{color:var(--rt);font-weight:700}
+.fl,select{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:10px 16px;font-size:13px}
+.fl{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:500}
+.sl{font-size:13px;display:flex;gap:8px;align-items:center;color:var(--mu)}
+.fp{margin:0 0 16px}
+.dg{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.k{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:16px;flex:1;min-width:300px}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:18px;color:var(--mu);text-align:left;padding:20px;font-size:13px;font-weight:600}
+button.c{cursor:pointer}button.c:hover{border-color:var(--pri)}
+.c b{display:block;font-size:28px;font-weight:700;color:var(--tx);margin-top:8px}.c b.rt{color:var(--rt)}
+.al{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:20px;width:280px;font-size:13px}
+.al>b{font-size:15px;display:block;margin-bottom:8px}
+.al button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:12px;background:none;color:var(--tx);font-size:13px;font-weight:500;padding:11px 12px;margin-top:4px;cursor:pointer}
+.al button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rt);flex:none}
+.al button:hover{background:var(--bg)}
+.av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--pt)}
+.dh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dh .av{width:56px;height:56px}.dh .av svg{width:22px;height:26px}
+.dh .n{font-size:18px;font-weight:700}
+.dh .r2{margin-left:auto;text-align:right}
+.pn h3{font-size:14px;margin:20px 0 8px}
+.bx{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;min-height:56px;font-size:13px}
+.im{display:flex;gap:10px;flex-wrap:wrap}
+.im span{width:130px;height:80px;border-radius:12px;background:linear-gradient(#5bb8ff 55%,#6cc04a 55%);display:grid;place-items:center;color:#fff;font-weight:700}
+.sx{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.sx>div{flex:1;min-width:160px}.sx b{font-size:13px}
+.sx .bx{font-size:24px;font-weight:700;margin-top:8px}
+.ac{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.em{padding:16px;font-size:13px;color:var(--mu)}
+.pn ul{margin:0;padding-left:20px;font-size:13px;line-height:1.9}
+dialog{border:1px solid var(--bd);border-radius:18px;padding:0;background:var(--sf);color:var(--tx);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}
+dialog::backdrop{background:rgba(31,35,64,.55)}
+.mb{padding:28px}.mb h2{font-size:20px;margin:0 0 14px}.mb p{font-size:13px;margin:0 0 14px;color:var(--mu)}
+.mb label{font-size:13px;font-weight:600}
+.ta{display:block;width:100%;box-sizing:border-box;min-height:104px;margin-top:8px;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:13px 'Plus Jakarta Sans',system-ui,sans-serif}
+.mb .er{color:var(--rt);font-weight:600;min-height:16px;margin:8px 0 0}
+.fs{border:0;padding:0;margin:0 0 14px;font-size:13px}.fs legend{font-weight:700;padding:0;margin-bottom:8px}.mb .fs label{margin-right:18px;font-weight:500}
+.gy{background:var(--sf)}
+.tl{list-style:none;margin:12px 0 0 6px;padding:0 0 0 20px;border-left:2px solid var(--bd)}
+.tl li{position:relative;padding-bottom:16px;font-size:13px}
+.tl li::before{content:"";position:absolute;left:-27px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bd)}
+.tl .d::before{background:var(--pri)}.tl .c::before{background:var(--am)}.tl .f{opacity:.65}
+.tl small{display:block;font-size:11px;color:var(--mu)}
+.k5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:20px}
+.c span{display:block;font-weight:400;font-size:12px;margin-top:6px}
+.nt{padding:10px 0;border-top:1px solid var(--bd);font-size:12px}.nt b{display:block;font-size:13px}.nt small{display:block;color:var(--mu);margin-top:2px}
+.hr{border:0;border-top:1px solid var(--bd);margin:8px 0;width:100%}
+.fg{margin-bottom:14px;flex:1;min-width:160px}.fg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.fg .fi{margin:0}.fg select{width:100%;border-radius:12px;padding:12px 14px}
+.fr{display:flex;gap:16px;flex-wrap:wrap}
+.fe{color:var(--rt);font-weight:600;min-height:18px;margin:8px 0 0}
+.bn{background:var(--wb);color:var(--wt);border:1px solid var(--wt);border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:13px}.bi{background:var(--tint);color:var(--pt);border-color:var(--pri);margin:12px 0 0}
+.br{height:6px;width:100px;border-radius:99px;background:var(--bd);margin-top:6px}.br i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+small.mu{display:block;color:var(--mu);font-size:11px;margin-top:4px}
+.cl{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bd);font-size:13px}.cl b{display:block}.cl>svg{flex:none;box-sizing:border-box;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--ob);color:var(--ot)}
+.sw{flex:none;width:44px;height:26px;border-radius:99px;border:1px solid var(--bd);background:var(--bd);position:relative;cursor:pointer}.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--sf);transition:left .15s}.sw[aria-checked=true]{background:var(--pri);border-color:var(--pri)}.sw[aria-checked=true]::after{left:20px}
+body.cli .top,body.cli .side,body:not(.cli) #ch,body.lo #ch{display:none}
+body.cli .main{max-width:1180px;margin:0 auto;width:100%;box-sizing:border-box}
+html[data-fs=s] body.cli{zoom:.9}html[data-fs=l] body.cli{zoom:1.2}
+html[data-bs=g] body.cli .b{padding:16px 28px;font-size:15px}html[data-bs=g] body.cli .fi,html[data-bs=g] body.cli select{padding:16px}
+html[data-ct=hc]{color-scheme:dark;--bg:#000;--sf:#0a0a0a;--tx:#fff;--bd:#fff;--pri:#FFE600;--pri2:#FFD400;--op:#000;--pt:#FFE600;--mu:#E6E6E6;--tint:#1a1a1a;--ob:#00331a;--ot:#7CFFA0;--wb:#332600;--wt:#FFD166;--rbg:#330000;--rt:#FF8A8A;--ib:#1a1a1a;--it:#fff;--st:#FFE600;--am:#FFD166}
+html[data-ct=wm]{--bg:#FFF6D6;--sf:#FFFBEA;--tx:#3B2A00;--bd:#E6CF8A;--pri:#8A5A00;--pri2:#6F4800;--pt:#6F4800;--mu:#6B5520;--tint:#FFEFB8}
+#ch{position:relative;display:flex;align-items:center;gap:16px;background:var(--sf);border-bottom:1px solid var(--bd);padding:12px 28px;flex-wrap:wrap}
+.br2{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;background:none;border:0;color:var(--tx);cursor:pointer}
+.pf{display:flex;align-items:center;gap:8px;border:1px solid var(--pri);background:var(--sf);color:var(--tx);border-radius:999px;padding:5px 16px 5px 5px;font-weight:600;cursor:pointer}
+.pf i{width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--op,#fff);display:grid;place-items:center;font-style:normal;font-size:11px}
+#pm{position:absolute;right:28px;top:100%;width:270px;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;z-index:5}
+.mi{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);font-weight:600;font-size:13px;padding:12px;border-radius:12px;cursor:pointer}.mi:hover{background:var(--tint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lbl{font-weight:600;font-size:13px;margin:16px 0 0}.cd{max-width:760px;margin:0 auto}.seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 8px}
+.chp{border:1px solid var(--bd);border-radius:999px;padding:12px 22px;background:var(--bg);color:var(--tx);font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}.chp[aria-pressed=true]{background:var(--pri);color:var(--op,#fff);border-color:var(--pri)}.chp svg{width:16px;height:16px}
+.bnr{background:var(--pri);color:var(--op,#fff);border-radius:18px;padding:20px 24px;margin-bottom:16px;font-size:13px}
+.fb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:10px 18px;margin-bottom:16px;font-size:13px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.pc{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.ph{background:var(--bg);border:1px solid var(--bd);border-radius:12px;display:grid;place-items:center;color:var(--mu);font-size:12px;aspect-ratio:4/3;width:100%;cursor:pointer}
+.cat{font-size:11px;font-weight:700;color:var(--pt)}.ok2{color:var(--ot);font-size:12px;font-weight:600}
+.dt2{display:grid;grid-template-columns:minmax(240px,1fr) 1.2fr;gap:28px}
+.sp{display:inline-flex;align-items:center;gap:10px}.sp .b{padding:6px 14px}
+.oc{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dk{background:var(--tx);color:var(--bg);border-color:var(--tx)}.dk:hover{background:var(--tx)}
+@media(max-width:700px){.dt2{grid-template-columns:1fr}#ch{padding:12px 16px}#pm{right:16px}}
+#er{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#er[hidden]{display:none}
+#ob{position:fixed;top:0;left:0;right:0;z-index:15;background:var(--wb);color:var(--wt);border-bottom:1px solid var(--wt);padding:10px 20px;font-size:13px;font-weight:600;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}#ob[hidden]{display:none}
+#sb{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;font-size:12px;padding:8px 16px}
+summary{cursor:pointer;font-size:13px;font-weight:600}
+#lg{display:none;place-items:center;padding:24px;box-sizing:border-box;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body.lo #lg{display:grid}body.lo .top,body.lo .row{display:none}
+.lc{width:min(400px,100%);background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:32px}
+.lm{width:44px;height:44px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:16px}
+.lc h1{font-size:22px}.lc p{color:var(--mu);margin:6px 0 24px;font-size:13px}
+.lc label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.fi{width:100%;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font:14px 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--sf);color:var(--tx);margin-bottom:16px}
+.fi:focus{border-color:var(--pri)}
+.pw{position:relative;margin-bottom:16px}.pw .fi{margin:0;padding-right:96px}
+.pw .b{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 14px;margin:0;font-size:12px}
+.lc .le{color:var(--rt);font-weight:600;min-height:18px;margin:0 0 12px}
+.b.w{width:100%;margin:0;padding:13px 20px}
+#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);border-radius:999px;padding:12px 22px;font-size:13px;font-weight:600;opacity:0;pointer-events:none}
+#t.on{opacity:1}
+@media(max-width:700px){.row{flex-direction:column}.side{width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--bd);padding:12px}.side h6{display:none}.nv{width:auto}.nv.ex{margin:0 0 0 auto}.main{padding:20px 16px}.al{width:100%}.pn{padding:16px}}
+</style></head><body class="lo"><div id="lg"><form class="lc" id="lf" novalidate><div class="lm">E</div><h1>Iniciar sesión</h1><p>Accede al panel de E-COMERCE.</p><label for="u">Usuario</label><input class="fi" id="u" autocomplete="username" autofocus><label for="p">Contraseña</label><div class="pw"><input class="fi" id="p" type="password" autocomplete="current-password"><button type="button" class="b t" id="sp" aria-pressed="false">Mostrar</button></div><p class="le" id="le" role="alert"></p><button class="b g w" type="submit">Iniciar sesión</button><button type="button" class="b t w" id="rg" style="margin-top:10px">Crear cuenta de cliente</button></form><form class="lc" id="rf" novalidate hidden><div class="lm">E</div><h1>Crear cuenta</h1><p>Regístrate para comprar en E-COMERCE.</p><label for="rn">Nombre completo</label><input class="fi" id="rn" autocomplete="name"><label for="ru">Usuario</label><input class="fi" id="ru" autocomplete="username"><label for="re">Correo</label><input class="fi" id="re" type="email" autocomplete="email"><label for="rp">Contraseña</label><input class="fi" id="rp" type="password" autocomplete="new-password"><p class="le" id="rer" role="alert"></p><button class="b g w" type="submit">Continuar</button><button type="button" class="b t w" id="rb" style="margin-top:10px">Ya tengo cuenta</button></form></div><header id="ch"><button class="br2" data-go="cHome"><span class="lm" style="margin:0;width:36px;height:36px">E</span>Ecommerce</button><input class="fi" id="sq" type="search" placeholder="Buscar productos por nombre, marca o categoría" aria-label="Buscar productos" style="flex:1;margin:0;max-width:520px;min-width:160px;border-radius:999px"><button class="b t" data-go="cCart">Carrito <span class="ch in" id="cn">0</span></button><button class="pf" id="pf" data-a="pm" aria-haspopup="true" aria-expanded="false"><i id="pi">JD</i>Perfil</button><div id="pm" hidden><div class="dh" style="margin-bottom:8px"><span class="av" id="pa"></span><div><div class="n" id="pn2"></div><small class="mu" id="pe3"></small></div></div><button class="mi" data-go="cPed">Mis pedidos y compras</button><button class="mi" data-go="cOn1">Ajustes de accesibilidad</button><button class="mi" data-go="cOn2">Mis intereses</button><button class="mi" data-a="soon">Direcciones de envío</button><button class="mi" data-a="exit" style="color:var(--rt)">Cerrar sesión</button></div></header><div class="top"><span id="tt">E-COMERCE Administrador</span><span class="ch in" id="who" style="margin-left:auto"></span></div><div class="row"><nav class="side" id="nav" aria-label="Principal"></nav><main class="main" id="m"></main></div><section id="er" hidden></section><div id="ob" role="status" hidden>Sin conexión. Algunas funciones no están disponibles. <button class="b t" data-a="obr">Reintentar</button></div><button id="sb" class="b t" data-a="sim">Simular error</button><dialog id="sd" aria-labelledby="sdh"></dialog><dialog id="dlg" aria-labelledby="mh"></dialog><div id="t" role="status" aria-live="polite"></div><script>
+const $=s=>document.querySelector(s);
+const D={k:{ur:1248,va:37,vp:3,pr:6,pp:34,pe:128,inc:5,ia:4},
+o:[['152','Ana R.','Tienda Uno',1250,'PENDIENTE DE ENTREGA',1],['153','Luis M.','Juguetes MX',320,'EN PREPARACIÓN',0],['154','Sofía G.','Casa Plus',899,'LISTO PARA ENVÍO',0],['155','Mario P.','Libros SA',210,'ENVIADO',0],['156','Elena T.','Tienda Uno',560,'ENTREGADO',0]],
+p:[['Audífonos BT','Tienda Uno','Electrónica','12 - 99','p','Audífonos inalámbricos con Bluetooth 5.0, cancelación de ruido y estuche de carga.'],['Rompecabezas','Juguetes MX','Juegos','8 - 99','p','Rompecabezas de 500 piezas con ilustración de paisaje. Incluye póster de referencia.'],['Silla ergonómica','Casa Plus','Hogar','18 - 99','p','Silla de oficina con soporte lumbar ajustable y respaldo de malla.'],['Libro de cuentos','Libros SA','Libros','3 - 10','a','Colección de cuentos ilustrados para lectura infantil.']],
+i:[['152','Tienda Uno','Ana R.','26/09/2026','2 días','EN PREPARACIÓN','El producto llegó dañado con la pantalla estrellada.'],['158','Casa Plus','Luis M.','27/09/2026','1 día','LISTO PARA ENVÍO','El pedido llegó incompleto: falta el cargador.']],
+c:[['Corona','Orizaba',1,2,14],['Marisol','Córdoba',1,0,6],['Diego','Xalapa',0,3,9]],
+v:[['Armando',1,0,['Audífonos BT','Cargador USB-C','Funda para teléfono']],['hannt',0,3,['Rompecabezas 500 piezas']]],n:[['Lucía','Fortín','Vende artesanías de barro y textiles hechos a mano desde hace 3 años.',['Jarrones de barro','Manteles bordados']],['Tomás','Coatepec','Tostador de café de altura con venta directa a cafeterías de la región.',['Café molido 1 kg','Café en grano 500 g']]]};
+let V='Inicio',F='',fo=0,tm,X={};
+const AV='<span class="av"><svg width="16" height="19" viewBox="0 0 22 26" aria-hidden="true"><circle cx="11" cy="8" r="6" fill="currentColor"/><path d="M0 26c0-8 5-11 11-11s11 3 11 11z" fill="currentColor"/></svg></span>';
+const ST='<span role="img" aria-label="5 de 5 estrellas" style="color:var(--st);letter-spacing:2px">★★★★★</span>';
+const FI='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>';
+const hd=(t,x='')=>`<div class="hd"><h1>${t}</h1>${x}</div>`;
+const pn=x=>`<div class="pn">${x}</div>`;
+const tt=(h,r,o)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map((c,j)=>`<tr${o?` data-o="${o[j]}"`:''}>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>${r.length?'':'<p class="em">Sin registros.</p>'}`;
+const tb=(h,r,o)=>pn(tt(h,r,o));
+const ln=(t,o)=>`<button class="ln" data-o="${o}">${t}</button>`;
+const vr=o=>`<button class="b t" data-o="${o}">Ver</button>`;
+const back=v=>`<button class="b t" data-go="${v}">Volver a la lista</button>`;
+const bt=(c,t,a,i,x='')=>`<button class="b ${c}" data-a="${a}" data-i="${i}"${x}>${t}</button>`;
+const so=v=>`<label class="sl">Estado <select data-a="ff"><option value="">Todos</option>${v.map(e=>`<option${e==F?' selected':''}>${e}</option>`).join('')}</select></label>`;
+const FB=()=>`<button class="fl" data-a="fo" aria-expanded="${!!fo}">Filtros ${FI}</button>`;
+const fp=()=>fo?`<div class="fp">${so(['Activo','Suspendido','Bloqueado'])}</div>`:'';
+const sn=a=>a==1?'Activo':a==2?'Bloqueado':'Suspendido',es=a=>`<span class="ch ${a==1?'ok':a==2?'bad':'ia'}">${sn(a)}</span>`,EK={'PENDIENTE DE ENTREGA':'wa','EN PREPARACIÓN':'wa','LISTO PARA ENVÍO':'in',ENVIADO:'in',ENTREGADO:'ok'},cp=t=>`<span class="ch ${EK[t]||'ia'}">${t}</span>`;
+const ver=bt('t','Ver','soon','');
+const R={
+Inicio(){const k=D.k,C=[['Usuarios registrados',k.ur,'',0],['Vendedores activos',k.va,'Vendedores',0],['Vendedores pendientes',k.vp,'Nuevos',1],['Productos por revisar',k.pr,'Productos',1],['Pedidos en proceso',k.pp,'Pedidos',0],['Pedidos entregados',k.pe,'Pedidos',0],['Incumplimientos',k.inc,'Vendedores',1],['Incidencias abiertas',k.ia,'Incidencias',1]],
+A=[['Producto por revisar','Productos'],['Incumplimiento pedido','Pedidos'],['Problemas con paquetería','Pedidos'],['Pedido sin entrega confirmada','Pedidos'],['Reclamo nuevo','Incidencias'],['Vendedor por verificar','Nuevos']];
+return hd('Panel administrativo')+`<div class="dg"><div class="k">${C.map(([l,v,g,r])=>{const b=`${l}<b${r?' class="rt"':''}>${v}</b>`;return g?`<button class="c" data-go="${g}">${b}</button>`:`<div class="c">${b}</div>`}).join('')}</div><div class="al"><b>Alertas relevantes</b>${A.map(([l,g])=>`<button data-go="${g}">${l}</button>`).join('')}</div></div>`},
+Pedidos(){const r=D.o.filter(o=>!F||o[4]==F);return hd('Supervisión de pedidos',so([...new Set(D.o.map(o=>o[4]))]))+tb(['ID','Comprador','Vendedor','Total','Estado','Alerta','Detalle'],r.map(o=>[o[0],o[1],o[2],'$'+o[3],cp(o[4]),o[5]?'<span class="ch bad">Incump.</span>':'',bt('t','Ver','vo',D.o.indexOf(o))]))},
+Productos(){return hd('Revisión de productos')+'<p class="sub">Estado: PENDIENTE DE REVISIÓN</p>'+tb(['Producto','Vendedor','Categoría','Edad','Acciones'],D.p.map((p,i)=>[ln(p[0],'p:'+i),p[1],p[2],p[3],p[4]=='p'?bt('g','Aprobar','pa',i)+' '+bt('r','Rechazar','pr',i):p[4]=='a'?bt('g','Aprobado','pu',i,' title="Clic para deshacer"'):bt('r','Rechazado','pu',i,' title="Clic para deshacer"')]),D.p.map((_,i)=>'p:'+i))},
+Incidencias(){return hd('Incidencias')+tb(['Pedido','Vendedor','Comprador','Fecha límite','Vencido','Estado','Detalle'],D.i.map((x,j)=>[x[0],x[1],x[2],x[3],`<span class="ch bad">${x[4]}</span>`,cp(x[5]),vr('i:'+j)]),D.i.map((_,j)=>'i:'+j))},
+Clientes(){const r=D.c.map((c,i)=>[c,i]).filter(([c])=>!F||sn(c[2])==F);return hd('Gestión de usuarios',FB())+fp()+tb(['Foto','Nombre','Dirección','Calificación','Estado'],r.map(([c,i])=>[AV,ln(c[0],'c:'+i),c[1],ST,es(c[2])]),r.map(([,i])=>'c:'+i))},
+Vendedores(){const r=D.v.map((v,i)=>[v,i]).filter(([v])=>!F||sn(v[1])==F);return hd('Gestión de vendedores',`<div class="hx"><button class="b g" data-go="Nuevos">Verificar nuevos vendedores</button>${FB()}</div>`)+fp()+tb(['Foto','Nombre','Estado','Incumplimientos','Acción'],r.map(([v,i])=>[AV,ln(v[0],'v:'+i),es(v[1]),'Incumpl.: '+v[2],v[1]==1?bt('r','Suspender','vs',i):bt('g','Activar','vs',i)]),r.map(([,i])=>'v:'+i))},
+Nuevos(){return hd('Verificar nuevos vendedores','<button class="b t" data-go="Vendedores">Volver a vendedores</button>')+tb(['Imagen','Nombre','Productos','Dirección','Más'],D.n.map((n,i)=>[AV,ln(n[0],'n:'+i),`<button class="b t" data-o="n:${i}" aria-label="Ver productos">•••</button>`,n[1],`<button class="b t" data-o="n:${i}" aria-label="Ver más">•••</button>`]),D.n.map((_,i)=>'n:'+i))},
+Det(){const{t,i}=X,d={p:D.p,i:D.i,c:D.c,v:D.v,n:D.n}[t][i],sx=(l,v)=>`<div><b>${l}</b><div class="bx">${v}</div></div>`,ac=x=>`<div class="ac">${x}</div>`,
+ims=n=>`<div class="im">${Array.from({length:n},(_,j)=>`<span role="img" aria-label="Imagen ${j+1}"${n>3&&j==n-1?' style="box-shadow:inset 0 0 0 100px rgba(0,0,0,.5)"':''}>${n>3&&j==n-1?'+6':''}</span>`).join('')}</div>`,
+dh=(n,s,e)=>`<div class="dh">${AV}<div><div class="n">${n}</div>${s}</div><div class="r2">${e}</div></div>`;
+if(t=='p'){const e={p:'PENDIENTE DE REVISIÓN',a:'APROBADO',r:'RECHAZADO'}[d[4]];return hd('Revisión de productos',back('Productos'))+`<p class="sub">Estado: ${e}</p>`+pn(tt(['Producto','Vendedor','Categoría','Edad'],[d.slice(0,4)])+`<h3>Descripción</h3><div class="bx">${d[5]}</div><h3>Imágenes</h3>${ims(3)}`)+ac(d[4]=='p'?bt('g','Aprobar','pa',i)+bt('r','Rechazar','pr',i):bt(d[4]=='a'?'g':'r',d[4]=='a'?'Aprobado':'Rechazado','pu',i,' title="Clic para deshacer"'))}
+if(t=='i')return hd('Incidencias',back('Incidencias'))+pn(tt(['Pedido','Vendedor','Cliente'],[d.slice(0,3)])+`<h3>Motivo</h3><div class="bx">${d[6]}</div><h3>Imágenes adjuntas</h3>${ims(5)}`)+ac(bt('g','Aprobar garantía','ig',i)+bt('r','Rechazar reclamo','ir',i));
+if(t=='c')return hd('Gestión de usuarios',back('Clientes'))+pn(dh(d[0],d[1],ST+'<br>'+es(d[2]))+`<div class="sx">${sx('Número de incidentes',d[3])}${sx('Número de compras',d[4])}</div>`)+ac(bt('g','Activar','st',i,` data-k="c" data-v="1"${d[2]==1?' disabled':''}`)+bt('r','Suspender','st',i,` data-k="c" data-v="0"${d[2]==1?'':' disabled'}`));
+if(t=='v')return hd('Gestión de vendedores',back('Vendedores'))+pn(dh(d[0],`<span class="rt">Incumplimientos: ${d[2]}</span>`,ST+'<br>'+es(d[1]))+`<h3>Lista de productos</h3><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul>`)+ac('<button class="b t" data-go="Vendedores">Salir</button>'+(d[1]==1?bt('r','Suspender','st',i,' data-k="v" data-v="0"'):bt('g','Activar','st',i,' data-k="v" data-v="1"')));
+return hd('Verificar nuevos vendedores',back('Nuevos'))+pn(dh(d[0],d[1],'Puntuación como cliente<br>'+ST)+`<h3>Descripción del vendedor</h3><div class="bx">${d[2]}</div>`)+ac(bt('g','Aceptar','na',i)+bt('r','Rechazar','nr',i))}};
+const N=[['General',['Inicio']],['Operación',['Pedidos','Productos','Incidencias']],['Usuarios',['Clientes','Vendedores']]];
+function nav(){const v=RL=='v',a=v?{vNuevo:'vProd',vPedD:'vPed'}[V]||V:V=='Det'?{p:'Productos',i:'Incidencias',c:'Clientes',v:'Vendedores',n:'Vendedores'}[X.t]:V=='Nuevos'?'Vendedores':V;return(v?NV:N.map(([g,l])=>[g,l.map(x=>[x,x])])).map(([g,l])=>(g?`<h6>${g}</h6>`:'<hr class="hr">')+l.map(([t,k])=>`<button class="nv${k==a?' on':''}" data-go="${k}"${k==a?' aria-current="page"':''}>${t}</button>`).join('')).join('')+`<button class="nv ex" data-a="exit">${v?'Cerrar sesión':'Exit'}</button>`}
+function draw(s){if(RL&&!(RL=='v'?/^v/:RL=='c'?/^c/:/^[^vc]/).test(V)){V=hv();showE('403');return}if(!R[V]){V=hv();showE('404');return}if(RL=='c')hh();$('#nav').innerHTML=nav();$('#m').innerHTML=R[V]();if(s==='h1'){const h=$('#m h1');if(h){h.tabIndex=-1;h.focus()}scrollTo(0,0)}else if(s){const x=$(s);x&&x.focus()}}
+const T=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)};
+let M,op;
+const mb=x=>`<div class="mb">${x}</div>`,TA=l=>`<label for="mx">${l}</label><textarea class="ta" id="mx" rows="4"></textarea>`,bs=x=>`<p class="er" role="alert"></p><div class="ac">${x}</div>`,cn=bt('gy','Cancelar','mc',''),en=bt('g','Enviar','ms',''),
+MB={
+rp:()=>mb(`<h2 id="mh">Motivos de rechazo</h2>${TA('Breve descripción del porqué se rechazó la venta del producto')}`+bs(cn+en)),
+rv:()=>mb(`<h2 id="mh">Motivos de rechazo</h2>${TA('Breve descripción del porqué se rechazó al vendedor')}`+bs(cn+en)),
+ri:()=>mb(`<h2 id="mh">Reporte de incidencia</h2><p>Vas a ${M.x=='ig'?'aprobar la garantía':'rechazar el reclamo'} del pedido ${D.i[M.i][0]}.</p><fieldset class="fs"><legend>Culpable</legend><label><input type="radio" name="cu" value="Cliente"> Cliente</label><label><input type="radio" name="cu" value="Vendedor"> Vendedor</label></fieldset>${TA('Breve resumen de la incidencia')}`+bs(cn+en)),
+ss:()=>{const o=(M.x=='c'?D.c:D.v)[M.i];return mb(`<h2 id="mh">Motivo de suspensión</h2><p>${M.x=='c'?'Cliente':'Vendedor'}: ${o[0]}</p>${TA('Describe el motivo')}`+bs(cn+bt('y','Temporal','ms','',' data-v="t"')+bt('r','Bloquear','ms','',' data-v="b"')))},
+ped:()=>{const o=D.o[M.i],L={'EN PREPARACIÓN':0,'LISTO PARA ENVÍO':0,ENVIADO:1,'PENDIENTE DE ENTREGA':3,ENTREGADO:4}[o[4]],S=[['Entregado','Pendiente de confirmar la entrega por parte del repartidor'],['En ruta de entrega','29/09/2026 20:00. El paquete está en la unidad de reparto'],['En tránsito',''],['Paquete enviado','26/09/2026 16:00. El vendedor entregó el paquete físicamente']];
+return mb(`<h2 id="mh">Revisión de pedido</h2><p>Pedido ${o[0]} de ${o[1]}: ${o[4]}</p><ol class="tl">${S.map(([a,b],j)=>{const r=3-j,c=r<L?(r==L-1&&L<4?'c':'d'):'f';return`<li class="${c}">${a}${c=='c'?' (actual)':''}${b&&(r<L||r==3)?`<small>${b}</small>`:''}</li>`}).join('')}</ol>`+bs(bt('gy','Cerrar','mc','')))}};
+const dl=$('#dlg');dl.addEventListener('close',()=>{M=null;op&&op.isConnected&&op.focus()});dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
+function OM(k,i,x){M={k,i,x};op=document.activeElement;dl.innerHTML=MB[k]();dl.showModal()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-a],[data-o]');if(!t)return;const{go,a,i,o}=t.dataset,k=D.k,pv=V;let m;if(a!='pm'){$('#pm').hidden=true;$('#pf').setAttribute('aria-expanded','false')}
+if(SIM&&MUT.includes(a)){RT=t;const q=SIM;SIM=0;OM('fail',a=='cpay'?1:0,q);return}
+if(o){[X.t,X.i]=o.split(':');X.i=+X.i;V='Det';F='';fo=0}
+else if(go){V=go;F='';fo=0}
+else if(a=='fo')fo=!fo;
+else if(a=='pr'){OM('rp',i);return}
+else if(a=='pa'){D.p[i][4]=a=='pa'?'a':'r';k.pr=Math.max(0,k.pr-1);m=a=='pa'?'Producto aprobado':'Producto rechazado';if(V=='Det')V='Productos'}
+else if(a=='pu'){D.p[i][4]='p';k.pr++;m='Revisión restablecida'}
+else if(a=='vs'){if(D.v[i][1]==1){OM('ss',i,'v');return}D.v[i][1]=1;k.va++;m='Vendedor activado'}
+else if(a=='st'){const c=t.dataset.k=='c',x=(c?D.c:D.v)[i];if(t.dataset.v=='0'){OM('ss',i,t.dataset.k);return}if(!c&&x[1]!=1)k.va++;x[c?2:1]=1;m='Activado'}
+else if(a=='ig'||a=='ir'){OM('ri',i,a);return}
+else if(a=='na'){const n=D.n.splice(i,1)[0];D.v.push([n[0],1,0,n[3]]);k.vp=Math.max(0,k.vp-1);k.va++;V='Nuevos';m='Vendedor aceptado'}
+else if(a=='nr'){OM('rv',i);return}
+else if(a=='vo'){OM('ped',i);return}
+else if(a=='mc'){dl.close();return}
+else if(a=='sim'){simD();return}
+else if(a=='sdc'){$('#sd').close();return}
+else if(a=='se'){$('#sd').close();showE(i);return}
+else if(a=='sf'){SIM=i;$('#sd').close();T('La próxima acción de guardado fallará');return}
+else if(a=='sbn'){$('#sd').close();$('#ob').hidden=false;return}
+else if(a=='obr'){t.disabled=true;t.textContent='Reintentando…';setTimeout(()=>{t.disabled=false;t.textContent='Reintentar';if(navigator.onLine)hideB('Conexión restablecida')},1200);return}
+else if(a=='er_r'){const k=ER.k;t.disabled=true;t.textContent='Reintentando…';ER.n++;setTimeout(()=>{if(ER.n<2){t.disabled=false;t.textContent='Reintentar';$('#em').textContent='Seguimos sin conexión (intento '+ER.n+'). Inténtalo otra vez.'}else hideE(k=='mnt'?'Servicio disponible':'Conexión restablecida')},1200);return}
+else if(a=='er_h'){hideE();if(RL){V=hv();F='';fo=0}}
+else if(a=='fr'){dl.close();if(RT&&RT.isConnected)RT.click();return}
+else if(a=='ms'&&SIM){const q=SIM;SIM=0;dl.querySelector('.er').textContent=FL[q].t+'. '+FL[q].d+' Inténtalo de nuevo.';return}
+else if(a=='ms'&&M.k=='stk'){const p=W.p[M.i],v=parseInt($('#mx').value);if(isNaN(v)||v<0){dl.querySelector('.er').textContent='Escribe un número válido.';return}p.s=v;m='Stock de '+p.n+': '+v;dl.close()}
+else if(a=='ms'){const tx=dl.querySelector('textarea'),er=dl.querySelector('.er'),cu=dl.querySelector('input:checked'),q=M.k;
+if(q=='ri'&&!cu){er.textContent='Elige quién es el culpable.';return}
+if(!tx.value.trim()){er.textContent='Escribe el motivo para continuar.';tx.focus();return}
+if(q=='rp'){D.p[M.i][4]='r';k.pr=Math.max(0,k.pr-1);if(V=='Det')V='Productos';m='Producto rechazado'}
+else if(q=='ri'){D.i.splice(M.i,1);k.ia=Math.max(0,k.ia-1);V='Incidencias';m=(M.x=='ig'?'Garantía aprobada':'Reclamo rechazado')+'. Culpable: '+cu.value}
+else if(q=='ss'){const c=M.x=='c',x=(c?D.c:D.v)[M.i],n=t.dataset.v=='b'?2:0;if(!c&&x[1]==1)k.va--;x[c?2:1]=n;m=(c?'Cliente ':'Vendedor ')+(n==2?'bloqueado':'suspendido temporalmente')}
+else{D.n.splice(M.i,1);k.vp=Math.max(0,k.vp-1);V='Nuevos';m='Vendedor rechazado'}
+dl.close()}
+else if(a=='sk'){OM('stk',i);return}
+else if(a=='pv'){X.i=+i;V='vPedD'}
+else if(a=='po'){const o=W.o[i],k=W.k;if(o.e=='Pendiente'){o.e='En preparación';k.pe=Math.max(0,k.pe-1);k.pr++;m='Pedido en preparación'}else{o.e='Enviado';k.pr=Math.max(0,k.pr-1);k.en++;m='Pedido marcado como enviado'}}
+else if(a=='ch'){W.ch=i}
+else if(a=='tg'){W.tg[i]^=1;t.setAttribute('aria-checked',!!W.tg[i]);return}
+else if(a=='cg'){['cn','cd','ce','ct','cs'].forEach(x=>W.cf[x]=$('#'+x).value);m='Cambios guardados'}
+else if(a=='pg'){const g=x=>$('#'+x).value.trim(),n=g('fn'),pr=parseFloat(g('fp')),st=parseInt(g('fs')),env=i=='r';
+if(!n||isNaN(pr)||pr<0||isNaN(st)||st<0||(env&&!g('fd'))){$('#fe').textContent=env?'Completa nombre, descripción, precio y stock para enviar.':'Escribe al menos nombre, precio y stock.';return}
+const pd={n:esc(n),c:$('#fc').value,pr,s:st,m:5,e:'Borrador'};
+if(env){const row=[pd.n,'Corona',pd.c,(g('fa')||0)+' - '+(g('fb')||99),'p',esc(g('fd'))];D.p.push(row);D.k.pr++;pd.r=row}
+W.p.push(pd);V='vProd';m=env?'Producto enviado a revisión':'Borrador guardado'}
+else if(a=='pm'){const h=$('#pm').hidden;$('#pm').hidden=!h;t.setAttribute('aria-expanded',h);return}
+else if(a=='ax'){C[t.dataset.k]=i;ax()}
+else if(a=='ok1'){const n=parseInt($('#ea').value);if(!(n>=1&&n<=120)){T('Escribe tu edad para continuar');return}C.age=n;if(C.ob)V='cOn2';else{V='cHome';m='Ajustes guardados'}}
+else if(a=='in'){const j=C.int.indexOf(i);j<0?C.int.push(i):C.int.splice(j,1)}
+else if(a=='ok2'){if(!C.int.length){T('Elige al menos un interés');return}C.ob=0;V='cHome';m='Preferencias guardadas'}
+else if(a=='ctab'){CF.tab=i}
+else if(a=='cd'){X.i=+i;C.dq=1;V='cDet'}
+else if(a=='dq'){C.dq=Math.min(Math.max((C.dq||1)+ +i,1),pk(X.i).s)}
+else if(a=='ca'||a=='cad'||a=='cbn'){const id=a=='ca'?i:X.i;if(!addC(id,a=='ca'?1:C.dq||1)){T('No hay más stock disponible');return}if(a=='cbn')V='cPay';else m='Agregado al carrito'}
+else if(a=='cq'){const x=C.cart.find(c=>c.id==i),n=x.q+ +t.dataset.d;if(n<1||n>pk(i).s)return;x.q=n}
+else if(a=='cx'){C.cart=C.cart.filter(c=>c.id!=i);m='Producto quitado'}
+else if(a=='ctr'){X.i=+i;V='cTrk'}
+else if(a=='cpay'){const g=x=>$('#'+x).value.trim(),er=$('#pe2');if(!g('an')||!g('as')||!g('ac')||!/^\d{5}$/.test(g('az'))){er.textContent='Completa tu dirección y escribe un C.P. de 5 dígitos.';return}
+C.ad={n:g('an'),s:g('as'),z:g('az'),c:g('ac')};const id='PED-'+String(SEQ++).padStart(5,'0'),tt0=tot(),d=new Date(),w={id,b:C.n,em:C.em,pd:C.cart.map(x=>pk(x.id).n).join(', '),q:nq(),t:tt0,f:d.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),e:'Pendiente'};
+W.o.push(w);W.k.pe++;C.orders.unshift({id,f:d.toLocaleDateString('es-MX'),w,it:C.cart.map(x=>[x.id,x.q]),t:tt0,dt:d,ad:C.ad});C.cart=[];X.o=id;V='cOk';m='Pago confirmado'}
+else if(a=='soon')m='Esta vista se construye en la siguiente etapa';
+else if(a=='exit'){if(ER)hideE();U=0;RL=0;C=0;V='Inicio';F='';fo=0;$('#pm').hidden=true;const b=document.body.classList;b.add('lo');b.remove('cli');ax();$('#u').focus();T('Sesión cerrada');return}
+else return;
+draw(go||o||V!=pv?'h1':a=='ms'?`[data-i="${M.i}"]`:i?`[data-i="${i}"]`:`[data-a="${a}"]`);if(m)T(m)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const NV=[['',[['Panel principal','vPanel']]],['',[['Productos','vProd'],['Inventario','vInv'],['Pedidos','vPed'],['Ventas y estadísticas','vVen'],['Configuración','vCfg']]]];
+const DR='Av. Universidad 1000, Col. Centro, CDMX, C.P. 06700',
+W={k:{pe:8,pr:5,en:12,ent:36},ch:'7',tg:{em:1,vac:0,iva:1},cf:{cn:'Corona',cd:'Abarrotes artesanales: café, miel, mermeladas y chocolate.',ce:'corona@tienda.com',ct:'+52 55 1234 5678',cs:DR},
+p:[{n:'Café de olla 500g',c:'Abarrotes',pr:129,s:42,m:10,e:'Aprobado'},{n:'Miel de agave 250ml',c:'Abarrotes',pr:95,s:6,m:10,e:'Aprobado'},{n:'Mermelada artesanal',c:'Abarrotes',pr:85,s:0,m:5,e:'Aprobado'},{n:'Chocolate artesanal 100g',c:'Abarrotes',pr:70,s:30,m:8,e:'Aprobado'}],
+o:[{id:'1234',b:'María González',em:'maria@email.com',pd:'Café de olla 500g',q:2,t:258,f:'22 de septiembre de 2026',e:'Pendiente'},{id:'1235',b:'Luis Mendoza',em:'luis@email.com',pd:'Miel de agave 250ml',q:1,t:95,f:'23 de septiembre de 2026',e:'Pendiente'},{id:'1236',b:'Sofía Ramos',em:'sofia@email.com',pd:'Chocolate artesanal 100g',q:3,t:210,f:'24 de septiembre de 2026',e:'En preparación'},{id:'1230',b:'Elena Torres',em:'elena@email.com',pd:'Café de olla 500g',q:1,t:129,f:'20 de septiembre de 2026',e:'Enviado'}]},
+pe=p=>p.r?{p:'Pendiente de revisión',a:'Aprobado',r:'Rechazado'}[p.r[4]]:p.e,
+PK={Borrador:'ia','Pendiente de revisión':'wa',Aprobado:'ok',Rechazado:'bad',Pendiente:'wa','En preparación':'in',Enviado:'in',Entregado:'ok'},
+pc=t=>`<span class="ch ${PK[t]}">${t}</span>`,
+m$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2}),
+lw=()=>W.p.filter(p=>p.s<p.m).length,
+ckx='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+Object.assign(R,{
+vPanel(){const k=W.k,K=[['Pedidos pendientes',k.pe,'Por revisar y procesar','vPed'],['Pedidos en preparación',k.pr,'En proceso de preparación','vPed'],['Pedidos enviados',k.en,'En camino con paquetería','vPed'],['Pedidos entregados',k.ent,'Entregados a clientes','vPed'],['Alertas de inventario',lw(),'Productos con stock bajo','vInv']],
+M=[['Productos','Agregar y administrar','vProd'],['Inventario','Existencias y stock','vInv'],['Pedidos','Preparar y enviar','vPed'],['Ventas y estadísticas','Resultados de tu tienda','vVen'],['Configuración','Preferencias de tienda','vCfg']],
+NT=[['Stock bajo','El producto “Miel de agave 250ml” tiene solo 6 unidades en inventario.','Hace 2 horas'],['Pedido enviado','El pedido #1230 ha sido enviado al cliente.','Hace 3 horas'],['Pedido entregado','El pedido #1228 fue entregado correctamente.','Hace 5 horas'],['Nueva venta','Se ha registrado una nueva venta por $1,250.00.','Hace 6 horas']];
+return hd('Panel principal')+`<p class="sub">Aquí tienes un resumen de la actividad de tu tienda.</p><div class="k5">${K.map(([l,v,s,g],j)=>`<button class="c" data-go="${g}">${l}<b${j==4&&v?' class="rt"':''}>${v}</b><span>${s}</span></button>`).join('')}</div><div class="dg"><div class="pn" style="flex:2;min-width:300px;min-height:0"><h3 style="margin-top:0">Módulos de tu tienda</h3><div class="k">${M.map(([l,s,g])=>`<button class="c" data-go="${g}">${l}<span>${s}</span></button>`).join('')}</div></div><div class="al" style="flex:1"><b>Notificaciones importantes</b>${NT.map(([a,b,c])=>`<div class="nt"><b>${a}</b>${b}<small>${c}</small></div>`).join('')}</div></div>`},
+vProd(){return hd('Productos','<button class="b g" data-go="vNuevo">Agregar producto</button>')+tb(['Producto','Categoría','Precio','Stock','Estado'],W.p.map(p=>[p.n,p.c,m$(p.pr),p.s,pc(pe(p))]))},
+vNuevo(){const f=(l,i,x='')=>`<div class="fg"><label for="${i}">${l}</label><input class="fi" id="${i}" ${x}></div>`;
+return hd('Agregar producto','<button class="b t" data-go="vProd">Volver a la lista</button>')+`<p class="sub">Completa la información para publicar un nuevo producto.</p><div class="pn"><div class="sx" style="margin:0"><div><b>ID del producto</b><div class="bx">se genera al guardar</div></div><div><b>ID del vendedor</b><div class="bx">VEND-0231 (tu cuenta)</div></div><div><b>Fecha de creación</b><div class="bx">25/10/2026 · automática</div></div></div><h3>Información general</h3><div class="fr">${f('Nombre','fn')}<div class="fg"><label for="fc">Categoría</label><select id="fc"><option>Abarrotes</option><option>Electrónica</option><option>Hogar</option><option>Juegos</option><option>Libros</option></select></div></div><div class="fg"><label for="fd">Descripción</label><textarea class="ta" id="fd" rows="3" style="margin:0"></textarea></div>${f('Etiquetas (separadas por comas)','ft')}<h3>Precio e inventario</h3><div class="fr">${f('Precio','fp','type="number" min="0" step="0.01"')}${f('Stock','fs','type="number" min="0" step="1"')}</div><h3>Público objetivo</h3><div class="fr">${f('Edad mínima','fa','type="number" min="0" value="0"')}${f('Edad máxima (vacío = sin límite)','fb','type="number" min="0"')}</div><h3>Estado</h3><span class="ch ia">Borrador</span> <small class="mu">Pasará a «Pendiente de revisión» cuando lo envíes al administrador.</small><p class="fe" id="fe" role="alert"></p></div><div class="ac"><button class="b t" data-a="pg" data-i="b">Guardar borrador</button><button class="b g" data-a="pg" data-i="r">Enviar a revisión</button></div>`},
+vInv(){const n=lw();return hd('Inventario')+`<p class="sub">Consulta y controla las existencias de tus productos.</p>`+(n?`<div class="bn" role="status"><b>${n} producto${n>1?'s':''}</b> ${n>1?'están':'está'} por debajo del stock mínimo o agotados.</div>`:'')+tb(['Producto','Stock actual','Stock mínimo','Disponibilidad','Acción'],W.p.map((p,i)=>{const[d,k]=p.s==0?['Agotado','bad']:p.s<p.m?['Bajo mínimo','wa']:['Disponible','ok'];return[p.n,`<b>${p.s}</b><div class="br"><i style="width:${Math.min(100,p.s/Math.max(p.m*3,1)*100)}%"></i></div>`,p.m,`<span class="ch ${k}">${d}</span>`+(p.s==0?'<small class="mu">Cambió automáticamente al llegar a 0</small>':''),bt('t',p.s==0?'Registrar entrada':'Actualizar stock','sk',i)]}))},
+vPed(){return hd('Pedidos')+tb(['Pedido','Comprador','Producto','Total','Estado','Detalle'],W.o.map((o,i)=>['#'+o.id,o.b,o.pd,m$(o.t),pc(o.e),bt('t','Ver','pv',i)]))},
+vPedD(){const o=W.o[X.i],ck=[['Productos','1 producto · Cantidades correctas'],['Cantidades',o.q+(o.q>1?' unidades':' unidad')],['Datos del comprador',o.b+' · '+o.em],['Dirección de entrega',DR],['Información para el envío','Estafeta · Estándar · 2 - 5 días hábiles']],nx={Pendiente:['En preparación','Marcar como en preparación'],'En preparación':['Enviado','Marcar como enviado']}[o.e];
+return hd('Preparación del pedido','<button class="b t" data-go="vPed">Volver a pedidos</button>')+`<p class="sub">Revisa la información del pedido y comienza con la preparación.</p><div class="pn" style="min-height:0;margin-bottom:16px"><b style="font-size:18px">Pedido #${o.id}</b> ${pc(o.e)}<p class="sub" style="margin:8px 0 0">Realizado el ${o.f} · Total: ${m$(o.t)}</p></div><div class="dg"><div class="pn" style="flex:1;min-width:280px;min-height:0"><h3 style="margin-top:0">Información del pedido</h3>${tt(['Producto','Cantidad','Precio'],[[o.pd,o.q,m$(o.t)]])}<h3>Comprador</h3>${o.b}<br>${o.em}<h3>Dirección de entrega</h3>${DR}<h3>Información de envío</h3>Paquetería: Estafeta<br>Método: Estándar<br>Tiempo estimado: 2 - 5 días hábiles</div><div class="pn" style="flex:1;min-width:280px;min-height:0"><h3 style="margin-top:0">Revisa la información</h3>${ck.map(([a,b])=>`<div class="cl">${ckx}<div><b>${a}</b><small class="mu">${b}</small></div></div>`).join('')}<div class="bn bi">Todo listo. Puedes comenzar con la preparación del pedido.</div></div></div>`+(nx?`<div class="pn" style="min-height:0;margin-top:16px"><h3 style="margin-top:0">Actualizar estado del pedido</h3><p class="sub" style="margin:0 0 12px">Una vez que comiences, cambia su estado a: ${pc(nx[0])}</p><button class="b g" data-a="po" data-i="${X.i}">${nx[1]}</button></div>`:'')},
+vVen(){const C={7:[['19 oct','20 oct','21 oct','22 oct','23 oct','24 oct','25 oct'],[800,1050,780,1280,1900,1300,1550]],30:[['1 oct','6 oct','11 oct','16 oct','21 oct','25 oct'],[3200,4100,3600,5200,6100,5400]],90:[['26 jul','15 ago','4 sep','24 sep','14 oct','25 oct'],[9000,11000,10200,12500,12480,13100]]}[W.ch],lb=C[0],d=C[1],mx=Math.ceil(Math.max(...d)/500)*500,pt=d.map((v,j)=>[44+j*546/(d.length-1),10+164*(1-v/mx)]),pl=pt.map(p=>p.join(',')).join(' '),
+svg=`<svg viewBox="0 0 600 200" role="img" aria-label="Gráfica de ventas por periodo" style="width:100%;height:auto">${[0,1,2,3].map(j=>{const y=10+164*j/3;return`<line x1="44" x2="590" y1="${y}" y2="${y}" stroke="var(--bd)"/><text x="38" y="${y+4}" text-anchor="end" font-size="10" fill="var(--mu)">$${Math.round(mx*(1-j/3))}</text>`}).join('')}<polygon points="${pt[0][0]},174 ${pl} ${pt[pt.length-1][0]},174" fill="var(--tint)"/><polyline points="${pl}" fill="none" stroke="var(--pri)" stroke-width="2.5"/>${pt.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--sf)" stroke="var(--pri)" stroke-width="2"/>`).join('')}${lb.map((t,j)=>`<text x="${pt[j][0]}" y="196" text-anchor="middle" font-size="10" fill="var(--mu)">${t}</text>`).join('')}</svg>`,
+K=[['Ventas totales','$12,480.00','↑ 12%'],['Pedidos completados','48','↑ 8%'],['Clientes únicos','36','↑ 6%'],['Ticket promedio','$260.00','↑ 5%']],
+TP=[['Café de olla 500g',24,'$3,096.00'],['Miel de agave 250ml',15,'$1,425.00'],['Chocolate artesanal 100g',11,'$770.00'],['Mermelada artesanal',9,'$765.00']];
+return hd('Ventas y estadísticas')+`<p class="sub">Consulta el rendimiento de tu tienda y el comportamiento de tus ventas.</p><div class="k5">${K.map(([l,v,c])=>`<div class="c">${l}<b>${v}</b><span><i class="ch ok" style="font-style:normal">${c}</i> vs. mes anterior</span></div>`).join('')}</div><div class="dg"><div class="pn" style="flex:2;min-width:300px;min-height:0"><div class="hd"><b>Ventas por periodo</b><div>${[7,30,90].map(n=>bt(W.ch==n?'g':'t',n+' días','ch',n,' aria-pressed="'+(W.ch==n)+'"')).join('')}</div></div>${svg}</div><div class="al" style="flex:1"><b>Productos más vendidos</b>${TP.map(([n,q,t])=>`<div class="nt" style="display:flex;justify-content:space-between;gap:8px"><span><b>${n}</b><small>${q} vendidos</small></span><b>${t}</b></div>`).join('')}</div></div>`},
+vCfg(){const g=W.tg,c=W.cf,sw=(k,l,s)=>`<div class="cl"><div style="flex:1"><b>${l}</b><small class="mu">${s}</small></div><button class="sw" role="switch" aria-checked="${!!g[k]}" aria-label="${l}" data-a="tg" data-i="${k}"></button></div>`,f=(l,i)=>`<div class="fg"><label for="${i}">${l}</label><input class="fi" id="${i}" value="${esc(c[i])}"></div>`;
+return hd('Configuración')+`<p class="sub">Administra la configuración de tu cuenta y preferencias de la tienda.</p><div class="dg"><div class="pn" style="flex:2;min-width:300px"><h3 style="margin-top:0">Información de la tienda</h3>${f('Nombre de la tienda','cn')}<div class="fg"><label for="cd">Descripción de la tienda</label><textarea class="ta" id="cd" rows="3" maxlength="200" style="margin:0">${esc(c.cd)}</textarea></div><div class="fr">${f('Correo de contacto','ce')}${f('Teléfono de contacto','ct')}</div>${f('Dirección de la tienda','cs')}<div class="ac"><button class="b g" data-a="cg">Guardar cambios</button></div></div><div class="pn" style="flex:1;min-width:260px"><h3 style="margin-top:0">Preferencias de la tienda</h3>${sw('em','Notificaciones por correo','Recibe un resumen de tus ventas y pedidos.')}${sw('vac','Modo de vacaciones','Pausa temporalmente tus ventas.')}${sw('iva','Mostrar precios con IVA','Los precios incluirán impuestos.')}</div></div>`}});
+MB.stk=()=>{const p=W.p[M.i],z=p.s==0;return mb(`<h2 id="mh">${z?'Registrar entrada':'Actualizar stock'}</h2><p>${p.n}. Stock actual: ${p.s}.</p><label for="mx">${z?'Unidades que ingresan':'Nuevo stock'}</label><input class="fi" id="mx" type="number" min="0" step="1" style="margin-top:8px">`+bs(cn+en))};
+const PR=[{id:1,c:'Tecnología',n:'Audífonos Ergonómicos',d:'Cancelación de ruido adaptativa.',e:15,p:1299,s:15,t:['Audio','Inalámbrico','Ergonómico','CancelaciónRuido'],f:'Audífonos con cancelación activa de ruido, diseño ergonómico adaptable, batería de hasta 30 horas de reproducción y conectividad Bluetooth 5.3.'},
+{id:2,c:'Mascotas',n:'Cama Térmica Mascota',d:'Ultra suave y lavable a máquina.',e:0,p:599,s:8,t:['Mascotas','Descanso']},
+{id:3,c:'Arte',n:'Kit de Acrílicos Pro',d:'24 colores + pinceles incluidos.',e:12,p:450,s:20,of:1,t:['Arte','Pintura']},
+{id:4,c:'Outdoors',n:'Mochila Impermeable',d:'35 litros con respaldo ventilado.',e:8,p:750,s:12,of:1,t:['Outdoors','Viaje']},
+{id:5,c:'Videojuegos',n:'Control Inalámbrico Pro',d:'Compatible con PC y consolas.',e:12,p:890,s:10,t:['Gaming','Control']},
+{id:6,c:'Viajes',n:'Organizador de Equipaje',d:'Set de 6 piezas ligeras.',e:0,p:320,s:30,t:['Viajes','Maleta']},
+{id:7,c:'Música',n:'Ukulele Concierto',d:'Madera de caoba con funda.',e:10,p:1150,s:5,t:['Música','Cuerdas']},
+{id:8,c:'Comida',n:'Set de Cuchillos Chef',d:'Acero inoxidable, 5 piezas.',e:18,p:980,s:0,t:['Cocina','Chef']}];
+const CL={juan:{n:'Juan Doe',em:'juan.doe@email.com',age:28,fs:'m',bs:'n',ct:'st',int:['Mascotas','Viajes','Arte','Tecnología'],cart:[],seq:153,ob:0,orders:[{id:'PED-00152',f:'26/09/2026',e:'ENVIADO',it:[[1,1],[2,2]],lv:3},{id:'PED-00148',f:'22/09/2026',e:'EN PREPARACIÓN',it:[[3,1]]},{id:'PED-00140',f:'18/09/2026',e:'LISTO PARA ENVÍO',it:[[4,1]]},{id:'PED-00110',f:'14/09/2026',e:'ENTREGADO',it:[[5,1]]}]}};
+CL.comprador={n:'Carlos Comprador',em:'comprador@email.com',age:'',fs:'m',bs:'n',ct:'st',int:[],cart:[],orders:[],ob:1};let SEQ=153,C=0;const CF={tab:'para',q:'',ed:'mi',pr:'',st:'d',cat:''};
+const pk=id=>PR.find(p=>p.id==id),pp=p=>p.of?Math.round(p.p*.8):p.p,mn=n=>'$'+n.toLocaleString('en-US')+' MXN',nq=()=>C.cart.reduce((a,x)=>a+x.q,0),tot=()=>C.cart.reduce((a,x)=>a+pp(pk(x.id))*x.q,0),
+ap=a=>a===''||a==null?'Estándar Accesible':a<13?'Infantil Guiado':a<18?'Juvenil':a<60?'Estándar Accesible':'Lectura Fácil',
+os=o=>o.w?{Pendiente:'PENDIENTE DE ENTREGA','En preparación':'EN PREPARACIÓN',Enviado:'ENVIADO'}[o.w.e]:o.e,
+addC=(id,q)=>{const p=pk(id),x=C.cart.find(c=>c.id==id),n=(x?x.q:0)+q;if(n>p.s)return 0;x?x.q=n:C.cart.push({id:+id,q});return 1},
+ax=()=>{const h=document.documentElement.dataset;h.fs=C?C.fs:'m';h.bs=C?C.bs:'n';h.ct=C?C.ct:'st'},
+hh=()=>{const i=C.n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();$('#cn').textContent=nq();$('#pi').textContent=i;$('#pa').textContent=i;$('#pn2').textContent=C.n;$('#pe3').textContent=C.em},
+cardP=p=>`<div class="pc"><button class="ph" data-a="cd" data-i="${p.id}" aria-label="Ver ${p.n}">Imagen producto</button><span class="cat">${p.c.toUpperCase()}${C.int.includes(p.c)?' · PARA TI':''}</span><button class="ln" style="text-align:left;font-size:15px" data-a="cd" data-i="${p.id}">${p.n}</button><small class="mu" style="margin:0">${p.d}</small><span class="ok2">${p.e?'Edad recomendada: '+p.e+'+ años':'Para todas las edades'}</span><b style="font-size:18px">${mn(pp(p))}${p.of?` <s style="font-weight:400;font-size:12px">${mn(p.p)}</s>`:''}</b><button class="b g" data-a="ca" data-i="${p.id}"${p.s?'':' disabled'}>${p.s?'Agregar al carrito':'Agotado'}</button></div>`;
+function enter(u,r){U=u;RL=r[2];C=CL[u]||null;F='';fo=0;V=RL=='v'?'vPanel':RL=='c'?(C.ob?'cOn1':'cHome'):'Inicio';$('#who').textContent=r[1];$('#tt').textContent=RL=='v'?'Panel del vendedor':'E-COMERCE Administrador';const b=document.body.classList;b.remove('lo');b.toggle('cli',RL=='c');ax();draw('h1');T('Bienvenido, '+(C?C.n:u))}
+Object.assign(R,{
+cOn1(){const sg=(t,k,l)=>`<p class="lbl">${t}</p><div class="seg">${l.map(([v,x])=>bt(C[k]==v?'g':'t',x,'ax',v,' data-k="'+k+'" aria-pressed="'+(C[k]==v)+'"')).join('')}</div>`;
+return`<div class="cd"><div class="pn" style="min-height:0"><h1>Personaliza tu experiencia de lectura y navegación</h1><p class="sub" style="margin:8px 0 20px">Ajusta la interfaz según tus necesidades visuales e ingresa tu edad para adaptar el catálogo.</p><div class="fg"><label for="ea">Tu edad (para adaptar la interfaz automáticamente)</label><input class="fi" id="ea" type="number" min="1" max="120" placeholder="Ej. 28" value="${C.age}" style="max-width:160px"><small class="mu" id="ep">Perfil asignado: ${ap(C.age)}</small></div>${sg('Tamaño de letra (texto)','fs',[['s','Pequeño'],['m','Mediano (normal)'],['l','Grande']])}${sg('Tamaño de botones e interacción','bs',[['n','Estándar'],['g','Grande y accesible']])}${sg('Modo de contraste','ct',[['st','Estándar'],['hc','Alto contraste'],['wm','Lectura clara (cálido)']])}<div class="ac" style="justify-content:center;margin-top:24px"><button class="b g" data-a="ok1">${C.ob?'Confirmar y continuar →':'Guardar cambios'}</button></div></div></div>`},
+cOn2(){const I=['Mascotas','Comedia','Viajes','Comida','Deportes','Belleza & Estilo','Arte','Videojuegos','Ciencia & Edu.','Baile','DIY / Manual','Motor','Música','Tecnología','Outdoors'];
+return`<div class="cd"><div class="pn" style="min-height:0;text-align:center"><h1>Elige tus intereses</h1><p class="sub" style="margin:8px 0 20px">Obtén recomendaciones personalizadas según tus gustos.</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${I.map(x=>`<button class="chp" aria-pressed="${C.int.includes(x)}" data-a="in" data-i="${x}">${C.int.includes(x)?ckx:''}${x}</button>`).join('')}</div><div class="ac" style="justify-content:center;margin-top:24px"><button class="b g" data-a="ok2">${C.ob?'Guardar preferencias e ir al inicio':'Guardar cambios'}</button></div></div></div>`},
+cHome(){const age=C.age||28,q=(CF.q||'').toLowerCase(),pr=p=>CF.pr==''||(CF.pr=='a'?pp(p)<=500:CF.pr=='b'?pp(p)>500&&pp(p)<=1000:pp(p)>1000);
+const L=PR.filter(p=>(CF.ed=='t'||p.e<=age)&&(CF.st=='t'||p.s>0)&&(!q||(p.n+' '+p.c).toLowerCase().includes(q))&&pr(p)&&(CF.tab!='of'||p.of)&&(CF.tab!='cat'||!CF.cat||p.c==CF.cat));
+if(CF.tab=='para')L.sort((a,b)=>C.int.includes(b.c)-C.int.includes(a.c));
+const sl=(k,l,o)=>`<label class="sl">${l}<select data-a="cf" data-k="${k}">${o.map(([v,t])=>`<option value="${v}"${CF[k]==v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+return`<h1 class="sr">Catálogo</h1><div class="hx" style="margin-bottom:16px">${[['para','Todo (para ti)'],['cat','Categorías'],['of','Ofertas del día']].map(([v,t])=>bt(CF.tab==v?'g':'t',t,'ctab',v,' aria-pressed="'+(CF.tab==v)+'"')).join('')}</div><div class="bnr"><h2 style="margin:0 0 4px;font-size:20px">¡Gran venta de temporada adaptativa!</h2>Encontramos un 20% de descuento en artículos recomendados para tu perfil de edad.</div><div class="fb"><b>Filtros:</b>${sl('ed','Edad',[['mi','Para mi edad ('+age+' años)'],['t','Todas']])}${sl('pr','Precio',[['','Todos'],['a','Hasta $500'],['b','$500 a $1,000'],['c','Más de $1,000']])}${sl('st','Stock',[['d','Disponible'],['t','Todos']])}${CF.tab=='cat'?sl('cat','Categoría',[['','Todas'],...[...new Set(PR.map(p=>p.c))].map(c=>[c,c])]):''}</div>`+(L.length?`<div class="pg">${L.map(cardP).join('')}</div>`:'<p class="em">No hay productos con esos filtros.</p>')},
+cDet(){const p=pk(X.i),q=Math.min(C.dq||1,p.s||1);return`<div style="margin-bottom:12px"><button class="b t" data-go="cHome">Volver al catálogo</button></div><div class="pn" style="min-height:0"><div class="dt2"><div class="ph" style="aspect-ratio:1;cursor:default">Imagen ampliada del producto</div><div><span class="ch in">${p.c.toUpperCase()}</span> <span class="ch ok">${p.e?'Edad recomendada: '+p.e+'+ años':'Para todas las edades'}</span><h1 style="margin:12px 0 4px">${p.n}</h1><div style="font-size:24px;font-weight:700;color:var(--pt)">${mn(pp(p))}</div><p class="ok2">${p.s?'Stock disponible: '+p.s+' unidades en almacén':'Agotado'}</p><b>Descripción del producto:</b><p class="sub" style="margin:6px 0 16px">${p.f||p.d}</p><b>Etiquetas:</b> ${p.t.map(x=>'<span style="color:var(--pt)">#'+x+'</span>').join(' ')}<div class="sp" style="margin:20px 0"><b>Cantidad:</b>${bt('t','−','dq','-1',' aria-label="Menos"')}<b>${q}</b>${bt('t','+','dq','1',' aria-label="Más"')}</div><div class="ac" style="justify-content:flex-start"><button class="b g" data-a="cad"${p.s?'':' disabled'}>Agregar al carrito</button><button class="b dk" data-a="cbn"${p.s?'':' disabled'}>Comprar ahora</button></div></div></div></div>`},
+cCart(){const n=C.cart.length,t=tot();if(!n)return`<div class="pn" style="min-height:0"><h1>Tu carrito de compras</h1><p class="em">Tu carrito está vacío.</p><button class="b g" data-go="cHome">Ir al catálogo</button></div>`;
+return`<div class="pn" style="min-height:0"><h1 style="margin-bottom:12px">Tu carrito de compras (${n} producto${n>1?'s':''})</h1><div class="bn" style="background:var(--ob);color:var(--ot);border-color:var(--ot)" role="status">Validación de stock: todos los productos cuentan con inventario disponible para compra.</div>${tt(['Producto','Cantidad','Precio unitario','Subtotal',''],C.cart.map(x=>{const p=pk(x.id);return[`<b>${p.n}</b><small class="mu">Stock disponible: ${p.s} unidades</small>`,`<span class="sp">${bt('t','−','cq',x.id,' data-d="-1" aria-label="Menos"')}<b>${x.q}</b>${bt('t','+','cq',x.id,' data-d="1" aria-label="Más"')}</span>`,mn(pp(p)),`<b>${mn(pp(p)*x.q)}</b>`,bt('r','Quitar','cx',x.id)]}))}<div style="max-width:340px;margin-left:auto;margin-top:16px"><div class="cl" style="justify-content:space-between"><span>Subtotal:</span><b>${mn(t)}</b></div><div class="cl" style="justify-content:space-between"><span>Envío estimado:</span><b class="gt">Gratis</b></div><p style="font-size:20px;display:flex;justify-content:space-between;margin:12px 0"><b>Total:</b><b style="color:var(--pt)">${mn(t)}</b></p><button class="b g w" data-go="cPay">Proceder a confirmar envío y pago →</button></div></div>`},
+cPay(){if(!C.cart.length)return R.cCart();const n=nq(),t=tot(),a=C.ad||{n:C.n,s:'',z:'',c:''},f=(l,id,v,x='')=>`<div class="fg"><label for="${id}">${l}</label><input class="fi" id="${id}" value="${esc(v)}" ${x}></div>`;
+return`<div style="margin-bottom:12px"><button class="b t" data-go="cCart">Volver al carrito</button></div><div class="pn" style="min-height:0"><div class="dg" style="align-items:stretch"><div style="flex:1.3;min-width:280px"><h2 style="margin:0 0 12px;font-size:18px">1. Dirección de entrega</h2>${f('Nombre completo','an',a.n)}${f('Calle y número','as',a.s)}<div class="fr">${f('C.P. destino','az',a.z,'inputmode="numeric" maxlength="5"')}${f('Ciudad','ac',a.c)}</div><h2 style="margin:16px 0 12px;font-size:18px">2. Método de pago</h2><label class="chp" style="display:flex;width:100%;box-sizing:border-box;border-color:var(--pri)"><input type="radio" name="pm" checked> Tarjeta de crédito / débito</label></div><div class="pn" style="flex:1;min-width:260px;min-height:0;background:var(--bg)"><h2 style="margin:0 0 12px;font-size:16px">Resumen del pedido</h2><div class="cl" style="justify-content:space-between"><span>Productos (${n}):</span><b>${mn(t)}</b></div><div class="cl" style="justify-content:space-between"><span>Envío:</span><b class="gt">Gratis</b></div><p style="font-size:18px;display:flex;justify-content:space-between;margin:12px 0"><b>Total a pagar:</b><b style="color:var(--pt)">${mn(t)}</b></p><div class="bn"><b>Nota importante del sistema:</b><br>El pago constituye una condición previa. Una vez confirmado el pago, el pedido se creará en estado PENDIENTE DE ENTREGA.</div><p class="fe" id="pe2" role="alert"></p><button class="b g w" data-a="cpay">Confirmar y pagar ${mn(t)}</button></div></div></div>`},
+cOk(){const o=C.orders.find(x=>x.id==X.o),d=o.dt,l=new Date(d.getTime()+172800000),R2=[['Número de pedido (ID)','<b>#'+o.id+'</b>'],['Fecha y hora','<b>'+d.toLocaleString('es-MX')+'</b>'],['Estado inicial asignado',cp('PENDIENTE DE ENTREGA')],['Dirección de entrega','<b>'+esc(o.ad.s)+', '+esc(o.ad.c)+'</b>'],['Total pagado','<b class="gt">'+m$(o.t)+' MXN (validado)</b>'],['Plazo límite para el vendedor','<b>'+l.toLocaleDateString('es-MX')+' (monitoreado por el sistema)</b>']];
+return`<div class="cd"><div class="pn" style="min-height:0;text-align:center"><span class="av" style="width:64px;height:64px;background:var(--ob);color:var(--ot)">${ckx.replace('<svg','<svg width="32" height="32"')}</span><h1 style="margin:12px 0 4px">¡Pago confirmado y pedido creado!</h1><p class="sub" style="margin:0 0 20px">Hemos notificado al vendedor para que comience la preparación de tu paquete.</p><div class="bx" style="text-align:left">${R2.map(([a,b])=>`<div class="cl" style="justify-content:space-between"><span>${a}</span><span>${b}</span></div>`).join('')}</div><div class="ac" style="justify-content:center;margin-top:20px"><button class="b g" data-go="cPed">Ver mis pedidos →</button><button class="b t" data-go="cHome">Volver al catálogo</button></div></div></div>`},
+cPed(){return`<div class="pn" style="min-height:0"><h1 style="margin-bottom:16px">Mis pedidos realizados</h1>${C.orders.length?C.orders.map((o,j)=>{const e=os(o);return`<div class="oc"><div><b>Pedido #${o.id}</b> <small class="mu" style="display:inline">Fecha: ${o.f}</small><p class="sub" style="margin:8px 0 0">${e=='ENTREGADO'?'Entregado el '+o.f+' por la paquetería.':'Productos: '+o.it.map(([a,b])=>pk(a).n+' ('+b+')').join(', ')}</p></div><div style="text-align:right">${cp(e)}${e=='ENVIADO'?`<div style="margin-top:12px">${bt('g','Rastrear envío →','ctr',j)}</div>`:''}</div></div>`}).join(''):'<p class="em">Aún no tienes pedidos.</p>'}</div>`},
+cTrk(){const o=C.orders[X.i],lv=o.w?1:o.lv,fd=o.dt?o.dt.toLocaleDateString('es-MX'):'26/09/2026',S=[['ENTREGADO (pendiente de confirmación por API)',''],['EN RUTA DE ENTREGA (estado de paquetería)','29/09/2026 08:30 AM · El paquete está en la unidad local de reparto.'],['EN TRÁNSITO',''],['ENVIADO',fd+' · El vendedor entregó el paquete físicamente.']];
+return`<div style="margin-bottom:12px"><button class="b t" data-go="cPed">Volver a mis pedidos</button></div><div class="pn" style="min-height:0"><h1>Seguimiento de envío · Pedido #${o.id}</h1><div class="bn bi" style="display:flex;gap:28px;flex-wrap:wrap;margin:16px 0"><span><small class="mu">Fecha real de envío</small><b>${fd}</b></span><span><small class="mu">Origen y destino (C.P.)</small><b>C.P. 94300 → C.P. ${C.ad?C.ad.z:'06000'}</b></span><span><small class="mu">Fecha estimada de entrega</small><b class="gt">30/09/2026 (calculada)</b></span></div><h3>Historial de eventos del recorrido (API paquetería)</h3><ol class="tl">${S.map(([a,b],j)=>{const r=3-j,c=r<lv?(r==lv-1&&lv<4?'c':'d'):'f';return`<li class="${c}"><b>${a}</b>${b&&r<lv?`<small>${b}</small>`:''}</li>`}).join('')}</ol><div class="bx" style="text-align:center">El cambio final a ENTREGADO lo realiza automáticamente la API de paquetería.</div></div>`}});
+const ES={
+off:{ic:'M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18',t:'Sin conexión a internet',d:'No pudimos comunicarnos con el servidor. Revisa tu conexión e inténtalo de nuevo.',c:'ERR_NETWORK_OFFLINE'},
+db:{ic:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',t:'No pudimos conectar con la base de datos',d:'Estamos teniendo problemas para acceder a tu información. Tus datos están a salvo. Inténtalo de nuevo en unos minutos.',c:'ERR_DB_CONNECTION · 503'},
+out:{ic:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',t:'El servidor tardó demasiado en responder',d:'La solicitud superó el tiempo de espera. Puede ser un problema temporal.',c:'ERR_TIMEOUT · 504'},
+ses:{ic:'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z',t:'Tu sesión expiró',d:'Por seguridad cerramos tu sesión tras un tiempo de inactividad. Inicia sesión de nuevo para continuar.',c:'ERR_SESSION_EXPIRED · 401'},
+403:{ic:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9.5 9.5l5 5M14.5 9.5l-5 5',t:'No tienes permiso para ver esta página',d:'Tu perfil no tiene acceso a esta sección. Si crees que es un error, contacta al administrador.',c:'ERR_FORBIDDEN · 403'},
+404:{ic:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5M9 9l4 4M13 9l-4 4',t:'Página no encontrada',d:'La página que buscas no existe o fue movida.',c:'ERR_NOT_FOUND · 404'},
+mnt:{ic:'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.5-.5-2.2z',t:'Mantenimiento programado',d:'Estamos mejorando la plataforma. Volveremos en unos minutos.',c:'MAINTENANCE · 503'}};
+const FL={db:{t:'No se pudo guardar',d:'Ocurrió un error en la base de datos y tus cambios no se guardaron. Tu información sigue en pantalla.',c:'ERR_DB_WRITE · 500'},net:{t:'Sin conexión con el servidor',d:'Perdimos la conexión mientras guardábamos. Revisa tu internet e inténtalo de nuevo.',c:'ERR_NETWORK'},out:{t:'El servidor tardó demasiado',d:'La solicitud superó el tiempo de espera de 30 segundos.',c:'ERR_TIMEOUT · 504'},gen:{t:'Algo salió mal',d:'Ocurrió un error inesperado. Puedes intentarlo de nuevo; si continúa, contacta a soporte.',c:'ERR_UNEXPECTED'}};
+let ER=null,SIM=0,RT=null;const MUT=['pa','po','cg','pg','cpay','ok1','ok2','vs','st','na'],INR='.top,.row,#ch,#lg,#sb',hv=()=>RL=='v'?'vPanel':RL=='c'?'cHome':'Inicio';
+function showE(k){const e=ES[k],d=$('#er');ER={k,n:0};d.innerHTML=`<div class="lc" style="text-align:center;width:min(480px,100%)"><span class="av" style="width:72px;height:72px;background:var(--rbg);color:var(--rt);margin-bottom:16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${e.ic}"/></svg></span><h1 id="eh" tabindex="-1">${e.t}</h1><p>${e.d}</p><p class="le" id="em" role="status"></p><div class="ac" style="justify-content:center">${k=='ses'?'<button class="b g" data-a="exit">Iniciar sesión</button>':(k=='403'||k=='404'?'':'<button class="b g" data-a="er_r">Reintentar</button>')+'<button class="b '+(k=='403'||k=='404'?'g':'t')+'" data-a="er_h">Volver al inicio</button>'}</div><details style="margin-top:20px;text-align:left"><summary>Detalles técnicos</summary><p style="margin-top:8px">Código: ${e.c}<br>ID del incidente: INC-${Math.random().toString(36).slice(2,8).toUpperCase()}<br>Hora: ${new Date().toLocaleString('es-MX')}</p></details></div>`;d.hidden=false;document.querySelectorAll(INR).forEach(x=>x.inert=true);$('#eh').focus()}
+function hideE(m){$('#er').hidden=true;document.querySelectorAll(INR).forEach(x=>x.inert=false);ER=null;if(m)T(m)}
+MB.fail=()=>{const f=FL[M.x];return mb(`<span class="ch bad">Error</span><h2 id="mh" style="margin-top:10px">${f.t}</h2><p>${f.d}${M.i?' No se realizó ningún cargo a tu tarjeta.':''}</p><p><small>${f.c}</small></p>`+bs(cn+'<button class="b g" data-a="fr">Reintentar</button>'))};
+const bn=(a,i,t)=>`<button class="b t" data-a="${a}" data-i="${i}">${t}</button>`;
+function simD(){$('#sd').innerHTML=`<div class="mb"><h2 id="sdh">Simular errores (demo)</h2><p>Sirve para ver cómo se muestran los errores. No afecta tus datos.</p><h3>Pantallas completas</h3><div class="hx">${[['off','Sin conexión'],['db','Base de datos'],['out','Tiempo agotado'],['ses','Sesión expirada'],['403','Sin permisos'],['404','No encontrada'],['mnt','Mantenimiento']].map(([k,t])=>bn('se',k,t)).join('')}</div><h3>Falla en la próxima acción de guardado (pop-up)</h3><div class="hx">${[['db','Error de base de datos'],['net','Sin conexión'],['out','Tiempo agotado']].map(([k,t])=>bn('sf',k,t)).join('')}</div><h3>Aviso</h3><div class="hx">${bn('sbn','','Mostrar aviso sin conexión')}</div><div class="ac"><button class="b gy" data-a="sdc">Cerrar</button></div></div>`;$('#sd').showModal()}
+function hideB(m){$('#ob').hidden=true;if(m)T(m)}
+addEventListener('offline',()=>{$('#ob').hidden=false});addEventListener('online',()=>hideB('Conexión restablecida'));
+addEventListener('error',()=>{if(!dl.open&&!ER){RT=null;OM('fail',0,'gen')}});
+$('#rg').onclick=()=>{$('#lf').hidden=true;$('#rf').hidden=false;$('#rn').focus()};
+$('#rb').onclick=()=>{$('#rf').hidden=true;$('#lf').hidden=false;$('#u').focus()};
+$('#rf').addEventListener('submit',e=>{e.preventDefault();const n=$('#rn').value.trim(),u=$('#ru').value.trim().toLowerCase(),em=$('#re').value.trim(),p=$('#rp').value,er=$('#rer');
+if(!n||!u||!em||!p){er.textContent='Completa todos los campos.';return}
+if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Escribe un correo válido.';return}
+if(p.length<5){er.textContent='La contraseña debe tener al menos 5 caracteres.';return}
+if(USR.hasOwnProperty(u)){er.textContent='Ese usuario ya existe.';return}
+CL[u]={n:esc(n),em:esc(em),age:'',fs:'m',bs:'n',ct:'st',int:[],cart:[],orders:[],seq:153,ob:1};USR[u]=[p,'Cliente','c'];
+$('#rf').reset();er.textContent='';$('#rf').hidden=true;$('#lf').hidden=false;enter(u,USR[u])});
+$('#rf').addEventListener('input',()=>{$('#rer').textContent=''});
+document.addEventListener('input',e=>{if(e.target.id=='ea'){const v=parseInt(e.target.value);C.age=isNaN(v)?'':v;$('#ep').textContent='Perfil asignado: '+ap(C.age)}if(e.target.id=='sq'&&C&&!C.ob){CF.q=e.target.value;V='cHome';draw()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.a=='cf'){CF[d.k]=e.target.value;draw('[data-k="'+d.k+'"]')}
+if(e.target.id=='ea'){const n=parseInt(e.target.value),f=n>=60?'l':C.fs,b=n>=60||n<13?'g':C.bs;if(f!=C.fs||b!=C.bs){C.fs=f;C.bs=b;ax();draw()}}});
+document.addEventListener('click',e=>{if(!e.target.closest('#pm,#pf')){$('#pm').hidden=true;$('#pf').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#pm').hidden){$('#pm').hidden=true;$('#pf').setAttribute('aria-expanded','false');$('#pf').focus()}});
+const USR={admin:['12345','Administrador','a'],corona:['23456','Vendedor','v'],juan:['34567','Cliente','c'],comprador:['45678','Cliente','c']};let U=0,RL=0;
+$('#lf').addEventListener('submit',e=>{e.preventDefault();const u=$('#u').value.trim().toLowerCase(),p=$('#p').value,er=$('#le'),r=USR.hasOwnProperty(u)&&USR[u];
+if(!u||!p){er.textContent='Escribe tu usuario y contraseña.';return}
+if(SIM){const q=SIM;SIM=0;er.textContent='No pudimos iniciar sesión: '+FL[q].t+'. Inténtalo de nuevo.';return}
+if(!r||r[0]!==p){er.textContent='Usuario o contraseña incorrectos.';$('#p').value='';$('#p').focus();return}
+er.textContent='';$('#u').value='';$('#p').value='';enter(u,r)});
+$('#lf').addEventListener('input',()=>{$('#le').textContent=''});
+$('#sp').addEventListener('click',()=>{const p=$('#p'),h=p.type=='password';p.type=h?'text':'password';$('#sp').textContent=h?'Ocultar':'Mostrar';$('#sp').setAttribute('aria-pressed',h)});
+document.addEventListener('change',e=>{if(e.target.dataset.a=='ff'){F=e.target.value;draw('[data-a="ff"]')}});
+draw();
+</script></body></html>
