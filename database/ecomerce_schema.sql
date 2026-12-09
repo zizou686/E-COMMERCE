@@ -6,6 +6,7 @@ CREATE TABLE "usuarios" (
   "contrasena_hash" varchar(255) NOT NULL,
   "edad" int,
   "estado" varchar(20) NOT NULL DEFAULT 'ACTIVO',
+  "preferencias_interfaz" json NOT NULL DEFAULT '{}',
   "fecha_creacion" timestamp NOT NULL,
   "fecha_actualizacion" timestamp
 );
@@ -49,7 +50,15 @@ CREATE TABLE "productos" (
   "nombre" varchar(150) NOT NULL,
   "descripcion" text,
   "precio" decimal(10,2) NOT NULL,
-  "edad_recomendada" int,
+  "edad_recomendada" int, -- diseño anterior; el API usa edad_minima / edad_maxima
+  "stock" int NOT NULL DEFAULT 0,
+  "stock_minimo" int NOT NULL DEFAULT 0,
+  "edad_minima" int,
+  "edad_maxima" int,
+  "publico_objetivo" varchar(100),
+  "etiquetas" json NOT NULL DEFAULT '[]',
+  "imagenes" json NOT NULL DEFAULT '[]',
+  "motivo_rechazo" text,
   "estado" varchar(20) NOT NULL DEFAULT 'ACTIVO',
   "fecha_creacion" timestamp NOT NULL,
   "fecha_actualizacion" timestamp
@@ -96,6 +105,7 @@ CREATE TABLE "pedidos" (
   "id_compra" int NOT NULL,
   "id_vendedor" int NOT NULL,
   "estado" varchar(30) NOT NULL DEFAULT 'PENDIENTE',
+  "fecha_pago" timestamp,
   "fecha_limite_envio" timestamp,
   "fecha_creacion" timestamp NOT NULL,
   "fecha_actualizacion" timestamp
@@ -141,6 +151,8 @@ CREATE TABLE "envios" (
   "id_pedido" int UNIQUE NOT NULL,
   "id_direccion_origen" int,
   "id_ruta" int,
+  "id_envio_externo" varchar(100),
+  "tipo_envio" varchar(30) NOT NULL DEFAULT 'ESTANDAR',
   "codigo_postal_origen" varchar(5) NOT NULL,
   "codigo_postal_destino" varchar(5) NOT NULL,
   "dias_estimados" int,
@@ -157,6 +169,7 @@ CREATE TABLE "historial_estados_pedido" (
   "estado_anterior" varchar(30),
   "estado_nuevo" varchar(30) NOT NULL,
   "origen_cambio" varchar(30) NOT NULL,
+  "detalle" text,
   "fecha_cambio" timestamp NOT NULL
 );
 
@@ -167,7 +180,10 @@ CREATE TABLE "incidencias_pedido" (
   "descripcion" text NOT NULL,
   "estado" varchar(30) NOT NULL DEFAULT 'ABIERTA',
   "fecha_creacion" timestamp NOT NULL,
-  "fecha_resolucion" timestamp
+  "fecha_resolucion" timestamp,
+  "accion_resolucion" varchar(40),
+  "resolucion" text,
+  "id_usuario_resolutor" int REFERENCES "usuarios" ("id_usuario")
 );
 
 CREATE TABLE "notificaciones" (
@@ -185,6 +201,8 @@ CREATE TABLE "notificaciones" (
 CREATE UNIQUE INDEX ON "pedidos" ("id_compra", "id_vendedor");
 
 CREATE UNIQUE INDEX ON "rutas_postales" ("id_prefijo_origen", "id_prefijo_destino");
+
+CREATE INDEX IF NOT EXISTS "ix_envios_id_envio_externo" ON "envios" ("id_envio_externo");
 
 ALTER TABLE "usuarios_roles" ADD FOREIGN KEY ("id_usuario") REFERENCES "usuarios" ("id_usuario") DEFERRABLE INITIALLY IMMEDIATE;
 
@@ -239,3 +257,26 @@ ALTER TABLE "notificaciones" ADD FOREIGN KEY ("id_usuario") REFERENCES "usuarios
 ALTER TABLE "notificaciones" ADD FOREIGN KEY ("id_compra") REFERENCES "compras" ("id_compra") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "notificaciones" ADD FOREIGN KEY ("id_pedido") REFERENCES "pedidos" ("id_pedido") DEFERRABLE INITIALLY IMMEDIATE;
+
+-- Tablas que usa el API (antes solo las creaba el API al arrancar)
+CREATE TABLE IF NOT EXISTS carrito_items (
+	id_item SERIAL NOT NULL, 
+	id_usuario INTEGER NOT NULL, 
+	id_producto INTEGER NOT NULL, 
+	cantidad INTEGER NOT NULL, 
+	fecha_agregado TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	PRIMARY KEY (id_item), 
+	UNIQUE (id_usuario, id_producto), 
+	FOREIGN KEY(id_usuario) REFERENCES usuarios (id_usuario), 
+	FOREIGN KEY(id_producto) REFERENCES productos (id_producto)
+);
+
+CREATE INDEX IF NOT EXISTS ix_carrito_items_id_usuario ON carrito_items (id_usuario);
+
+CREATE TABLE IF NOT EXISTS calendario_laboral (
+	fecha DATE NOT NULL, 
+	es_laboral BOOLEAN NOT NULL, 
+	descripcion VARCHAR(150), 
+	PRIMARY KEY (fecha)
+);
+

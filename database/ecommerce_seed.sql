@@ -57,13 +57,13 @@ INSERT INTO direcciones (id_direccion, id_usuario, nombre_direccion, calle, nume
 (4, 5, 'Origen de tienda', 'Avenida Principal', '75', NULL, 'Centro', 'Puebla', 'Puebla', '72000', true, 'ACTIVA');
 
 INSERT INTO compras (id_compra, id_usuario, id_direccion, calle_entrega, numero_exterior_entrega, colonia_entrega, municipio_entrega, estado_entrega, codigo_postal_entrega, total, estado_pago, fecha_compra) VALUES
-(1, 2, 1, 'Avenida Hidalgo', '120', 'Centro', 'Orizaba', 'Veracruz', '94300', 999.00, 'PAGADO', '2026-10-20 13:15:00'),
+(1, 2, 1, 'Avenida Hidalgo', '120', 'Centro', 'Orizaba', 'Veracruz', '94300', 999.00, 'CONFIRMADO', '2026-10-20 13:15:00'),
 (2, 4, 3, 'Calle Reforma', '208', 'San Jose', 'Cordoba', 'Veracruz', '94500', 450.00, 'PENDIENTE', '2026-10-27 16:40:00');
 
 INSERT INTO pedidos (id_pedido, id_compra, id_vendedor, estado, fecha_limite_envio, fecha_creacion, fecha_actualizacion) VALUES
 (1, 1, 1, 'ENVIADO', '2026-10-23 23:59:00', '2026-10-20 13:16:00', '2026-10-22 10:00:00'),
-(2, 1, 2, 'EN PREPARACION', '2026-10-24 23:59:00', '2026-10-20 13:16:00', '2026-10-21 15:30:00'),
-(3, 2, 1, 'PENDIENTE', '2026-10-30 23:59:00', '2026-10-27 16:41:00', NULL);
+(2, 1, 2, 'EN_PREPARACION', '2026-10-24 23:59:00', '2026-10-20 13:16:00', '2026-10-21 15:30:00'),
+(3, 2, 1, 'PENDIENTE_ENTREGA', '2026-10-30 23:59:00', '2026-10-27 16:41:00', NULL);
 
 INSERT INTO detalles_pedido (id_detalle, id_pedido, id_producto, nombre_producto_compra, cantidad, precio_unitario) VALUES
 (1, 1, 1, 'Audifonos Bluetooth', 1, 499.00),
@@ -89,16 +89,16 @@ INSERT INTO rutas_postales (id_ruta, id_prefijo_origen, id_prefijo_destino, dias
 (5, 1, 1, 1, true);
 
 INSERT INTO envios (id_envio, id_pedido, id_direccion_origen, id_ruta, codigo_postal_origen, codigo_postal_destino, dias_estimados, fecha_envio, fecha_estimada_entrega, fecha_entrega_real, estado) VALUES
-(1, 1, 2, 1, '94300', '94300', 2, '2026-10-22 10:00:00', '2026-10-26', NULL, 'EN TRANSITO');
+(1, 1, 2, 1, '94300', '94300', 2, '2026-10-22 10:00:00', '2026-10-26', NULL, 'EN_TRANSITO');
 
 INSERT INTO historial_estados_pedido (id_historial, id_pedido, id_usuario_responsable, estado_anterior, estado_nuevo, origen_cambio, fecha_cambio) VALUES
-(1, 1, 3, NULL, 'PENDIENTE', 'SISTEMA', '2026-10-20 13:16:00'),
-(2, 1, 3, 'PENDIENTE', 'EN PREPARACION', 'VENDEDOR', '2026-10-21 09:00:00'),
-(3, 1, 3, 'EN PREPARACION', 'LISTO PARA ENVIO', 'VENDEDOR', '2026-10-22 08:30:00'),
-(4, 1, 3, 'LISTO PARA ENVIO', 'ENVIADO', 'VENDEDOR', '2026-10-22 10:00:00'),
-(5, 2, 5, NULL, 'PENDIENTE', 'SISTEMA', '2026-10-20 13:16:00'),
-(6, 2, 5, 'PENDIENTE', 'EN PREPARACION', 'VENDEDOR', '2026-10-21 15:30:00'),
-(7, 3, NULL, NULL, 'PENDIENTE', 'SISTEMA', '2026-10-27 16:41:00');
+(1, 1, 3, NULL, 'PENDIENTE_ENTREGA', 'SISTEMA', '2026-10-20 13:16:00'),
+(2, 1, 3, 'PENDIENTE_ENTREGA', 'EN_PREPARACION', 'VENDEDOR', '2026-10-21 09:00:00'),
+(3, 1, 3, 'EN_PREPARACION', 'LISTO_PARA_ENVIO', 'VENDEDOR', '2026-10-22 08:30:00'),
+(4, 1, 3, 'LISTO_PARA_ENVIO', 'ENVIADO', 'VENDEDOR', '2026-10-22 10:00:00'),
+(5, 2, 5, NULL, 'PENDIENTE_ENTREGA', 'SISTEMA', '2026-10-20 13:16:00'),
+(6, 2, 5, 'PENDIENTE_ENTREGA', 'EN_PREPARACION', 'VENDEDOR', '2026-10-21 15:30:00'),
+(7, 3, NULL, NULL, 'PENDIENTE_ENTREGA', 'SISTEMA', '2026-10-27 16:41:00');
 
 INSERT INTO incidencias_pedido (id_incidencia, id_pedido, tipo, descripcion, estado, fecha_creacion, fecha_resolucion) VALUES
 (1, 2, 'DEMORA_PREPARACION', 'El pedido requiere una revision del tiempo de preparacion.', 'ABIERTA', '2026-10-23 09:00:00', NULL);
