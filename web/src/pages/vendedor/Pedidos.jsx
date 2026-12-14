@@ -15,6 +15,7 @@ export default function Pedidos() {
   return (
     <>
       <Encabezado titulo="Pedidos">
+        <Boton disabled={lista.cargando} onClick={lista.recargar}>Actualizar pedidos</Boton>
         <FiltroEstado valor={estado} alCambiar={setEstado} texto={textoEstado}
                       estados={['PENDIENTE_ENTREGA', 'EN_PREPARACION', 'LISTO_PARA_ENVIO', 'ENVIADO', 'ENTREGADO', 'CANCELADO']} />
       </Encabezado>
@@ -31,7 +32,7 @@ export default function Pedidos() {
                 { titulo: 'Fecha', celda: (p) => fecha(p.fecha) },
                 { titulo: 'Total', celda: (p) => dinero(p.total) },
                 { titulo: 'Estado', celda: (p) => <><Chip estado={p.estado} /> {p.incumplimiento_envio && <Chip tipo="bad">Vencido</Chip>}</> },
-                { titulo: 'Detalle', celda: () => <Boton>Ver</Boton> },
+                { titulo: 'Detalle', celda: (p) => <Boton aria-label={`Ver pedido ${p.id_pedido}`}>Ver</Boton> },
               ]}
             />
           )}

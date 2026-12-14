@@ -1,0 +1,30 @@
+/* Mejoras de interfaz sin cambios de API */
+.ux-guia { background: var(--sf); border: 1px solid var(--bd); border-radius: 12px; padding: 14px; margin: 12px 0 16px; color: var(--tx); line-height: 1.5; }
+.ux-guia p { margin: 6px 0 0; }
+.ux-paginacion { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+.ux-catalogo[data-densidad="baja"] .pg { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+.ux-catalogo[data-densidad="baja"] .pc { padding: 18px; gap: 10px; }
+.ux-catalogo .pc { min-width: 0; overflow-wrap: anywhere; }
+.ux-catalogo .pg { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.ux-catalogo .pc .ph { overflow: hidden; }
+.ux-catalogo .pc .b { margin-top: auto; }
+.ux-catalogo .pc .b[aria-disabled=true] { opacity: .55; cursor: default; }
+.ux-catalogo .pc details { margin: 4px 0; }
+.ux-catalogo .pc details p { margin: 4px 0; }
+.ux-paginacion .b, .ux-guia summary { min-height: 32px; }
+html[data-bs=g] .cli :is(.b,.pf,.mi,.chp,select,.fi) { min-height: 44px; box-sizing: border-box; }
+.cli .lm { color: var(--op, #fff); }
+.ac { flex-wrap: wrap; }
+.main, .pn, .oc, .lc { overflow-wrap: anywhere; }
+#t { max-width: calc(100% - 32px); box-sizing: border-box; z-index: 30; }
+#pm { max-width: calc(100vw - 32px); box-sizing: border-box; }
+@media (max-width: 700px) {
+  #ch form[role=search] { order: 4; flex: 1 1 100% !important; max-width: 100% !important; min-width: 0 !important; }
+  .dg > *, .fg, .k, .al, .sx > div { min-width: 0 !important; max-width: 100%; box-sizing: border-box; }
+  .dt2 { grid-template-columns: minmax(0, 1fr); }
+  .lc { padding: 20px; box-sizing: border-box; }
+  .pn { box-sizing: border-box; }
+  .top { flex-wrap: wrap; padding: 12px 16px; }
+  .fb label { flex-wrap: wrap; max-width: 100%; }
+  .fb select { max-width: 100%; }
+}

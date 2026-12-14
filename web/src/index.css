@@ -133,8 +133,7 @@ summary{cursor:pointer;font-size:13px;font-weight:600}
 /* ---- Añadidos para la versión React ---- */
 .lg{display:grid;place-items:center;padding:24px;box-sizing:border-box;min-height:100vh;min-height:100dvh}
 #ob{position:fixed;top:0;left:0;right:0;z-index:15;background:var(--wb);color:var(--wt);border-bottom:1px solid var(--wt);padding:10px 20px;font-size:13px;font-weight:600;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
-.er{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}
-.cli{min-height:100vh;background:var(--bg)}
+section.er {position: fixed;inset: 0;z-index: 20;background: var(--bg);display: grid;place-items: center;padding: 24px;overflow: auto;}
 .mu-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cnt{display:inline-grid;place-items:center;min-width:20px}
 .pc img,.dt2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--bd)}

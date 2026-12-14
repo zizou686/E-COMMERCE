@@ -1,0 +1,5 @@
+.env
+.venv/
+__pycache__/
+datos/envios_integrados.json
+datos/*.tmp
