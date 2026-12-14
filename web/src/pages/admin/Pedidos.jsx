@@ -7,7 +7,7 @@ import { dinero, fecha } from '../../utils/formato'
 
 const ESTADOS = ['PENDIENTE_ENTREGA', 'EN_PREPARACION', 'LISTO_PARA_ENVIO', 'ENVIADO', 'ENTREGADO', 'CANCELADO']
 
-export function FiltroEstado({ valor, alCambiar, estados, texto = (e) => e }) {
+export function FiltroEstado({ valor, alCambiar, estados, texto = (e) => e.toLowerCase().replaceAll('_', ' ') }) {
   return (
     <label className="sl">
       Estado

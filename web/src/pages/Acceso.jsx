@@ -53,7 +53,7 @@ export function Login() {
       <form className="lc" onSubmit={enviar} noValidate onInput={() => setError('')}>
         <div className="lm" aria-hidden="true">E</div>
         <h1>Iniciar sesión</h1>
-        <p>Accede a E-COMERCE.</p>
+        <p>Escribe tu correo y contraseña. Si no tienes cuenta de comprador, puedes crear una.</p>
         <label htmlFor="u">Correo</label>
         <input className="fi" id="u" type="email" autoComplete="username" autoFocus value={correo} onChange={(e) => setCorreo(e.target.value)} maxLength={150} required {...invalido} />
         <label htmlFor="p">Contraseña</label>
@@ -110,7 +110,7 @@ export function Registro() {
       <form className="lc" onSubmit={enviar} noValidate onInput={() => setError('')}>
         <div className="lm" aria-hidden="true">E</div>
         <h1>Crear cuenta</h1>
-        <p>Regístrate para comprar en E-COMERCE.</p>
+        <p>Crea tu cuenta. Los campos con asterisco son obligatorios; la contraseña debe tener al menos ocho caracteres.</p>
         <label htmlFor="rn">Nombre *</label>
         <input className="fi" id="rn" autoComplete="given-name" value={f.nombre} onChange={cambiar('nombre')} maxLength={100} required />
         <label htmlFor="ra">Apellidos</label>

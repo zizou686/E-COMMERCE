@@ -1,0 +1,41 @@
+.cliente-confirmacion { max-width:min(560px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto; }
+.cliente-confirmacion .ac { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.resumen-producto { padding:14px; border:1px solid var(--bd); border-radius:12px; background:var(--bg); overflow-wrap:anywhere; }
+.resumen-producto p { margin:6px 0; white-space:pre-wrap; }
+.resumen-imagenes { display:flex; flex-wrap:wrap; gap:12px; margin:10px 0; }
+.resumen-imagenes figure { margin:0; width:132px; }
+.resumen-imagenes img { width:132px; height:96px; object-fit:contain; border:1px solid var(--bd); border-radius:8px; background:var(--sf); }
+.resumen-imagenes figcaption { font-size:12px; }
+.reporte-pedido { margin-top:16px; border:1px solid var(--bd); border-radius:12px; padding:16px; background:var(--sf); }
+.reporte-pedido textarea { width:100%; box-sizing:border-box; }
+.reporte-pedido p { overflow-wrap:anywhere; white-space:pre-wrap; }
+.entrega-finalizada { background:var(--ob); color:var(--ot); padding:14px; border-radius:12px; border:1px solid var(--ot); margin:16px 0; }
+/* Preserve the full-screen error layout for sections, never for inline form errors. */
+.mb p.er { position:static; inset:auto; z-index:auto; display:block; background:none; padding:0; overflow:visible; }
+.tl.historial-pedido { border-left:0; }
+.tl.historial-pedido li:not(:last-child)::after { content:''; position:absolute; left:-21px; top:15px; bottom:-3px; border-left:2px solid var(--bd); }
+.tl.historial-pedido li:last-child { padding-bottom:0; }
+.tl.historial-pedido .finalizado::before { background:var(--ot); }
+.tl.historial-pedido .cancelado::before { background:var(--rt); }
+
+/* Read-only notices, shared order data and dialog spacing. */
+.aviso-tarjeta { display:grid; gap:8px; min-width:0; overflow-wrap:anywhere; line-height:1.5; }
+.aviso-tarjeta p,.aviso-detalle p { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.aviso-acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.aviso-detalle { display:grid; gap:12px; overflow-wrap:anywhere; line-height:1.55; }
+.aviso-detalle .detalle-incidencia { margin-top:8px; }
+.detalle-incidencia .bx > small { display:block; line-height:1.5; margin:4px 0; }
+.pedido-tabla { max-width:100%; overflow-x:auto; }
+.pedido-datos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; margin:16px 0; }
+.pedido-datos > div { padding:12px 14px; background:var(--bg); border:1px solid var(--bd); border-radius:10px; min-width:0; }
+.pedido-datos dt { font-weight:600; line-height:1.4; margin-bottom:6px; }
+.pedido-datos dd { margin:0; line-height:1.55; overflow-wrap:anywhere; }
+.suspension-opciones p { margin:8px 0; line-height:1.55; overflow-wrap:anywhere; }
+.tl.historial-pedido li small { display:block; line-height:1.55; overflow-wrap:anywhere; margin-top:5px; }
+.mb .ac { flex-wrap:wrap; gap:8px; }
+.mb h2 { line-height:1.3; overflow-wrap:anywhere; }
+
+.dh > div:not(.r2) { min-width:0; overflow-wrap:anywhere; line-height:1.5; }
+.dh .n { line-height:1.35; margin-bottom:4px; }
+.nt > b { line-height:1.4; overflow-wrap:anywhere; }
+.aviso-acciones [aria-pressed=true] { border-color:var(--pri); font-weight:700; }

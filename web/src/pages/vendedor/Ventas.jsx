@@ -11,7 +11,7 @@ export default function Ventas() {
 
   return (
     <>
-      <Encabezado titulo="Ventas y estadísticas" subtitulo="Consulta el rendimiento de tu tienda." />
+      <Encabezado titulo="Ventas y estadísticas" subtitulo="Consulta el rendimiento de tu tienda."><button className="b t" type="button" disabled={est.cargando} onClick={est.recargar}>Actualizar estadísticas</button></Encabezado>
       <Carga estado={est}>
         {(e) => {
           const entregados = e.pedidos_por_estado?.ENTREGADO ?? 0

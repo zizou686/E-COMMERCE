@@ -3,87 +3,28 @@ import { useAuth } from '../../auth/AuthContext'
 import { productos } from '../../api/endpoints'
 import { useApi } from '../../hooks/useApi'
 import { Boton, Campo, Carga, Chip, Encabezado, Modal, Panel, Tabla, useAccion } from '../../components/ui'
+import { listarInventarioCompleto, stockBajoActivo } from '../../utils/inventario'
 
-const disponibilidad = (p) => (p.stock === 0 ? ['Agotado', 'bad'] : p.stock <= p.stock_minimo ? ['Bajo mínimo', 'wa'] : ['Disponible', 'ok'])
-
+function disponibilidad(p) {
+  if (p.estado === 'AGOTADO') return ['Agotado','bad']
+  if (p.estado !== 'ACTIVO') return ['No publicado','in']
+  if (stockBajoActivo(p)) return ['Pocas existencias','wa']
+  return ['Disponible','ok']
+}
 export default function Inventario() {
-  const { usuario } = useAuth()
-  const idV = usuario.vendedor?.id_vendedor
-  const lista = useApi(() => productos.listar({ id_vendedor: idV, limit: 200 }), [idV])
-  const accion = useAccion()
-  const [sel, setSel] = useState(null)
-  const [stock, setStock] = useState('')
-  const [minimo, setMinimo] = useState('')
-
-  const abrir = (p) => {
-    setSel(p)
-    setStock(String(p.stock))
-    setMinimo(String(p.stock_minimo))
-    accion.setError('')
+  const {usuario}=useAuth(), idV=usuario.vendedor?.id_vendedor
+  const lista=useApi(()=>listarInventarioCompleto(productos,idV),[idV]), accion=useAccion()
+  const [sel,setSel]=useState(null),[stock,setStock]=useState(''),[minimo,setMinimo]=useState('')
+  const abrir=p=>{setSel(p);setStock(String(p.stock));setMinimo(String(p.stock_minimo));accion.setError('')}
+  const guardar=async()=>{
+    const s=Number(stock),m=Number(minimo)
+    if(!stock.trim()||!minimo.trim()||![s,m].every(x=>Number.isInteger(x)&&x>=0&&x<=2147483647))return accion.setError('Escribe cantidades enteras de 0 o más.')
+    if(await accion.ejecutar(()=>productos.editar(sel.id_producto,{stock:s,stock_minimo:m}),'Inventario actualizado',{confirmacion:{titulo:'¿Guardar estas existencias?',detalle:<><p>{sel.nombre}</p><p>Disponibles: {s} · Mínimo: {m}</p></>,aceptar:'Sí, guardar'}})){setSel(null);lista.recargar()}
   }
-
-  const guardar = async () => {
-    const s = parseInt(stock, 10)
-    const m = parseInt(minimo, 10)
-    if (!(s >= 0) || !(m >= 0)) return accion.setError('Escribe números válidos (0 o más).')
-    if (await accion.ejecutar(() => productos.editar(sel.id_producto, { stock: s, stock_minimo: m }), `Stock de ${sel.nombre}: ${s}`)) {
-      setSel(null)
-      lista.recargar()
-    }
-  }
-
-  return (
-    <>
-      <Encabezado titulo="Inventario" subtitulo="Consulta y controla las existencias de tus productos." />
-      <Carga estado={lista}>
-        {(filas) => {
-          const bajos = filas.filter((p) => p.stock <= p.stock_minimo).length
-          return (
-            <>
-              {bajos > 0 && (
-                <div className="bn" role="status">
-                  <b>{bajos} producto{bajos > 1 ? 's' : ''}</b> {bajos > 1 ? 'están' : 'está'} en o por debajo del stock mínimo.
-                </div>
-              )}
-              <Panel>
-                <Tabla
-                  filas={filas}
-                  clave={(p) => p.id_producto}
-                  columnas={[
-                    { titulo: 'Producto', celda: (p) => p.nombre },
-                    {
-                      titulo: 'Stock actual',
-                      celda: (p) => (
-                        <>
-                          <b>{p.stock}</b>
-                          <div className="br"><i style={{ width: `${Math.min(100, (p.stock / Math.max(p.stock_minimo * 3, 1)) * 100)}%` }} /></div>
-                        </>
-                      ),
-                    },
-                    { titulo: 'Stock mínimo', celda: (p) => p.stock_minimo },
-                    { titulo: 'Disponibilidad', celda: (p) => { const [t, k] = disponibilidad(p); return <Chip tipo={k}>{t}</Chip> } },
-                    { titulo: 'Estado', celda: (p) => <Chip estado={p.estado} /> },
-                    { titulo: 'Acción', celda: (p) => <Boton onClick={() => abrir(p)}>{p.stock === 0 ? 'Registrar entrada' : 'Actualizar stock'}</Boton> },
-                  ]}
-                />
-              </Panel>
-            </>
-          )
-        }}
-      </Carga>
-
-      <Modal abierto={!!sel} alCerrar={() => setSel(null)} titulo="Actualizar stock">
-        <p>{sel?.nombre}. Stock actual: {sel?.stock}.</p>
-        <div className="fr">
-          <Campo etiqueta="Nuevo stock" id="ns" type="number" min="0" step="1" value={stock} onChange={(e) => setStock(e.target.value)} />
-          <Campo etiqueta="Stock mínimo" id="nm" type="number" min="0" step="1" value={minimo} onChange={(e) => setMinimo(e.target.value)} />
-        </div>
-        <p className="er" role="alert">{accion.error}</p>
-        <div className="ac">
-          <Boton variante="gy" onClick={() => setSel(null)}>Cancelar</Boton>
-          <Boton variante="g" disabled={accion.ocupado} onClick={guardar}>Guardar</Boton>
-        </div>
-      </Modal>
-    </>
-  )
+  return <><Encabezado titulo="Inventario" subtitulo="Consulta y actualiza las existencias de tus productos."><Boton onClick={lista.recargar} disabled={lista.cargando}>Actualizar</Boton></Encabezado>
+    <Carga estado={lista}>{filas=>{const bajos=filas.filter(stockBajoActivo);return <>{bajos.length>0&&<div className="bn" role="status"><b>{bajos.length} producto{bajos.length===1?'':'s'} activo{bajos.length===1?'':'s'}</b> {bajos.length===1?'tiene':'tienen'} pocas existencias.</div>}<Panel><Tabla filas={filas} clave={p=>p.id_producto} columnas={[
+      {titulo:'Producto',celda:p=>p.nombre},{titulo:'Stock actual',celda:p=><><b>{p.stock}</b><div className="br"><i style={{width:`${Math.min(100,p.stock/Math.max(p.stock_minimo*3,1)*100)}%`}}/></div></>},{titulo:'Stock mínimo',celda:p=>p.stock_minimo},{titulo:'Disponibilidad',celda:p=>{const [t,k]=disponibilidad(p);return <Chip tipo={k}>{t}</Chip>}},{titulo:'Estado',celda:p=><Chip estado={p.estado}/>},{titulo:'Acción',celda:p=><Boton onClick={()=>abrir(p)}>{p.stock===0?'Registrar entrada':'Actualizar stock'}</Boton>}
+    ]}/></Panel></>}}</Carga>
+    <Modal abierto={!!sel} alCerrar={()=>{if(!accion.ocupado)setSel(null)}} titulo="Actualizar stock"><p>{sel?.nombre} · Disponibles: {sel?.stock}</p><div className="fr"><Campo etiqueta="Nuevo stock" id="ns" type="number" min="0" step="1" value={stock} onChange={e=>setStock(e.target.value)}/><Campo etiqueta="Stock mínimo" id="nm" type="number" min="0" step="1" value={minimo} onChange={e=>setMinimo(e.target.value)}/></div><p className="fe" role="alert">{accion.error}</p><div className="ac"><Boton disabled={accion.ocupado} onClick={()=>setSel(null)}>Cancelar</Boton><Boton variante="g" disabled={accion.ocupado} onClick={guardar}>Guardar</Boton></div></Modal>
+  </>
 }

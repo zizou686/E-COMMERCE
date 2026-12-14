@@ -25,3 +25,32 @@ respaldo_*
 .vscode/
 .idea/
 .DS_Store
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Dependencias
+node_modules/
+
+# Compilaciones
+dist/
+
+# Cachés
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Configuraciones privadas
+.env
+.env.*
+!.env.example
+
+# Datos locales del simulador
+envios_integrados.json
+
+# Configuración del editor
+.vscode/
+
+# Credenciales de demostración
+CUENTAS_DEMO.txt
