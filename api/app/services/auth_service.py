@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.categoria import Categoria
-from app.models.rol import Rol, COMPRADOR, ADMINISTRADOR
+from app.models.rol import Rol, COMPRADOR, ADMINISTRADOR, VENDEDOR
 from app.models.usuario import Usuario
 from app.utils.excepciones import Conflicto, NoAutorizado, Prohibido, AppError
 from app.utils.seguridad import hash_password, verificar_password, crear_token
@@ -35,12 +35,21 @@ def registrar_comprador(db: Session, data) -> Usuario:
     return u
 
 
-def login(db: Session, correo: str, contrasena: str) -> str:
+def login(db: Session, correo: str, contrasena: str, rol: str | None = None) -> str:
     u = db.scalar(select(Usuario).where(Usuario.correo == correo.lower()))
     if not u or not verificar_password(contrasena, u.contrasena_hash):
         raise NoAutorizado("Credenciales incorrectas")
+    if rol == VENDEDOR and (VENDEDOR not in u.nombres_roles or not u.vendedor):
+        raise Prohibido("Esta cuenta no pertenece al portal de vendedores. Usa el acceso principal.")
+    estado_vendedor = u.vendedor.estado if u.vendedor else None
+    if "RECHAZADO" in (u.estado, estado_vendedor):
+        raise Prohibido("Tu solicitud de vendedor no fue autorizada.")
+    if "PENDIENTE" in (u.estado, estado_vendedor):
+        raise Prohibido("Tu solicitud está pendiente de autorización. Podrás ingresar cuando sea aprobada.")
     if u.estado != "ACTIVO":
         raise Prohibido("La cuenta no está activa")
+    if rol == VENDEDOR and estado_vendedor != "ACTIVO":
+        raise Prohibido("Tu cuenta de vendedor no está activa.")
     return crear_token(u)
 
 

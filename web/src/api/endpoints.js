@@ -2,7 +2,7 @@
 import { api, id } from './cliente'
 
 export const sesiones = {
-  iniciar: (correo, contrasena) => api.post('/sesiones', { correo, contrasena }),
+  iniciar: (correo, contrasena, rol) => api.post('/sesiones', { correo, contrasena, ...(rol ? { rol } : {}) }),
   cerrar: () => api.del('/sesiones/actual'),
 }
 
@@ -28,6 +28,8 @@ export const vendedores = {
   listar: (params) => api.get('/vendedores', params),
   obtener: (v) => api.get(`/vendedores/${id(v)}`),
   crear: (datos) => api.post('/vendedores', datos),
+  solicitar: (datos) => api.post('/vendedores/solicitudes', datos),
+  resolverSolicitud: (v, estado) => api.patch(`/vendedores/${id(v)}/solicitud`, { estado }),
   cambiarEstado: (v, estado) => api.patch(`/vendedores/${id(v)}`, { estado }),
   estadisticas: (v) => api.get(`/vendedores/${id(v)}/estadisticas`),
 }

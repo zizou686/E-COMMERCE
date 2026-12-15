@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Any, Literal
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+from typing import Annotated
 
 
 class CategoriaOut(BaseModel):
@@ -85,6 +86,28 @@ class VendedorCreate(BaseModel):
     descripcion: str | None = None
 
 
+class SolicitudVendedorIn(BaseModel):
+    """Registro público: el solicitante no decide su rol ni su estado."""
+    model_config = ConfigDict(extra="forbid")
+    nombre: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+    apellidos: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+    correo: EmailStr = Field(max_length=150)
+    contrasena: str = Field(min_length=8, max_length=128)
+    edad: int = Field(ge=18, le=120, strict=True)
+    nombre_tienda: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+    descripcion: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
+
+
+class SolicitudVendedorOut(BaseModel):
+    estado: Literal["PENDIENTE"] = "PENDIENTE"
+    mensaje: str = "Tu solicitud fue enviada. Podrás ingresar cuando el administrador autorice tu cuenta."
+
+
+class DecisionVendedorIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    estado: Literal["ACTIVO", "RECHAZADO"]
+
+
 class EstadoIn(BaseModel):
     estado: str
 
@@ -96,6 +119,10 @@ class VendedorOut(BaseModel):
     descripcion: str | None = None
     correo: str
     estado: str
+    nombre: str | None = None
+    apellidos: str | None = None
+    edad: int | None = None
+    fecha_creacion: datetime | None = None
 
 
 class NotificacionPatch(BaseModel):

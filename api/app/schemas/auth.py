@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field
+from typing import Literal
 
 
 class RegistroIn(BaseModel):
@@ -13,6 +14,7 @@ class RegistroIn(BaseModel):
 class LoginIn(BaseModel):
     correo: EmailStr
     contrasena: str
+    rol: Literal["VENDEDOR"] | None = None
 
 
 class TokenOut(BaseModel):

@@ -1,56 +1,46 @@
-# Secretos
+# Secretos y credenciales
 .env
 .env.*
 !.env.example
+CUENTAS_DEMO.txt
+*.pem
+*.key
 
 # Python
 venv/
 .venv/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
+.coverage
+htmlcov/
 
-# Node
+# Node.js y React
 node_modules/
 dist/
 dist-ssr/
+.vite/
 *.log
+npm-debug.log*
+
+# Simulador de entregas
+envios_integrados.json
 
 # Respaldos locales
 *.ANTES-*
 *.dump
+*.backup
+*.bak
 respaldo_*
+revision_ecommerce_*/
 
-# Editor / SO
+# Editor y sistema operativo
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
+desktop.ini
 
-# Entornos virtuales
-venv/
-.venv/
-
-# Dependencias
-node_modules/
-
-# Compilaciones
-dist/
-
-# Cachés
-__pycache__/
-.pytest_cache/
-*.pyc
-
-# Configuraciones privadas
-.env
-.env.*
-!.env.example
-
-# Datos locales del simulador
-envios_integrados.json
-
-# Configuración del editor
-.vscode/
-
-# Credenciales de demostración
-CUENTAS_DEMO.txt
+# Archivos comprimidos del proyecto
+E-commerce_ProyectoFinal*.zip

@@ -7,7 +7,7 @@ import { useToast } from '../components/ui'
 
 const CORREO_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function CampoContrasena({ id, autoComplete, value, onChange, ...extra }) {
+export function CampoContrasena({ id, autoComplete, value, onChange, ...extra }) {
   const [ver, setVer] = useState(false)
   return (
     <div className="pw">
@@ -19,7 +19,7 @@ function CampoContrasena({ id, autoComplete, value, onChange, ...extra }) {
   )
 }
 
-export function Login() {
+export function Login({ vendedor = false }) {
   const { iniciarSesion } = useAuth()
   const navigate = useNavigate()
   const toast = useToast()
@@ -27,7 +27,7 @@ export function Login() {
   const [contrasena, setContrasena] = useState('')
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
-  useEffect(() => { document.title = 'Iniciar sesión · E-COMERCE' }, [])
+  useEffect(() => { document.title = `${vendedor ? 'Portal de vendedores' : 'Iniciar sesión'} · E-COMERCE` }, [vendedor])
   const invalido = error ? { 'aria-invalid': true, 'aria-describedby': 'le-login' } : {}
 
   const enviar = async (e) => {
@@ -36,7 +36,7 @@ export function Login() {
     if (!CORREO_RE.test(correo.trim())) return setError('Escribe un correo válido.')
     setEnviando(true)
     try {
-      const u = await iniciarSesion(correo.trim(), contrasena)
+      const u = await iniciarSesion(correo.trim(), contrasena, vendedor ? 'VENDEDOR' : undefined)
       toast('Bienvenido, ' + u.nombre)
       navigate('/', { replace: true })
     } catch (err) {
@@ -52,8 +52,8 @@ export function Login() {
     <main className="lg">
       <form className="lc" onSubmit={enviar} noValidate onInput={() => setError('')}>
         <div className="lm" aria-hidden="true">E</div>
-        <h1>Iniciar sesión</h1>
-        <p>Escribe tu correo y contraseña. Si no tienes cuenta de comprador, puedes crear una.</p>
+        <h1>{vendedor ? 'Portal de vendedores' : 'Iniciar sesión'}</h1>
+        <p>{vendedor ? 'Ingresa con tu cuenta autorizada o solicita una cuenta para tu tienda.' : 'Escribe tu correo y contraseña. Si no tienes cuenta de comprador, puedes crear una.'}</p>
         <label htmlFor="u">Correo</label>
         <input className="fi" id="u" type="email" autoComplete="username" autoFocus value={correo} onChange={(e) => setCorreo(e.target.value)} maxLength={150} required {...invalido} />
         <label htmlFor="p">Contraseña</label>
@@ -62,9 +62,14 @@ export function Login() {
         <button className="b g w" type="submit" disabled={enviando}>
           {enviando ? 'Entrando…' : 'Iniciar sesión'}
         </button>
-        <Link className="b t w" to="/registro" style={{ marginTop: 10, display: 'block', textAlign: 'center', textDecoration: 'none', boxSizing: 'border-box' }}>
-          Crear cuenta de cliente
-        </Link>
+        <div className="acceso-enlaces">
+          <Link className="b t w" to={vendedor ? '/registro-vendedor' : '/registro'}>
+            {vendedor ? 'Crear cuenta de vendedor' : 'Crear cuenta de cliente'}
+          </Link>
+          <Link className="b t w" to={vendedor ? '/login' : '/login-vendedor'}>
+            {vendedor ? 'Volver al acceso principal' : 'Ingresar como vendedor'}
+          </Link>
+        </div>
       </form>
     </main>
   )

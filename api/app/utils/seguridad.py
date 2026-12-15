@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app import config
 from app.database import get_db
 from app.models.usuario import Usuario
+from app.models.vendedor import ESTADOS_SOLICITUD
 from app.utils.excepciones import NoAutorizado, Prohibido
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/sesiones/oauth2", auto_error=False)
@@ -74,6 +75,8 @@ def get_usuario_actual(request: Request, token_bearer: str | None = Depends(oaut
     usuario = db.get(Usuario, id_usuario)
     if not usuario:
         raise NoAutorizado("Usuario no encontrado")
+    if usuario.vendedor and usuario.vendedor.estado in ESTADOS_SOLICITUD:
+        raise Prohibido("Tu solicitud de vendedor no está autorizada")
     if usuario.estado != "ACTIVO":
         raise Prohibido("La cuenta no está activa")
     return usuario
