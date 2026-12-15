@@ -3,6 +3,8 @@ import { ROL, useAuth } from './auth/AuthContext'
 import PanelLayout from './layouts/PanelLayout'
 import ClienteLayout from './layouts/ClienteLayout'
 import { Login, Registro } from './pages/Acceso'
+import RegistroVendedor from './pages/RegistroVendedor'
+import './acceso-vendedor.css'
 import PantallaError, { AvisoSinConexion } from './pages/PantallaError'
 
 import AdminInicio from './pages/admin/Inicio'
@@ -46,7 +48,7 @@ const NAV_VENDEDOR = [
 function SoloRol({ rol, children }) {
   const { usuario, rol: actual, cargando } = useAuth()
   if (cargando) return <p className="em" role="status">Cargando…</p>
-  if (!usuario) return <Navigate to="/login" replace />
+  if (!usuario) return <Navigate to={rol === ROL.VENDEDOR ? "/login-vendedor" : "/login"} replace />
   if (actual !== rol) return <PantallaError tipo="403" />
   return children
 }
@@ -62,6 +64,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Navigate to={usuario ? INICIO_POR_ROL[rol] ?? '/login' : '/login'} replace />} />
         <Route path="/login" element={usuario ? <Navigate to={INICIO_POR_ROL[rol] ?? '/'} replace /> : <Login />} />
+        <Route path="/login-vendedor" element={usuario ? <Navigate to={INICIO_POR_ROL[rol] ?? '/'} replace /> : <Login key="vendedor" vendedor />} />
+        <Route path="/registro-vendedor" element={usuario ? <Navigate to={INICIO_POR_ROL[rol] ?? '/'} replace /> : <RegistroVendedor />} />
         {/* Al registrarse, la sesión se abre aquí mismo: el comprador nuevo (sin intereses) va a la configuración inicial. */}
         <Route path="/registro" element={usuario ? <Navigate to={rol === ROL.COMPRADOR && !usuario.intereses?.length ? '/tienda/accesibilidad?bienvenida=1' : '/'} replace /> : <Registro />} />
 

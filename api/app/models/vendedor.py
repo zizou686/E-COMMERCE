@@ -3,6 +3,9 @@ from sqlalchemy.orm import relationship
 from app.database import Base
 
 
+ESTADOS_SOLICITUD = frozenset({"PENDIENTE", "RECHAZADO"})
+
+
 class Vendedor(Base):
     __tablename__ = "vendedores"
     id_vendedor = Column(Integer, primary_key=True, autoincrement=True)

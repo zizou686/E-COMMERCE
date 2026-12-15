@@ -20,11 +20,11 @@ def _ip(request: Request) -> str:
     return request.client.host if request.client else "desconocida"
 
 
-def _login(request: Request, response: Response, db: Session, correo: str, contrasena: str) -> TokenOut:
+def _login(request: Request, response: Response, db: Session, correo: str, contrasena: str, rol: str | None = None) -> TokenOut:
     ip = _ip(request)
     limite_login.verificar(ip, correo)
     try:
-        token = auth_service.login(db, correo, contrasena)
+        token = auth_service.login(db, correo, contrasena, rol)
     except NoAutorizado:
         limite_login.registrar_fallo(ip, correo)
         raise
@@ -39,7 +39,7 @@ def _login(request: Request, response: Response, db: Session, correo: str, contr
 
 @router.post("", response_model=TokenOut, status_code=201, summary="Iniciar sesión (crea un token)")
 def crear_sesion(data: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
-    return _login(request, response, db, data.correo, data.contrasena)
+    return _login(request, response, db, data.correo, data.contrasena, data.rol)
 
 
 @router.post("/oauth2", response_model=TokenOut, status_code=201, include_in_schema=False)

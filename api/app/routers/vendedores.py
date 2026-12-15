@@ -5,7 +5,8 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.usuario import Usuario
-from app.schemas.usuario import EstadoIn, VendedorCreate, VendedorOut
+from app.schemas.usuario import (DecisionVendedorIn, EstadoIn, SolicitudVendedorIn,
+                                 SolicitudVendedorOut, VendedorCreate, VendedorOut)
 from app.services import pedido_service, usuario_service
 from app.utils.excepciones import NoEncontrado
 from app.utils.http import Paginacion, establecer_location
@@ -29,6 +30,19 @@ def crear(data: VendedorCreate, request: Request, response: Response, _: Usuario
     u = usuario_service.crear_vendedor(db, data)
     establecer_location(request, response, "obtener_vendedor", id_vendedor=u.vendedor.id_vendedor)
     return usuario_service.serializar_vendedor(u.vendedor)
+
+
+@router.post("/solicitudes", response_model=SolicitudVendedorOut, status_code=201,
+             summary="Solicitar una cuenta de vendedor (público)")
+def solicitar(data: SolicitudVendedorIn, db: Session = Depends(get_db)):
+    usuario_service.solicitar_vendedor(db, data)
+    return SolicitudVendedorOut()
+
+
+@router.patch("/{id_vendedor}/solicitud", response_model=VendedorOut, summary="Autorizar o rechazar una solicitud (admin)")
+def resolver_solicitud(id_vendedor: int, data: DecisionVendedorIn, _: Usuario = Depends(admin_actual),
+                       db: Session = Depends(get_db)):
+    return usuario_service.serializar_vendedor(usuario_service.resolver_solicitud_vendedor(db, id_vendedor, data.estado))
 
 
 @router.get("", response_model=list[VendedorOut], summary="Listar vendedores (admin)")

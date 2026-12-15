@@ -1,0 +1,20 @@
+/* Los estilos de acceso no cambian la tienda ni los paneles existentes. */
+.acceso-enlaces{display:grid;gap:10px;margin-top:14px}
+.acceso-enlaces .b{display:block;text-align:center;text-decoration:none;box-sizing:border-box;white-space:normal;line-height:1.45}
+.lc.solicitud-vendedor{width:min(660px,100%);box-sizing:border-box}
+.solicitud-vendedor fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+.solicitud-vendedor legend{font-weight:700;font-size:1rem;margin-bottom:14px;color:var(--tx)}
+.solicitud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.solicitud-vendedor .fg{min-width:0}
+.solicitud-vendedor .fg .fi,.solicitud-vendedor .fg .ta{width:100%;box-sizing:border-box}
+.solicitud-vendedor .fg .fe{margin:4px 0 12px;color:var(--rt)}
+.solicitud-vendedor .ta{margin:0;resize:vertical}
+.solicitud-enviada .solicitud-estado{display:grid;gap:8px;padding:16px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;line-height:1.5}
+.solicitud-estado span{color:var(--mu);font-size:.9rem}
+.vendedor-solicitud-detalle{display:grid;gap:14px;margin:18px 0;overflow-wrap:anywhere}
+.vendedor-solicitud-detalle p{margin:0;line-height:1.6}
+.vendedor-solicitud-detalle dl{margin:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vendedor-solicitud-detalle dt{color:var(--mu);font-size:.85rem}
+.vendedor-solicitud-detalle dd{margin:4px 0 0;font-weight:600}
+.vendedor-solicitud-acciones{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:580px){.solicitud-grid,.vendedor-solicitud-detalle dl{grid-template-columns:1fr}.lc.solicitud-vendedor{padding:20px}.lg:has(.solicitud-vendedor){padding:16px}}

@@ -50,8 +50,8 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('sesion-expirada', alExpirar)
   }, [])
 
-  const iniciarSesion = async (correo, contrasena) => {
-    await sesiones.iniciar(correo, contrasena) // el API pone la cookie HttpOnly; el token no se guarda aquí
+  const iniciarSesion = async (correo, contrasena, rol) => {
+    await sesiones.iniciar(correo, contrasena, rol) // el API pone la cookie HttpOnly; el token no se guarda aquí
     setExpirada(false)
     const u = await recargar()
     if (!u) throw new Error('No se pudo cargar tu perfil')

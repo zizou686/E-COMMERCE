@@ -1,11 +1,13 @@
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.categoria import Categoria
 from app.models.direccion import Direccion
 from app.models.rol import Rol, VENDEDOR
 from app.models.usuario import Usuario
-from app.models.vendedor import Vendedor
+from app.models.vendedor import ESTADOS_SOLICITUD, Vendedor
+from app.services import notificacion_service
 from app.services.auth_service import _rol
 from app.utils.excepciones import AppError, Conflicto, NoEncontrado
 from app.utils.seguridad import hash_password
@@ -134,6 +136,47 @@ def crear_vendedor(db: Session, data) -> Usuario:
     return u
 
 
+def solicitar_vendedor(db: Session, data) -> Usuario:
+    correo = data.correo.lower()
+    if db.scalar(select(Usuario).where(Usuario.correo == correo)):
+        raise Conflicto("El correo ya está registrado")
+    u = Usuario(nombre=data.nombre, apellidos=data.apellidos, correo=correo,
+                contrasena_hash=hash_password(data.contrasena), edad=data.edad,
+                preferencias_interfaz={}, estado="PENDIENTE")
+    u.roles.append(_rol(db, VENDEDOR))
+    u.vendedor = Vendedor(nombre_tienda=data.nombre_tienda, descripcion=data.descripcion, estado="PENDIENTE")
+    db.add(u)
+    try:
+        db.flush()
+        notificacion_service.notificar_admins(db, "SOLICITUD_VENDEDOR", f"Nueva solicitud de vendedor: {u.vendedor.nombre_tienda}.")
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        if db.scalar(select(Usuario).where(Usuario.correo == correo)):
+            raise Conflicto("El correo ya está registrado") from exc
+        raise
+    return u
+
+
+def resolver_solicitud_vendedor(db: Session, id_vendedor: int, estado: str) -> Vendedor:
+    if estado not in {"ACTIVO", "RECHAZADO"}:
+        raise AppError("Elige autorizar o rechazar la solicitud")
+    # Bloqueo de fila en PostgreSQL: dos administradores no pueden decidir a la vez.
+    v = db.scalar(select(Vendedor).where(Vendedor.id_vendedor == id_vendedor)
+                  .with_for_update().execution_options(populate_existing=True))
+    if not v:
+        raise NoEncontrado("Vendedor no encontrado")
+    if v.estado != "PENDIENTE" or v.usuario.estado != "PENDIENTE":
+        raise Conflicto("Esta solicitud ya fue atendida")
+    v.estado = estado
+    v.usuario.estado = estado
+    if estado == "ACTIVO":
+        notificacion_service.notificar(db, v.id_usuario, "VENDEDOR_AUTORIZADO",
+                                       "¡Tu tienda fue autorizada! Ya puedes comenzar a vender.")
+    db.commit()
+    return v
+
+
 def listar_usuarios(db: Session, rol: str | None = None, estado: str | None = None, limit: int = 100, offset: int = 0):
     stmt = select(Usuario)
     if rol:
@@ -151,6 +194,8 @@ def cambiar_estado_usuario(db: Session, id_usuario: int, estado: str, actor: Usu
         raise NoEncontrado("Usuario no encontrado")
     if u.id_usuario == actor.id_usuario and estado != "ACTIVO":
         raise AppError("No puede desactivar su propia cuenta")
+    if u.estado in ESTADOS_SOLICITUD or (u.vendedor and u.vendedor.estado in ESTADOS_SOLICITUD):
+        raise Conflicto("Gestiona esta solicitud desde Vendedores")
     u.estado = estado
     db.commit()
     return u
@@ -179,7 +224,9 @@ def obtener_vendedor(db: Session, id_vendedor: int) -> Vendedor:
 
 def serializar_vendedor(v: Vendedor) -> dict:
     return {"id_vendedor": v.id_vendedor, "id_usuario": v.id_usuario, "nombre_tienda": v.nombre_tienda,
-            "descripcion": v.descripcion, "correo": v.usuario.correo, "estado": v.estado}
+            "descripcion": v.descripcion, "correo": v.usuario.correo, "estado": v.estado,
+            "nombre": v.usuario.nombre, "apellidos": v.usuario.apellidos, "edad": v.usuario.edad,
+            "fecha_creacion": v.usuario.fecha_creacion}
 
 
 def cambiar_estado_vendedor(db: Session, id_vendedor: int, estado: str) -> Vendedor:
@@ -188,6 +235,8 @@ def cambiar_estado_vendedor(db: Session, id_vendedor: int, estado: str) -> Vende
     v = db.get(Vendedor, id_vendedor)
     if not v:
         raise NoEncontrado("Vendedor no encontrado")
+    if v.estado in ESTADOS_SOLICITUD or v.usuario.estado in ESTADOS_SOLICITUD:
+        raise Conflicto("Gestiona esta solicitud desde Vendedores")
     v.estado = estado
     db.commit()
     return v
